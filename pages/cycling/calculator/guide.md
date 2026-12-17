@@ -2,7 +2,7 @@
 
 Ultra Cycling Planner projects arrival times for multi-day cycling events. You describe the course as segments (riding between sleeps) made of splits (riding between stops), give a starting speed and how it changes, and the app projects every arrival, checks it against rest stop opening hours, adds weather, and helps plan fueling. Everything is calculated in the browser.
 
-*App version 3.1.1.*
+*App version 4.0.0.*
 
 ## Contents
 
