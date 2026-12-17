@@ -1,0 +1,103 @@
+# Ultra Cycling Planner
+
+> Ultra Cycling Planner projects arrival times for multi-day cycling events. You describe the course as segments (riding between sleeps) made of splits (riding between stops), give a starting speed and how it changes, and the app projects every arrival, checks it against rest stop opening hours, adds weather, and helps plan fueling. Everything is calculated in the browser.
+
+The complete user guide is one Markdown file: [guide.md](guide.md). Each section below links to its anchor there. The Reference sections give the exact calculation, defaults and limits, the course JSON format, URL parameters and browser storage.
+
+## Getting Started
+
+- [How the Planner Works](guide.md#how-it-works): The course structure and the usual steps from route to race plan.
+- [App Layout & Tabs](guide.md#app-layout): Where the toolbars are and what each tab is for.
+- [Examples](guide.md#examples): Load a pre-built course to explore the app.
+- [Quick Setup](guide.md#quick-setup): Lay out segments and splits along the whole route so they end exactly at the finish.
+- [Choosing a Good GPX File](guide.md#gpx-tips): Which GPX files load fast and give accurate elevation.
+- [Auto-Save & Refresh Safety](guide.md#autosave): What the browser keeps between visits and what it doesn't.
+
+## Building a Course
+
+- [Course Settings](guide.md#course-settings): The course-wide fields at the top of the Course tab.
+- [Start Time & Timezone](guide.md#start-time-timezone): How start time, the course timezone and split timezones interact.
+- [Editing Segments & Splits](guide.md#segments-and-splits): The fields and buttons on each segment and split.
+- [Transit Segments](guide.md#transit-segments): Ferries, trains and other fixed-duration travel that isn't ridden.
+- [Rest Stops & Open Hours](guide.md#rest-stops): Adding stops, their opening hours, and what the Open / Near / Closed badges mean.
+- [Finding Stops Nearby](guide.md#nearby-stops): Searching for places to stop around a split's endpoint or along the route.
+- [Auto-Name from City Labels](guide.md#auto-name): Naming segments and splits after the places they connect, and keeping those names current.
+- [Unit Conversion](guide.md#unit-conversion): What happens to your numbers when you switch between imperial and metric.
+- [Validation Status Icon](guide.md#validation): What the icon next to the course name means.
+
+## Key Terms
+
+- [Segment](guide.md#term-segment): Riding done before sleeping.
+- [Split](guide.md#term-split): Riding between two stops.
+- [Sub-Split](guide.md#term-sub-split): Finer pieces of a split for detailed pacing.
+- [Transit Segment](guide.md#term-transit): A segment that takes a fixed time instead of being ridden.
+- [Distance Mode](guide.md#term-mode): Whether split distances are lengths or course markers.
+- [Speed](guide.md#term-speed): The moving speed the pacing starts from.
+- [Min Speed](guide.md#term-min-speed): The floor that Speed ∆ can't go below.
+- [Down Time Ratio](guide.md#term-down-time-ratio): Short stops, expressed as a fraction of moving time.
+- [Speed Delta](guide.md#term-speed-delta): How much the moving speed changes from one split to the next.
+- [Sleep Time](guide.md#term-sleep): Time added after a segment.
+- [Adjustment Time](guide.md#term-adjustment): Planned time at the end of a split, after you arrive.
+- [Down Time on Last](guide.md#term-down-time-on-last): Whether the last split of a segment gets down time.
+
+## Time Definitions
+
+- [Segment Times](guide.md#segment-times): Moving, active and elapsed time for a segment.
+- [Split Times](guide.md#split-times): Moving, down, split and active time, ETA and Depart By for a split.
+- [Sub-Split Times](guide.md#sub-split-times): How sub-split times differ from split times.
+
+## GPX, Maps & Charts
+
+- [Loading a GPX Route](guide.md#load-gpx): What a GPX route adds and how its numbers are computed.
+- [RideWithGPS Routes](guide.md#ridewithgps): Loading a route straight from RideWithGPS.
+- [Surface & Roads](guide.md#surface-roads): How much of each split is unpaved, and on what kind of road.
+- [Course Map](guide.md#course-map): Segment colours, markers, zoom controls and the weather overlay.
+- [Elevation Profile](guide.md#elevation-profile): The full-course elevation chart and how to zoom it.
+- [Split & Segment Header Stats](guide.md#header-stats): The coloured numbers on segment and split headers.
+- [Grade Distribution Chart](guide.md#grade-distribution): How distance is spread across grades, and why it looks lopsided.
+- [GPX Distance Indicators](guide.md#gpx-distance): Warnings when your splits don't add up to the route length.
+- [Nearest Cities](guide.md#nearest-cities): Where city labels come from and why they load slowly.
+
+## Race Sheet & Weather
+
+- [Reading the Race Sheet](guide.md#race-sheet-overview): The course summary and the segment and split cards.
+- [Weather](guide.md#weather): Loading the forecast and what each weather figure means.
+- [Climbs & Course Cues](guide.md#course-cues): Significant climbs, long unpaved stretches and highway on each split, with ETA and light.
+- [Split Metrics Chart & Difficulty Score](guide.md#split-metrics-chart): The per-split chart and how the 0–100 difficulty score is calculated.
+
+## Fueling
+
+- [Fueling Tab](guide.md#fueling-tab): Planning food and drink for each split, and what the status chips mean.
+- [Fueling & Sweat Settings](guide.md#nutrition-settings): The defaults new fueling plans start from.
+- [Sweat Log](guide.md#sweat-log): Recording sweat tests so plans can estimate fluid loss by temperature.
+
+## Export, Import & Sharing
+
+- [Export](guide.md#export-overview): The three kinds of export and when each is available.
+- [Import](guide.md#import): Restoring a course from an exported JSON file.
+- [Cue Sheet Export](guide.md#cue-sheet): Options, colours and actions for the printable cue sheet.
+- [Race Plan Export](guide.md#race-plan-export): A simple, large-print split list to carry on the bike.
+- [GPX Export](guide.md#gpx-export): Downloading part or all of the route as GPX.
+- [Saved Plans & Sharing](guide.md#saved-plans): Saving plans to your account and sharing them by link.
+
+## Settings & Accounts
+
+- [Settings](guide.md#settings-dialog): What each section of the Settings dialog controls, and how settings sync.
+- [Advanced Features & Permissions](guide.md#permissions): Features that need you to sign in, and why an option might be missing.
+
+## Disclaimers
+
+- [Weather Data Accuracy](guide.md#weather-accuracy): Why the weather is an estimate, especially far ahead.
+- [Weather Fetching & Rate Limits](guide.md#weather-rate-limits): How weather is fetched, and what to do when some is missing.
+- [Stop Data Accuracy](guide.md#data-accuracy): Verify stop addresses and hours before relying on them.
+- [Surface & Road Data](guide.md#surface-road-data): Where the surface and road types come from, and how far to trust them.
+- [Address Resolution](guide.md#address-resolution): What happens when a stop has no usable address.
+- [Browser & Device Support](guide.md#browser-support): Supported screen sizes and input devices.
+
+## Reference
+
+- [How the Calculation Works](guide.md#calculation): The exact steps the app uses to project times.
+- [Defaults & Limits](guide.md#defaults-limits): Default values, allowed ranges and timing constants.
+- [Course JSON Format](guide.md#course-json): The fields of an exported course file and how they map to the UI.
+- [URL Parameters](guide.md#url-parameters): Links that open a tab, an example or a shared plan.
+- [Browser Storage](guide.md#browser-storage): What the app keeps in this browser, and under which keys.
