@@ -84,6 +84,8 @@ The complete user guide is one Markdown file: [guide.md](guide.md). Each section
 
 - [Settings](guide.md#settings-dialog): What each section of the Settings dialog controls, and how settings sync.
 - [Advanced Features & Permissions](guide.md#permissions): Features that need you to sign in, and why an option might be missing.
+- [AI Assistant (beta)](guide.md#ai-assistant): Asking the AI assistant to bulk-edit your plan or explain the app, with your own Anthropic API key.
+- [AI Assistant: Saved Chats, Cache & Privacy](guide.md#ai-assistant-chats): How the assistant keeps one chat per plan, what the prompt cache status means, and when saved chats are deleted.
 
 ## Disclaimers
 
