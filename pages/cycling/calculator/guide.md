@@ -334,6 +334,8 @@ Switch with **Units** in the course settings. Elevation stats and labels switch 
 
 Click the icon to list every issue. Validation errors stop calculation and export. GPX distance warnings don't block anything.
 
+Numbers must be plain, like "15" — not "15 min" or "1,5". A blank optional field inherits. Among the checks: split down time must be 0 or more, adjustment time and speed delta must be numbers (a negative adjustment is fine), rest and intermediate stops need valid open hours, custom sub-split distances must each be above 0 and add up to no more than the split, and the start time and timezone must be valid. Sub-split fields on a split only count when it overrides the course's mode.
+
 <a id="terms"></a>
 
 ## Key Terms
