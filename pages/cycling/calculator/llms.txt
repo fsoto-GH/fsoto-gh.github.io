@@ -51,7 +51,7 @@ The complete user guide is one Markdown file: [guide.md](guide.md). Each section
 - [Loading a GPX Route](guide.md#load-gpx): What a GPX route adds and how its numbers are computed.
 - [RideWithGPS Routes](guide.md#ridewithgps): Loading a route straight from RideWithGPS.
 - [Surface & Roads](guide.md#surface-roads): How much of each split is unpaved, and on what kind of road.
-- [Course Map](guide.md#course-map): Segment colours, markers, zoom controls and the weather overlay.
+- [Course Map](guide.md#course-map): Segment colours, markers, distance markers, zoom controls and the weather overlay.
 - [Elevation Profile](guide.md#elevation-profile): The full-course elevation chart and how to zoom it.
 - [Split & Segment Header Stats](guide.md#header-stats): The coloured numbers on segment and split headers.
 - [Grade Distribution Chart](guide.md#grade-distribution): How distance is spread across grades, and why it looks lopsided.

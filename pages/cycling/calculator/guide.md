@@ -2,7 +2,7 @@
 
 Ultra Cycling Planner projects arrival times for multi-day cycling events. You describe the course as segments (riding between sleeps) made of splits (riding between stops), give a starting speed and how it changes, and the app projects every arrival, checks it against rest stop opening hours, adds weather, and helps plan fueling. Everything is calculated in the browser.
 
-*App version 4.0.0.*
+*App version 4.1.0.*
 
 ## Contents
 
@@ -223,6 +223,7 @@ A **transit segment** stands for travel you don't ride: a ferry, shuttle, train 
 - Its fields are in tabs like a split's: **Transit** (time, distance, timezone), **Stop** (its rest stop) and, once a search finds something, **Results**.
 - **Quick Setup** can build a transit segment between two route points; see *Quick Setup*.
 - The transit segment's map has the same stop search bar as split maps, with the same criteria and saved and recent searches. **Around** searches the transit end at first; click it to search around the transit start or the rest stop instead. **Rest** on a result sets the transit segment's rest stop.
+- The transit map shows distance markers along the crossing, like the other maps; hides them.
 - Transit segments are left out of the Fueling tab and marked amber in cue sheets.
 
 <a id="rest-stops"></a>
@@ -576,7 +577,7 @@ In rural areas *residential* is often a gravel county road, which is why the app
 
 ### Course Map
 
-> Segment colours, markers, zoom controls and the weather overlay.
+> Segment colours, markers, distance markers, zoom controls and the weather overlay.
 
 *Needs a GPX route*
 
@@ -585,6 +586,7 @@ The collapsible **Course Map** shows the route coloured by segment; parts not ye
 - The **legend** is clickable: a segment zooms the map and the elevation profile to it; clicking it again resets the elevation zoom.
 - Rest stop markers are purple and hidden by default; use the **Rest Stops** toggle to show them.
 - Clicking a split endpoint opens a popup; **Go to split** jumps to that split's form.
+- **Distance markers** ( toggles them) label the route at round distances from the course start, with arrows between them showing the direction of travel. Their spacing follows what's on screen: zoomed out you might see every 100 mi, zoomed in every mile or tenth of a mile, so neighbouring labels stay about the same distance apart. On a twisty stretch they space out further, and a label that would cover a pin or one of the map's buttons moves beside it, or is left out when there's no room. Split and transit maps use the same markers, showing course distances within their own stretch.
 - Buttons zoom to the course start, the last configured split, or the end of the GPX; **Reset view** returns to the full course; the map style picker changes the base map.
 - After **Forecast** loads weather, the map shows wind arrows along the route and a chart of **Temp**, **Wind** and **Cover** (cloud) over time, with day, segment, sunrise and sunset lines. Hover the chart to see the point on the map.
 - Sunrise and sunset are worked out on your device for where you'll be at the time, along your planned pace and stops, not taken from the forecast. They're about a minute accurate, and right across time zones: the chart shows them in the course's time zone.
