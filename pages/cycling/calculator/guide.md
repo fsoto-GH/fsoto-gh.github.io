@@ -310,7 +310,7 @@ Once the course's starting city has loaded, ** Auto-Name** appears in the segmen
 
 **Place names.** The lookup sometimes picks a township or a name riders wouldn't use. Places that look off are listed with an orange mark; edit one and every split that starts or ends there changes. Corrections are saved with the plan.
 
-**Preview.** Each row shows the current name and the new one. Rows you named yourself start unticked; tick the ones you want and choose **Rename**. A message at the bottom of the screen then lets you undo it with the button for 10 seconds; its bar shows the time left, and it pauses while your pointer is on the message.
+**Preview.** Each row shows the current name and the new one. A row reading *Place not found yet* is waiting on a town lookup at one of its ends. If a lookup failed, the bottom of the dialog says how many places couldn't be found; opening Auto-Name tries them again, and **Look up again** tries once more. Rows you named yourself start unticked; tick the ones you want and choose **Rename**. A message at the bottom of the screen then lets you undo it with the button for 10 seconds; its bar shows the time left, and it pauses while your pointer is on the message.
 
 **Keeping names current.** If a split's end moves far enough that its nearest town changes, or segments are added or removed so numbers shift, an amber count appears beside **Auto-Name**. Click it to see the affected items and rename them, open Auto-Name to review them, or keep the names you have; its ✕ hides the count until something else changes. Names you typed yourself are never listed.
 
@@ -1015,6 +1015,8 @@ Saved plans, sharing, settings sync and RideWithGPS route search also need the a
 The assistant is **off by default** and turned on per account (see [Advanced Features & Permissions](#permissions)). Once on, the round chat button at the bottom right of every tab opens it. On a wide screen (1200px and up) the panel docks beside the page, which narrows to make room. Drag its left edge to make it wider or narrower, from 320px up to 60% of the window or 960px, whichever is less; double-click the edge to reset it. The width is remembered on this device. On a smaller screen the panel floats above the button, and on a phone it fills the screen.
 
 **Minimize** (, or `Esc`) hides the panel and keeps the chat, a pending preview, and any reply still being written; a dot on the chat button tells you when a reply arrives. **Close** also stops a reply in progress, and a pending preview counts as discarded. The **?** beside them opens this section.
+
+Type in the chat box and press `Enter` to send (`Shift`+`Enter` for a new line). The box grows with your message up to 8 lines (6 on a phone), then scrolls.
 
 Each plan has its own chat, saved in this browser so it comes back after a reload, and the line under the chat box shows whether the prompt cache is warm. See [AI Assistant: Saved Chats, Cache & Privacy](#ai-assistant-chats).
 
