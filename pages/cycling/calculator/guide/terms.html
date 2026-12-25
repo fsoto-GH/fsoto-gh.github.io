@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pacing Terms: Splits, Down Time &amp; Speed Change | Ultra Cycling Planner</title>
+<meta name="description" content="What segments, splits, minimum speed, speed change, down time ratio, sleep time and adjustment time mean in an ultra cycling pacing plan." />
+<link rel="canonical" href="https://fsoto-gh.github.io/pages/cycling/calculator/guide/terms.html" />
+<meta property="og:title" content="Pacing Terms: Splits, Down Time &amp; Speed Change | Ultra Cycling Planner" />
+<meta property="og:description" content="What segments, splits, minimum speed, speed change, down time ratio, sleep time and adjustment time mean in an ultra cycling pacing plan." />
+<meta property="og:url" content="https://fsoto-gh.github.io/pages/cycling/calculator/guide/terms.html" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Ultra Cycling Planner" />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" href="../favicon/favicon.ico" type="image/x-icon" />
+<link rel="apple-touch-icon" href="../favicon/apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&amp;family=Barlow:wght@400;500;600&amp;display=swap" />
+<link rel="stylesheet" href="../guide/guide.css" />
+<script src="https://kit.fontawesome.com/216ac45999.js" crossorigin="anonymous" async></script>
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../">Ultra <span>Cycling</span> Planner</a>
+<a class="open-app" href="../">Open the planner</a>
+</header>
+<div class="layout">
+<main>
+<p class="breadcrumb"><a href="../guide.html">Guide</a> / Key Terms</p>
+<h1>Pacing Terms: Splits, Down Time &amp; Speed Change</h1>
+<p class="intro">What segments, splits, minimum speed, speed change, down time ratio, sleep time and adjustment time mean in an ultra cycling pacing plan.</p>
+<nav class="contents" aria-label="On this page">
+<ul>
+<li><a href="#term-segment">Segment</a></li>
+<li><a href="#term-split">Split</a></li>
+<li><a href="#term-sub-split">Sub-Split</a></li>
+<li><a href="#term-transit">Transit Segment</a></li>
+<li><a href="#term-mode">Distance Mode</a></li>
+<li><a href="#term-speed">Speed</a></li>
+<li><a href="#term-min-speed">Min Speed</a></li>
+<li><a href="#term-down-time-ratio">Down Time Ratio</a></li>
+<li><a href="#term-speed-delta">Speed Delta</a></li>
+<li><a href="#term-sleep">Sleep Time</a></li>
+<li><a href="#term-adjustment">Adjustment Time</a></li>
+<li><a href="#term-down-time-on-last">Down Time on Last</a></li>
+</ul>
+</nav>
+<section id="term-segment">
+<h2>Segment</h2>
+<p class="summary">Riding done before sleeping.</p>
+<p>Think of a segment as <em>distance ridden before sleeping</em>. It contains one or more splits, has its own totals for moving, active and elapsed time, and ends with optional <strong>Sleep Time</strong>.</p>
+</section>
+<section id="term-split">
+<h2>Split</h2>
+<p class="summary">Riding between two stops.</p>
+<p>Think of a split as <em>distance ridden before a rest stop</em> (or a logical waypoint). A split can set its own speed, down time, adjustment time, timezone and sub-split mode, and can have a rest stop at its end and an intermediate stop inside it.</p>
+</section>
+<section id="term-sub-split">
+<h2>Sub-Split</h2>
+<p class="summary">Finer pieces of a split for detailed pacing.</p>
+<p>A finer view of pacing within a split. The mode is set for the whole course in <strong>Sub-Split Mode</strong> and can be overridden per split:</p>
+<ul>
+<li><strong>Hourly</strong> (default) — each sub-split covers one elapsed hour (moving + down time); the last one holds the remainder.</li>
+<li><strong>Even</strong> — <em>Count</em> equal pieces.</li>
+<li><strong>Fixed Size</strong> — pieces of a given <em>Size</em>. A leftover shorter than <em>Last Threshold</em> is merged into the last piece; otherwise it becomes its own piece.</li>
+<li><strong>Custom</strong> — a comma-separated list of distances.</li>
+</ul>
+<p>Down time is spread over the sub-splits. Adjustment time is not applied to sub-splits.</p>
+</section>
+<section id="term-transit">
+<h2>Transit Segment</h2>
+<p class="summary">A segment that takes a fixed time instead of being ridden.</p>
+<p>A segment for travel you don't ride (ferry, shuttle, train). It takes a <strong>fixed Transit Time</strong> and moves the course position by its <strong>Distance</strong>; no pace is calculated. See <a href="course.html#transit-segments">Transit Segments</a>.</p>
+</section>
+<section id="term-mode">
+<h2>Distance Mode</h2>
+<p class="summary">Whether split distances are lengths or course markers.</p>
+<ul>
+<li><strong>Split</strong> — each value is the <em>length</em> of that split; values add up to the segment total.</li>
+<li><strong>Target</strong> — each value is a cumulative course marker from the start (mi/km). Split lengths are the differences between consecutive markers, so markers must strictly increase across the whole course.</li>
+</ul>
+</section>
+<section id="term-speed">
+<h2>Speed</h2>
+<p class="summary">The moving speed the pacing starts from.</p>
+<p>The starting moving speed. Each split's speed starts here and changes by <strong>Speed ∆</strong>.</p>
+<ul>
+<li>A <strong>segment</strong> can set its own Speed; it may be lower than the course Min Speed only if the segment also sets a lower Min Speed.</li>
+<li>A <strong>split</strong> Speed replaces the rolling speed from that split on: later splits continue from it.</li>
+<li>Speed carries over between segments: unless a segment sets its own Speed, it starts where the previous riding segment ended. Sleep and transit segments don't reset it.</li>
+</ul>
+</section>
+<section id="term-min-speed">
+<h2>Min Speed</h2>
+<p class="summary">The floor that Speed ∆ can't go below.</p>
+<p>The lowest moving speed Speed ∆ can reduce the rolling speed to. It can be overridden per segment, which is useful for hilly or technical segments where a lower floor is realistic.</p>
+</section>
+<section id="term-down-time-ratio">
+<h2>Down Time Ratio</h2>
+<p class="summary">Short stops, expressed as a fraction of moving time.</p>
+<p>Stopped time as a fraction of moving time (0–1): traffic lights, crossings, brief stops.</p>
+<ul>
+<li>Example: 1 h moving × 0.1 = 6 min of down time.</li>
+<li>Overridable per segment. A split can instead set <strong>Down Time</strong> in minutes, which replaces the ratio for that split.</li>
+</ul>
+</section>
+<section id="term-speed-delta">
+<h2>Speed Delta</h2>
+<p class="summary">How much the moving speed changes from one split to the next.</p>
+<p>A flat amount added to the rolling moving speed after each split. Negative values fade; positive values build. Speed never drops below Min Speed.</p>
+<ul>
+<li>Example: Speed 16 with Speed ∆ −0.1 → 16.0, 15.9, 15.8, … down to Min Speed.</li>
+<li>Overridable per segment. The change applies across segment boundaries, too.</li>
+</ul>
+</section>
+<section id="term-sleep">
+<h2>Sleep Time</h2>
+<p class="summary">Time added after a segment.</p>
+<p>Minutes of sleep added after a segment; the next segment starts after it. Sleep after the last segment still counts toward the course end time.</p>
+</section>
+<section id="term-adjustment">
+<h2>Adjustment Time</h2>
+<p class="summary">Planned time at the end of a split, after you arrive.</p>
+<p>Minutes added at the end of a split <em>after you arrive</em>: a resupply stop, a check-in, a meal. It may be negative to take time away.</p>
+<p>With adjustment time set, the split shows two times instead of one <em>End</em>:</p>
+<ul>
+<li><strong>ETA</strong> — when you arrive (start + moving + down time). Opening hours are checked against this.</li>
+<li><strong>Depart By</strong> — when you leave (ETA + adjustment time). The next split starts here.</li>
+</ul>
+<p>Adjustment time counts toward Active Time for the split and the segment.</p>
+</section>
+<section id="term-down-time-on-last">
+<h2>Down Time on Last</h2>
+<p class="summary">Whether the last split of a segment gets down time.</p>
+<p>Whether the last split in a segment gets down time. Turn it off when the last split ends at your destination or sleep stop, where extra buffer isn't needed.</p>
+</section>
+<nav class="pager" aria-label="More of the guide">
+<a class="prev" rel="prev" href="course.html"><small>Previous</small> Building a Course</a>
+<a class="next" rel="next" href="time.html"><small>Next</small> Time Definitions</a>
+</nav>
+</main>
+<nav class="topics" aria-label="Guide topics">
+<p><a href="../guide.html">Guide</a></p>
+<ul>
+<li><a href="../guide/getting-started.html">Getting Started</a></li>
+<li><a href="../guide/course.html">Building a Course</a></li>
+<li><a href="../guide/terms.html" aria-current="page">Key Terms</a></li>
+<li><a href="../guide/time.html">Time Definitions</a></li>
+<li><a href="../guide/gpx-maps.html">GPX, Maps &amp; Charts</a></li>
+<li><a href="../guide/race-sheet.html">Race Sheet &amp; Weather</a></li>
+<li><a href="../guide/fueling.html">Fueling</a></li>
+<li><a href="../guide/export.html">Export, Import &amp; Sharing</a></li>
+<li><a href="../guide/settings.html">Settings &amp; Accounts</a></li>
+<li><a href="../guide/disclaimers.html">Disclaimers</a></li>
+<li><a href="../guide/reference.html">Reference</a></li>
+</ul>
+</nav>
+</div>
+</body>
+</html>

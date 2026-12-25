@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>How to Plan a Multi-Day Bike Race or Ride | Ultra Cycling Planner</title>
+<meta name="description" content="Go from a GPX route to a race plan: set your speed, lay out segments and splits, add rest stops, and get projected arrival times." />
+<link rel="canonical" href="https://fsoto-gh.github.io/pages/cycling/calculator/guide/getting-started.html" />
+<meta property="og:title" content="How to Plan a Multi-Day Bike Race or Ride | Ultra Cycling Planner" />
+<meta property="og:description" content="Go from a GPX route to a race plan: set your speed, lay out segments and splits, add rest stops, and get projected arrival times." />
+<meta property="og:url" content="https://fsoto-gh.github.io/pages/cycling/calculator/guide/getting-started.html" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Ultra Cycling Planner" />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" href="../favicon/favicon.ico" type="image/x-icon" />
+<link rel="apple-touch-icon" href="../favicon/apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&amp;family=Barlow:wght@400;500;600&amp;display=swap" />
+<link rel="stylesheet" href="../guide/guide.css" />
+<script src="https://kit.fontawesome.com/216ac45999.js" crossorigin="anonymous" async></script>
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../">Ultra <span>Cycling</span> Planner</a>
+<a class="open-app" href="../">Open the planner</a>
+</header>
+<div class="layout">
+<main>
+<p class="breadcrumb"><a href="../guide.html">Guide</a> / Getting Started</p>
+<h1>How to Plan a Multi-Day Bike Race or Ride</h1>
+<p class="intro">Go from a GPX route to a race plan: set your speed, lay out segments and splits, add rest stops, and get projected arrival times.</p>
+<nav class="contents" aria-label="On this page">
+<ul>
+<li><a href="#how-it-works">How the Planner Works</a></li>
+<li><a href="#app-layout">App Layout &amp; Tabs</a></li>
+<li><a href="#examples">Examples</a></li>
+<li><a href="#quick-setup">Quick Setup</a></li>
+<li><a href="#gpx-tips">Choosing a Good GPX File</a></li>
+<li><a href="#autosave">Auto-Save &amp; Refresh Safety</a></li>
+</ul>
+</nav>
+<section id="how-it-works">
+<h2>How the Planner Works</h2>
+<p class="summary">The course structure and the usual steps from route to race plan.</p>
+<p>A plan is a hierarchy: <strong>Course → Segment → Split → Sub-Split</strong>.</p>
+<ul>
+<li>A <strong>segment</strong> is the riding you do before sleeping. It ends with optional sleep time.</li>
+<li>A <strong>split</strong> is the riding between two stops inside a segment. It can end at a rest stop and can contain one intermediate stop.</li>
+<li><strong>Sub-splits</strong> break a split into smaller pieces (by default, one per elapsed hour) for a finer view of pacing.</li>
+</ul>
+<p>A typical workflow:</p>
+<ol>
+<li><strong>Load a route</strong> with <strong>Load GPX</strong> (a .gpx file) or <strong>Search Routes</strong> (RideWithGPS). This is optional, but it unlocks maps, elevation, nearby stop search, city names, timezone detection and weather.</li>
+<li><strong>Set the course settings</strong> on the Course tab: Speed, Min Speed, Down Time Ratio, Speed ∆, Start Time and Timezone.</li>
+<li><strong>Build segments and splits</strong>, quickly with <strong>Quick Setup</strong>, then adjust individual splits.</li>
+<li><strong>Add rest stops</strong> with opening hours, so the app can warn when you would arrive while a stop is closed.</li>
+<li><strong>Review the Race Sheet</strong> tab: projected times for every segment and split, and the weather (<strong>Forecast</strong>).</li>
+<li><strong>Plan fueling</strong> for each split on the Fueling tab.</li>
+<li><strong>Export, save or share</strong> the plan: course JSON, cue sheet, race plan sheet or GPX.</li>
+</ol>
+<p>Results recalculate automatically within about 250 ms of each change once all required fields are valid.</p>
+</section>
+<section id="app-layout">
+<h2>App Layout &amp; Tabs</h2>
+<p class="summary">Where the toolbars are and what each tab is for.</p>
+<h3>Top bar</h3>
+<p><strong>Guide</strong>, <strong>Examples</strong>, <strong>My Plans</strong> (signed in), <strong>Load GPX</strong>, <strong>Search Routes</strong> (RideWithGPS), <strong>Settings</strong>, and <strong>Log in with Google</strong> / <strong>Sign out</strong>. On narrow screens these are in the menu.</p>
+<p>The Guide is also published as <a href="https://fsoto-gh.github.io/pages/cycling/calculator/guide.html">web pages</a>, which you can read or link to without opening the app.</p>
+<h3>Course header</h3>
+<p>Under the map: the validation status icon, the course name (click it on the Course tab to rename), and the course actions. <strong>Reset</strong> and <strong>Import</strong> appear on the Course tab; <strong>Forecast</strong> and <strong>GPX</strong> appear on the Race Sheet tab when a GPX route is loaded; <strong>Export</strong> appears on every tab. Signed in, <strong>Save</strong> / <strong>Save as…</strong>, <strong>Update</strong> and <strong>Share</strong> appear too.</p>
+<h3>Tabs</h3>
+<p>Tabs on the left are where you edit; the tab on the right is a read-only view of the results.</p>
+<ul>
+<li><strong><i class="fas fa-pencil-alt" aria-hidden="true"></i> Course</strong> — edit the course settings, segments, splits and rest stops.</li>
+<li><strong><i class="fas fa-utensils" aria-hidden="true"></i> Fueling</strong> — plan bottles, gels, chews and salt for each split against hourly carb, fluid and sodium targets.</li>
+<li><strong><i class="fas fa-file-alt" aria-hidden="true"></i> Race Sheet</strong> — the calculated results: course summary, every segment and split, ETA badges, weather and charts.</li>
+</ul>
+<p>The open tab is kept in the URL as <code>?tab=course</code>, <code>?tab=fueling</code> or <code>?tab=race_sheet</code>. Older links using <code>?tab=planning</code> or <code>?tab=projections</code> still open the right tab.</p>
+</section>
+<section id="examples">
+<h2>Examples</h2>
+<p class="summary">Load a pre-built course to explore the app.</p>
+<p>The <strong>Examples</strong> button in the top bar loads one of four pre-built courses:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Example</th><th>What it shows</th><th>GPX</th></tr></thead>
+<tbody>
+<tr><td>Simple — 100 mi Day Ride</td><td>One segment, 2 splits, a rest stop with hours</td><td>No</td></tr>
+<tr><td>Complex — 198 mi Multi-Day</td><td>2 segments with sleep, timezone overrides, per-day hours</td><td>No</td></tr>
+<tr><td>Mishigami 2025 — 1115.2 mi</td><td>10 splits with rest stops, fixed 50 mi sub-splits, 4 h sleep at the turnaround</td><td>Yes</td></tr>
+<tr><td>Trans Am Classic — ~4200 mi</td><td>18 segments across four timezones</td><td>Yes</td></tr>
+</tbody>
+</table></div>
+<p>If you have unsaved data, the app asks before replacing it. An example can also be opened by link: <code>?example=simple</code>, <code>complex</code>, <code>mishigami-2025</code> or <code>trans-am-2026</code>.</p>
+</section>
+<section id="quick-setup">
+<h2>Quick Setup</h2>
+<p class="summary">Lay out segments and splits along the whole route so they end exactly at the finish.</p>
+<p><strong><i class="fa-solid fa-bolt" aria-hidden="true"></i> Quick Setup</strong> (Course tab, segments toolbar) lays out segments and splits along a distance and makes them add up to it exactly, so the plan ends at the GPX finish instead of a little short or past it.</p>
+<ol>
+<li><strong>Build:</strong> <strong>Replace all segments</strong>, or <strong>Add after current plan</strong> to continue from where the plan ends. Add only shows when the plan has distances.</li>
+<li><strong>Course length</strong> comes from the GPX. When adding, it is the rest of the GPX (<strong>Distance to add</strong>), from the end of the plan to the finish. You can type another distance; <strong>Use GPX</strong> puts it back. Without a GPX, type the distance (replacing starts from the current plan's length).</li>
+<li><strong>Segments:</strong> <strong>By length</strong> (e.g. 250 mi each), <strong>By count</strong> (equal parts), or <strong>At route points</strong>: segments end at the places you tick. Controls from RideWithGPS are ticked to start with; GPX waypoints and RideWithGPS POIs within 1 km (0.6 mi) of the route are under <strong>Show more</strong>.</li>
+<li><strong>Splits:</strong> <strong>By length</strong> (e.g. 50 mi each) or <strong>By count</strong> per segment.</li>
+<li><strong>Leftover:</strong> what happens when a length doesn't divide evenly. Each card shows what it would make here.<ul>
+<li><strong>Short last split</strong> keeps every split the length you asked for and adds a shorter one at the end. A leftover shorter than <strong>Fold a leftover shorter than</strong> is added to the split before it instead, so you don't get a 0.8 mi split.</li>
+<li><strong>Add to the last split</strong> makes the last split longer.</li>
+<li><strong>Spread evenly</strong> makes all of them nearly the same length (within 0.1). The rule applies to segments made <strong>By length</strong> too.</li>
+</ul></li>
+<li><strong>Sleep</strong> per segment, with <strong>None after the last segment</strong> (on by default).</li>
+</ol>
+<p>The <strong>Preview</strong> draws the layout as a bar along the route (the current plan hatched when adding; a split that isn't the usual length is striped) and lists each segment with its split lengths, such as <code>5 × 50.0</code> <code>12.7</code>. It says whether the plan will end at the GPX finish, or how far short or past it.</p>
+<ul>
+<li><strong>Transit.</strong> With <strong>At route points</strong>, tick <strong>Transit</strong> on a segment between two points (a ferry crossing, say) and enter its time in minutes. It is built as a one-split transit segment with no sleep. See <em>Transit Segments</em>.</li>
+<li><strong>Open Auto-Name after building</strong> names the new segments and splits from the towns they connect.</li>
+<li><strong>Replacing a plan</strong> that has distances asks first, and says how many segments, splits, names and stops it removes. Choose <strong>Go back</strong> to keep them, then <strong>Add after current plan</strong>.</li>
+<li>In <strong>Target Distance</strong> mode the splits are written as distances from the start, carrying on from where the plan ends when adding.</li>
+<li>Distances are rounded to 0.1, and the last split takes up the rounding, so the total always matches. One Quick Setup makes at most 100 segments and 500 splits, and warns before making a split under 2 mi/km.</li>
+<li>Your choices (everything but the distance, route points and transit) are remembered for next time, with your settings, synced to your account when signed in.</li>
+</ul>
+</section>
+<section id="gpx-tips">
+<h2>Choosing a Good GPX File</h2>
+<p class="summary">Which GPX files load fast and give accurate elevation.</p>
+<p>Prefer a <strong>planned route</strong> export (for example from <strong>RideWithGPS</strong> or <strong>Komoot</strong>) over an activity recorded on a device. Activity files can hold tens of thousands of noisy points, which slow parsing on your device and inflate elevation figures.</p>
+<p>Surface tags in the file, if any, are read once for the whole route.</p>
+</section>
+<section id="autosave">
+<h2>Auto-Save &amp; Refresh Safety</h2>
+<p class="summary">What the browser keeps between visits and what it doesn't.</p>
+<ul>
+<li>The course is saved to this browser's <strong>localStorage</strong> about half a second after each change, and restored on load.</li>
+<li>The GPX file is saved to <strong>IndexedDB</strong> when you load it, so it survives a refresh without re-uploading.</li>
+<li>Settings are saved on this device, and to your account when you are signed in.</li>
+</ul>
+<p>Browser storage is per device and per browser. To keep a plan safely or move it to another device, <strong>Export</strong> the course JSON or, signed in, <strong>Save</strong> it to your account.</p>
+</section>
+<nav class="pager" aria-label="More of the guide">
+<a class="next" rel="next" href="course.html"><small>Next</small> Building a Course</a>
+</nav>
+</main>
+<nav class="topics" aria-label="Guide topics">
+<p><a href="../guide.html">Guide</a></p>
+<ul>
+<li><a href="../guide/getting-started.html" aria-current="page">Getting Started</a></li>
+<li><a href="../guide/course.html">Building a Course</a></li>
+<li><a href="../guide/terms.html">Key Terms</a></li>
+<li><a href="../guide/time.html">Time Definitions</a></li>
+<li><a href="../guide/gpx-maps.html">GPX, Maps &amp; Charts</a></li>
+<li><a href="../guide/race-sheet.html">Race Sheet &amp; Weather</a></li>
+<li><a href="../guide/fueling.html">Fueling</a></li>
+<li><a href="../guide/export.html">Export, Import &amp; Sharing</a></li>
+<li><a href="../guide/settings.html">Settings &amp; Accounts</a></li>
+<li><a href="../guide/disclaimers.html">Disclaimers</a></li>
+<li><a href="../guide/reference.html">Reference</a></li>
+</ul>
+</nav>
+</div>
+</body>
+</html>

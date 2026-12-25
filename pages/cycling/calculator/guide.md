@@ -56,6 +56,8 @@ Results recalculate automatically within about 250 ms of each change once all re
 
 **Guide**, **Examples**, **My Plans** (signed in), **Load GPX**, **Search Routes** (RideWithGPS), **Settings**, and **Log in with Google** / **Sign out**. On narrow screens these are in the menu.
 
+The Guide is also published as [web pages](https://fsoto-gh.github.io/pages/cycling/calculator/guide.html), which you can read or link to without opening the app.
+
 #### Course header
 
 Under the map: the validation status icon, the course name (click it on the Course tab to rename), and the course actions. **Reset** and **Import** appear on the Course tab; **Forecast** and **GPX** appear on the Race Sheet tab when a GPX route is loaded; **Export** appears on every tab. Signed in, **Save** / **Save as…**, **Update** and **Share** appear too.

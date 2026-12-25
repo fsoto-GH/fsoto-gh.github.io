@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Race Sheet: Arrival Times, Weather &amp; Climbs | Ultra Cycling Planner</title>
+<meta name="description" content="Read the projected times for every segment and split, with the forecast, significant climbs, unpaved stretches and a difficulty score." />
+<link rel="canonical" href="https://fsoto-gh.github.io/pages/cycling/calculator/guide/race-sheet.html" />
+<meta property="og:title" content="Race Sheet: Arrival Times, Weather &amp; Climbs | Ultra Cycling Planner" />
+<meta property="og:description" content="Read the projected times for every segment and split, with the forecast, significant climbs, unpaved stretches and a difficulty score." />
+<meta property="og:url" content="https://fsoto-gh.github.io/pages/cycling/calculator/guide/race-sheet.html" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Ultra Cycling Planner" />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" href="../favicon/favicon.ico" type="image/x-icon" />
+<link rel="apple-touch-icon" href="../favicon/apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&amp;family=Barlow:wght@400;500;600&amp;display=swap" />
+<link rel="stylesheet" href="../guide/guide.css" />
+<script src="https://kit.fontawesome.com/216ac45999.js" crossorigin="anonymous" async></script>
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../">Ultra <span>Cycling</span> Planner</a>
+<a class="open-app" href="../">Open the planner</a>
+</header>
+<div class="layout">
+<main>
+<p class="breadcrumb"><a href="../guide.html">Guide</a> / Race Sheet &amp; Weather</p>
+<h1>Race Sheet: Arrival Times, Weather &amp; Climbs</h1>
+<p class="intro">Read the projected times for every segment and split, with the forecast, significant climbs, unpaved stretches and a difficulty score.</p>
+<nav class="contents" aria-label="On this page">
+<ul>
+<li><a href="#race-sheet-overview">Reading the Race Sheet</a></li>
+<li><a href="#weather">Weather</a></li>
+<li><a href="#course-cues">Climbs &amp; Course Cues</a></li>
+<li><a href="#split-metrics-chart">Split Metrics Chart &amp; Difficulty Score</a></li>
+</ul>
+</nav>
+<section id="race-sheet-overview">
+<h2>Reading the Race Sheet</h2>
+<p class="summary">The course summary and the segment and split cards.</p>
+<p class="requires"><span>Needs a calculated course</span></p>
+<h3>Course summary</h3>
+<p>At the top: the course description, then <strong>Start</strong>, <strong>End</strong>, <strong>Distance</strong>, <strong>Elapsed</strong>, <strong>Active</strong>, <strong>Moving</strong>, <strong>Down</strong>, <strong>Sleep</strong>, <strong>Adj Time</strong>, <strong>Transit</strong>, and average <strong>Speed</strong> and <strong>Pace</strong> (both leave out transit segments).</p>
+<p>Further down: <strong>Moving / Down / Sleep / Adj Ratio</strong> (share of active time, with share of elapsed time in parentheses), <strong>Down / Moving</strong>, <strong>Active / Elapsed</strong>, <strong>Avg Split Distance</strong>, <strong>Avg Split Elevation</strong>, <strong>Avg Difficulty</strong>, <strong>Avg Subs (C/D/V)</strong>, the <strong>Split Metrics</strong> chart, and with weather and GPX, course-wide <strong>Wind Direction</strong>, <strong>Wind Impact</strong>, <strong>Grade Distribution</strong>, <strong>Min Grade</strong> and <strong>Max Grade</strong>.</p>
+<h3>Segments and splits</h3>
+<p>Each segment shows elapsed time, pace, start and end times, and moving, down and sleep time. Each split shows its pacing, ETA badge, and in <em>More details</em>, separate <strong>ETA</strong> and <strong>Depart By</strong> rows when it has adjustment time. The <em>Results</em> accordion holds the stats grid, weather cards and sub-split table.</p>
+</section>
+<section id="weather">
+<h2>Weather</h2>
+<p class="summary">Loading the forecast and what each weather figure means.</p>
+<p class="requires"><span>Needs a GPX route</span> <span>Needs a calculated course</span></p>
+<p>Click <strong><i class="fa-solid fa-cloud-sun" aria-hidden="true"></i> Forecast</strong> on the Race Sheet toolbar to load weather from <strong>Open-Meteo</strong>; it isn't loaded automatically. The app samples every <strong>15 minutes</strong> of your projected ride, at your estimated position, and uses the nearest hourly reading.</p>
+<ul>
+<li>Dates from 7 days ago to 16 days ahead use the forecast; older dates use the historical archive. Further ahead there's no data and the button is disabled.</li>
+<li>Weather is cleared whenever the results change; click <strong>Forecast</strong> again. Data fetched in the last hour is reused.</li>
+</ul>
+<h3>Where it shows</h3>
+<ul>
+<li><strong>Headers</strong> — a weather icon, temperature, wind arrow and speed for the first → last sample of each split, plus a hi/lo range.</li>
+<li><strong>Stats grid</strong> (in <em>Results</em>):<ul>
+<li><strong>Rainy Splits</strong> — splits whose last sample has a precipitation probability of 30% or more. Archive data has no probability, so there any precipitation counts.</li>
+<li><strong>Avg Humidity</strong> — mean of the samples.</li>
+<li><strong>Wind Direction</strong> — share of samples with wind from N, E, S and W.</li>
+<li><strong>Wind Impact</strong> — share of samples that are headwind (within 45° of your direction), tailwind (135° or more behind) or crosswind. Your direction is the straight line from the split's start to its end.</li>
+<li><strong>Hi / Lo</strong> — highest and lowest temperature among the split's samples.</li>
+</ul></li>
+<li><strong>Weather cards</strong> for each split's start and end: temperature, feels-like, wind, gusts, precipitation, humidity and conditions.</li>
+<li><strong>The course map</strong>: wind arrows and the Temp / Wind / Cover chart.</li>
+</ul>
+</section>
+<section id="course-cues">
+<h2>Climbs &amp; Course Cues</h2>
+<p class="summary">Significant climbs, long unpaved stretches and highway on each split, with ETA and light.</p>
+<p class="requires"><span>Needs a GPX route</span> <span>Needs a calculated course</span></p>
+<p>Each Race Sheet split lists its <strong>course cues</strong> under the map, in course order:</p>
+<ul>
+<li><strong><i class="fa-solid fa-mountain" aria-hidden="true"></i> Climbs</strong> — the climbs your settings list (below), with gain, average and steepest grade, and with a RideWithGPS route how much of the climb is unpaved.</li>
+<li><strong><i class="fa-solid fa-mound" aria-hidden="true"></i> Unpaved</strong> — with a RideWithGPS route, unpaved stretches at least as long as your cut-off (default 1.5 mi / 2.4 km). <em>Detail</em> says whether it's gravel, partly tagged gravel, or unpaved of an untagged type. Useful for planning where to push or make a gap.</li>
+<li><strong><i class="fa-solid fa-car-side" aria-hidden="true"></i> Highway</strong> — with a RideWithGPS route, every motorway, trunk or primary stretch, however short.</li>
+</ul>
+<p>Each cue shows its start and end (course distance), length, <strong>ETA</strong> at its start, and the <strong>Light</strong>: <em>Day</em>, <em>Dawn</em> or <em>Dusk</em> (civil twilight, when the sun is up to 6° below the horizon) or <em>Dark</em>. When the light changes along the stretch it shows both, such as <em>Dark → Dawn</em>.</p>
+<ul>
+<li>The <strong>Climbs</strong>, <strong>Unpaved</strong> and <strong>Highway</strong> buttons show or hide each kind on every split; the choice is saved with your settings. Climbs and Unpaved are on and Highway off until you change them. The count on each is the split's total, shown or not.</li>
+<li>ETAs spread the split's riding time evenly over its distance, as the intermediate stop's ETA does, so the top of a long climb comes a little later in practice. A time in another time zone than the course's shows its zone.</li>
+<li>Unpaved and highway stretches are measured as in <a href="gpx-maps.html#surface-roads">Surface &amp; Roads</a>: breaks under 0.2 km (0.12 mi) don't split them.</li>
+</ul>
+<h3>Climbs</h3>
+<p>A climb runs from a low point to the top, and counts when it averages at least <strong>3%</strong> over at least <strong>0.5 km (0.3 mi)</strong>. Short dips (under 10 m, or a quarter of the height gained so far) don't end it. Elevation is smoothed over about 140 m first, so GPS noise doesn't make or break climbs. A climb that crosses a split end belongs to the split it starts in.</p>
+<p>Its <strong>category</strong> comes from its score, length (m) × average grade (%), much as Strava and bike computers rate climbs:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Category</th><th>Score</th></tr></thead>
+<tbody>
+<tr><td>HC</td><td>80,000 or more</td></tr>
+<tr><td>Cat 1</td><td>64,000</td></tr>
+<tr><td>Cat 2</td><td>32,000</td></tr>
+<tr><td>Cat 3</td><td>16,000</td></tr>
+<tr><td>Cat 4</td><td>8,000</td></tr>
+</tbody>
+</table></div>
+<p><strong>Settings → Race Sheet</strong> chooses which climbs are listed: <strong>All climbs</strong>, or <strong>Cat 4</strong>, <strong>Cat 3</strong> or <strong>Cat 2 and harder</strong> (default Cat 4). <strong>Also list shorter climbs with a pitch of at least</strong> (default on, 12%) adds climbs below that category whose steepest 100 m reaches the grade, shown as <strong>Steep</strong>. Rolling terrain is full of short, steep climbs that score below Cat 4; lower the grade if they matter to you.</p>
+<p>Split and segment headers show <strong><i class="fa-solid fa-mountain" aria-hidden="true"></i> N climbs</strong>: how many listed climbs start there. Hover it for the mix by category and the steepest pitch.</p>
+</section>
+<section id="split-metrics-chart">
+<h2>Split Metrics Chart &amp; Difficulty Score</h2>
+<p class="summary">The per-split chart and how the 0–100 difficulty score is calculated.</p>
+<p class="requires"><span>Needs a calculated course</span></p>
+<p>In the Race Sheet course summary, <strong>Split Metrics</strong> charts each split: a <strong>distance</strong> bar, <strong>elevation</strong> gain and loss bars, and a <strong>difficulty</strong> line (0–100) with its subscores. Without a GPX it shows distance only. The x-axis shows split numbers; hover for the segment and split names.</p>
+<h3>Inputs (from the GPX)</h3>
+<ul>
+<li><code>steepPct</code> — share of distance steeper than 5% (up or down).</li>
+<li><code>avgGradePct</code>, <code>maxGradePct</code>, <code>minGradePct</code> — average grade, steepest climb, steepest descent.</li>
+<li><code>gradeBuckets</code> — share of distance in each 2% bucket (<code>b2</code>…<code>b18plus</code> climbing, <code>bn2</code>…<code>bn18plus</code> descending).</li>
+</ul>
+<h3>Formula</h3>
+<pre><code>climb               = clamp(0..60, steepPct×0.5 + max(0, avgGradePct)×5 + max(0, maxGradePct−3)×2.5)
+minDescentSeverity  = clamp(0..1, (−minGradePct − 4) / 10)
+steepDescentPct     = bn8 + bn10 + bn12 + bn14 + bn16 + bn18 + bn18plus
+descentDistribution = clamp(0..1, steepDescentPct / 35)
+technicalDescent    = clamp(0..25, 25 × (0.4×minDescentSeverity + 0.6×descentDistribution))
+spreadComponent     = clamp(0..8, |maxGradePct − minGradePct| / 2)
+distributionComponent = clamp(0..7, extremePct×0.08 + mixedPct×0.03)
+variability         = clamp(0..15, spreadComponent + distributionComponent)
+totalDifficulty     = clamp(0..100, climb + technicalDescent + variability)</code></pre>
+<p><code>extremePct</code> sums the buckets at 10% grade or steeper (both directions); <code>mixedPct</code> sums the 2–8% buckets (<code>b4</code>, <code>b6</code>, <code>b8</code>, <code>bn4</code>, <code>bn6</code>, <code>bn8</code>). Each subscore is rounded before the total.</p>
+<h3>Strengths and limits</h3>
+<ul>
+<li>It captures <em>where</em> the effort is (steep ramps, technical descents), not just distance, and updates instantly.</li>
+<li>The weights are engineering judgment, not fitted to riders. It ignores rider power, weight, fatigue, bike, road surface, weather and stops, and it depends on GPX quality.</li>
+<li>It could improve by calibrating against real ride outcomes, adding rider profiles (climbing, descending, fatigue), and adjusting for weather and surface.</li>
+</ul>
+</section>
+<nav class="pager" aria-label="More of the guide">
+<a class="prev" rel="prev" href="gpx-maps.html"><small>Previous</small> GPX, Maps &amp; Charts</a>
+<a class="next" rel="next" href="fueling.html"><small>Next</small> Fueling</a>
+</nav>
+</main>
+<nav class="topics" aria-label="Guide topics">
+<p><a href="../guide.html">Guide</a></p>
+<ul>
+<li><a href="../guide/getting-started.html">Getting Started</a></li>
+<li><a href="../guide/course.html">Building a Course</a></li>
+<li><a href="../guide/terms.html">Key Terms</a></li>
+<li><a href="../guide/time.html">Time Definitions</a></li>
+<li><a href="../guide/gpx-maps.html">GPX, Maps &amp; Charts</a></li>
+<li><a href="../guide/race-sheet.html" aria-current="page">Race Sheet &amp; Weather</a></li>
+<li><a href="../guide/fueling.html">Fueling</a></li>
+<li><a href="../guide/export.html">Export, Import &amp; Sharing</a></li>
+<li><a href="../guide/settings.html">Settings &amp; Accounts</a></li>
+<li><a href="../guide/disclaimers.html">Disclaimers</a></li>
+<li><a href="../guide/reference.html">Reference</a></li>
+</ul>
+</nav>
+</div>
+</body>
+</html>

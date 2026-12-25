@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>How the Pacing Calculation Works | Ultra Cycling Planner</title>
+<meta name="description" content="The exact steps used to project times, with default values and limits, the course JSON format, URL parameters and browser storage." />
+<link rel="canonical" href="https://fsoto-gh.github.io/pages/cycling/calculator/guide/reference.html" />
+<meta property="og:title" content="How the Pacing Calculation Works | Ultra Cycling Planner" />
+<meta property="og:description" content="The exact steps used to project times, with default values and limits, the course JSON format, URL parameters and browser storage." />
+<meta property="og:url" content="https://fsoto-gh.github.io/pages/cycling/calculator/guide/reference.html" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Ultra Cycling Planner" />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" href="../favicon/favicon.ico" type="image/x-icon" />
+<link rel="apple-touch-icon" href="../favicon/apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&amp;family=Barlow:wght@400;500;600&amp;display=swap" />
+<link rel="stylesheet" href="../guide/guide.css" />
+<script src="https://kit.fontawesome.com/216ac45999.js" crossorigin="anonymous" async></script>
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../">Ultra <span>Cycling</span> Planner</a>
+<a class="open-app" href="../">Open the planner</a>
+</header>
+<div class="layout">
+<main>
+<p class="breadcrumb"><a href="../guide.html">Guide</a> / Reference</p>
+<h1>How the Pacing Calculation Works</h1>
+<p class="intro">The exact steps used to project times, with default values and limits, the course JSON format, URL parameters and browser storage.</p>
+<nav class="contents" aria-label="On this page">
+<ul>
+<li><a href="#calculation">How the Calculation Works</a></li>
+<li><a href="#defaults-limits">Defaults &amp; Limits</a></li>
+<li><a href="#course-json">Course JSON Format</a></li>
+<li><a href="#url-parameters">URL Parameters</a></li>
+<li><a href="#browser-storage">Browser Storage</a></li>
+</ul>
+</nav>
+<section id="calculation">
+<h2>How the Calculation Works</h2>
+<p class="summary">The exact steps the app uses to project times.</p>
+<p>The calculation runs in your browser, in this order:</p>
+<ol>
+<li>In <strong>Target</strong> mode, markers are turned into split lengths (each marker minus the previous one).</li>
+<li>The rolling speed starts at the course <strong>Speed</strong>.</li>
+<li>For each segment:<ul>
+<li>A <strong>transit</strong> segment takes its Transit Time and moves the position by its Distance. The rolling speed passes through unchanged.</li>
+<li>Otherwise, segment overrides apply: Speed (else the rolling speed), Min Speed, Down Time Ratio and Speed Delta (else the course values). A segment Speed below its Min Speed is an error; an inherited speed below it is raised to it.</li>
+</ul></li>
+<li>For each split in a riding segment:<ul>
+<li>A split <strong>Speed</strong> replaces the rolling speed.</li>
+<li>moving time = distance ÷ speed.</li>
+<li>down time = the split's Down Time if set, else moving time × Down Time Ratio; zero on the last split when <em>Down Time on Last</em> is off.</li>
+<li>ETA = start + moving + down; Depart By = ETA + adjustment time. The next split starts at Depart By.</li>
+<li>Then rolling speed = max(speed + Speed Delta, Min Speed).</li>
+</ul></li>
+<li>The next segment starts after the previous one's <strong>sleep</strong>. The course ends after the last segment and its sleep.</li>
+<li>Sub-splits divide each split's distance by the sub-split mode and share its down time evenly (Hourly fills each hour); adjustment time isn't applied to them.</li>
+</ol>
+</section>
+<section id="defaults-limits">
+<h2>Defaults &amp; Limits</h2>
+<p class="summary">Default values, allowed ranges and timing constants.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Setting</th><th>Default</th><th>Allowed</th></tr></thead>
+<tbody>
+<tr><td>Units / Distance Mode</td><td>Imperial / Split</td><td>—</td></tr>
+<tr><td>Speed, Min Speed</td><td>blank (required)</td><td>≥ 0</td></tr>
+<tr><td>Down Time Ratio</td><td>0</td><td>0–1</td></tr>
+<tr><td>Speed ∆</td><td>0</td><td>any</td></tr>
+<tr><td>Sub-Split Mode</td><td>Hourly; Fixed <em>Last Threshold</em> 20</td><td>—</td></tr>
+<tr><td>Start Time / Timezone</td><td>now / browser timezone</td><td>—</td></tr>
+<tr><td>Description</td><td>—</td><td>400 characters</td></tr>
+<tr><td>Intermediate stop</td><td>—</td><td>splits ≥ 20 mi (32 km)</td></tr>
+<tr><td>ETA margins</td><td>15 / 7 min</td><td>whole minutes ≥ 0</td></tr>
+<tr><td>Stop search radius</td><td>1 km</td><td>0.5–25 mi or 1–40 km</td></tr>
+<tr><td>Unpaved cue cut-off</td><td>1.5 mi / 2.4 km</td><td>0.1–62 mi or 0.1–100 km</td></tr>
+<tr><td>Climbs listed</td><td>Cat 4 and harder</td><td>All, Cat 4, 3 or 2 and harder</td></tr>
+<tr><td>Steep pitch</td><td>12% (on)</td><td>4–30%, or off</td></tr>
+<tr><td>Fluid units</td><td>Match course</td><td>course, ml, fl oz</td></tr>
+<tr><td>Hourly targets</td><td>blank</td><td>≥ 0</td></tr>
+<tr><td>Sodium replaced</td><td>100%</td><td>0–100%</td></tr>
+<tr><td>Sip cadence</td><td>10 min</td><td>1–60, whole</td></tr>
+<tr><td>Solid offset</td><td>5 min</td><td>≥ 0.01 and &lt; sip cadence</td></tr>
+<tr><td>Minimum solid gap</td><td>30 min</td><td>0–180</td></tr>
+<tr><td>Concentration cap</td><td>12%</td><td>5–30%, steps of 0.5</td></tr>
+<tr><td>Rolling window</td><td>60 min</td><td>10–240, steps of 10</td></tr>
+<tr><td>Sweat rate / sodium / deficit</td><td>blank</td><td>≥ 0</td></tr>
+<tr><td>Planning temperature</td><td>blank (tests' average)</td><td>−30–55 °C</td></tr>
+<tr><td>Heat sensitivity</td><td>blank (fitted)</td><td>0–0.2 L/h per °C</td></tr>
+<tr><td>Recency half-life</td><td>42 days</td><td>1–730 days or blank</td></tr>
+<tr><td>Sweat test duration</td><td>—</td><td>≥ 20 min</td></tr>
+<tr><td>Fueling plan length</td><td>—</td><td>1 min – 24 h</td></tr>
+<tr><td>Quick Setup</td><td>1 segment; 50 mi / 80 km splits; leftover under 10 mi / 16 km folded in</td><td>100 segments, 500 splits</td></tr>
+<tr><td>Auto-Name template</td><td>—</td><td>200 characters</td></tr>
+<tr><td>Auto-Name place corrections</td><td>—</td><td>200 per plan, 80 characters each</td></tr>
+<tr><td>Saved plan size</td><td>—</td><td>2 MB</td></tr>
+</tbody>
+</table></div>
+<p>Timing: results recalculate 250 ms after typing stops; the course auto-saves after 500 ms; GPX distance tolerance is ±0.05 mi/km; under-target flag below 90%; weather every 15 min, 50 points per request, cached 1 h; city labels one per second, cached 30 days.</p>
+</section>
+<section id="course-json">
+<h2>Course JSON Format</h2>
+<p class="summary">The fields of an exported course file and how they map to the UI.</p>
+<p>An exported course is a JSON object. Numbers typed into the form are stored as <strong>strings</strong>, distances and speeds are in the course <code>unitSystem</code>, and every time field is in <strong>minutes</strong>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>JSON field</th><th>UI label / meaning</th></tr></thead>
+<tbody>
+<tr><td><code>name</code>, <code>description</code></td><td>Course name, Description</td></tr>
+<tr><td><code>unitSystem</code></td><td>Units: <code>imperial</code> or <code>metric</code></td></tr>
+<tr><td><code>mode</code></td><td>Distance Mode: <code>distance</code> (Split) or <code>target_distance</code> (Target)</td></tr>
+<tr><td><code>init_moving_speed</code>, <code>min_moving_speed</code></td><td>Speed, Min Speed</td></tr>
+<tr><td><code>down_time_ratio</code>, <code>split_delta</code></td><td>Down Time Ratio, Speed ∆</td></tr>
+<tr><td><code>start_time</code>, <code>timezone</code></td><td>Start Time (<code>YYYY-MM-DDTHH:MM</code>, read in <code>timezone</code>), Timezone (IANA name)</td></tr>
+<tr><td><code>sub_split_mode</code></td><td><code>hour</code>, <code>even</code>, <code>fixed</code> or <code>custom</code>, with <code>sub_split_count</code>, <code>sub_split_distance</code>, <code>last_sub_split_threshold</code>, <code>sub_split_distances</code></td></tr>
+<tr><td><code>gpxFileName</code>, <code>rwgpsRouteId</code></td><td>The GPX to restore from this browser; the RideWithGPS route</td></tr>
+<tr><td><code>segments[]</code></td><td>Segments, in order</td></tr>
+<tr><td>segment <code>sleep_time</code></td><td>Sleep Time (min)</td></tr>
+<tr><td>segment <code>include_end_down_time</code></td><td>Down Time on Last</td></tr>
+<tr><td>segment <code>down_time_ratio</code>, <code>split_delta</code>, <code>moving_speed</code>, <code>min_moving_speed</code></td><td>Optional overrides (blank = inherit)</td></tr>
+<tr><td>segment <code>nullified</code>, <code>fixed_elapsed_time</code></td><td>Transit toggle, Transit Time (min)</td></tr>
+<tr><td>segment <code>splits[]</code></td><td>Splits, in order</td></tr>
+<tr><td>split <code>distance</code></td><td>Distance (length, or marker in Target mode)</td></tr>
+<tr><td>split <code>moving_speed</code>, <code>down_time</code>, <code>adjustment_time</code></td><td>Speed, Down Time (min), Adj. Time (min)</td></tr>
+<tr><td>split <code>differentTimezone</code>, <code>timezone</code>, <code>tzManuallySet</code></td><td>Split Timezone override</td></tr>
+<tr><td>split <code>sub_split_override</code></td><td>Use the split's own sub-split fields</td></tr>
+<tr><td>split <code>rest_stop</code>, <code>intermediate_stop</code></td><td>Stops: <code>enabled</code>, <code>name</code>, <code>address</code>, <code>alt</code> (Alt URL), <code>lat</code>, <code>lon</code>, <code>googlePlaceId</code>, <code>sameHoursEveryDay</code>, <code>allDays</code>, <code>perDay</code></td></tr>
+<tr><td>split <code>notes</code></td><td>Notes</td></tr>
+<tr><td>split <code>nutrition</code></td><td>The split's fueling plan (planner document)</td></tr>
+</tbody>
+</table></div>
+<p>Hours entries are <code>{ &quot;mode&quot;: &quot;hours&quot; | &quot;24h&quot; | &quot;closed&quot;, &quot;opens&quot;: &quot;HH:MM&quot;, &quot;closes&quot;: &quot;HH:MM&quot; }</code>; <code>perDay</code> runs Monday to Sunday. The intermediate stop is positioned by <code>lat</code>/<code>lon</code>; its <code>distance</code> field isn't saved.</p>
+</section>
+<section id="url-parameters">
+<h2>URL Parameters</h2>
+<p class="summary">Links that open a tab, an example or a shared plan.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Parameter</th><th>Effect</th></tr></thead>
+<tbody>
+<tr><td><code>?tab=course</code> / <code>fueling</code> / <code>race_sheet</code></td><td>Opens that tab (<code>planning</code> and <code>projections</code> still work).</td></tr>
+<tr><td><code>?example=&lt;name&gt;</code></td><td>Loads an example: <code>simple</code>, <code>complex</code>, <code>mishigami-2025</code>, <code>trans-am-2026</code>.</td></tr>
+<tr><td><code>?race_plan=&lt;id&gt;</code></td><td>Loads a saved plan (public, or your own).</td></tr>
+</tbody>
+</table></div>
+</section>
+<section id="browser-storage">
+<h2>Browser Storage</h2>
+<p class="summary">What the app keeps in this browser, and under which keys.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Where</th><th>Key</th><th>Holds</th></tr></thead>
+<tbody>
+<tr><td>localStorage</td><td><code>ultra-cycling-planner-form</code></td><td>The current course</td></tr>
+<tr><td>localStorage</td><td><code>ultra-cycling-planner-active-plan</code>, <code>ultra-cycling-planner-plan-clean</code></td><td>The loaded saved plan and its last-saved state</td></tr>
+<tr><td>localStorage</td><td><code>user_settings_v1</code>, <code>user_settings_account</code></td><td>Settings, and the account they last synced with</td></tr>
+<tr><td>localStorage</td><td><code>rwgps_access_token</code>, <code>rwgps_user_id</code></td><td>RideWithGPS authorization</td></tr>
+<tr><td>localStorage</td><td><code>geo:*</code></td><td>Cached city labels</td></tr>
+<tr><td>localStorage</td><td><code>split_map_route_colour_v1</code></td><td>How split maps colour the route (Plain, Surface, Road or Light)</td></tr>
+<tr><td>localStorage</td><td><code>cpc-anthropic-key</code></td><td>Your Anthropic API key for the <a href="settings.html#ai-assistant">AI Assistant</a>, deleted when you sign out</td></tr>
+<tr><td>localStorage</td><td><code>cpc-anthropic-key-owner</code></td><td>Which account saved that key</td></tr>
+<tr><td>localStorage</td><td><code>cpc-assistant-width</code></td><td>The width you dragged the docked <a href="settings.html#ai-assistant">AI Assistant</a> panel to</td></tr>
+<tr><td>localStorage</td><td><code>cpc-assistant-chat:…</code></td><td>Saved <a href="settings.html#ai-assistant-chats">AI Assistant chats</a>, one per account and plan</td></tr>
+<tr><td>localStorage</td><td><code>cpc-assistant-local-plan</code></td><td>Which saved chat belongs to the unsaved plan in the form</td></tr>
+<tr><td>IndexedDB</td><td><code>ultra-cycling-planner-gpx</code></td><td>GPX files, by file name and as <code>current</code></td></tr>
+<tr><td>sessionStorage</td><td><code>om-*</code></td><td>Cached weather (1 hour)</td></tr>
+</tbody>
+</table></div>
+<p>Clearing this site's data in the browser removes all of it.</p>
+</section>
+<nav class="pager" aria-label="More of the guide">
+<a class="prev" rel="prev" href="disclaimers.html"><small>Previous</small> Disclaimers</a>
+</nav>
+</main>
+<nav class="topics" aria-label="Guide topics">
+<p><a href="../guide.html">Guide</a></p>
+<ul>
+<li><a href="../guide/getting-started.html">Getting Started</a></li>
+<li><a href="../guide/course.html">Building a Course</a></li>
+<li><a href="../guide/terms.html">Key Terms</a></li>
+<li><a href="../guide/time.html">Time Definitions</a></li>
+<li><a href="../guide/gpx-maps.html">GPX, Maps &amp; Charts</a></li>
+<li><a href="../guide/race-sheet.html">Race Sheet &amp; Weather</a></li>
+<li><a href="../guide/fueling.html">Fueling</a></li>
+<li><a href="../guide/export.html">Export, Import &amp; Sharing</a></li>
+<li><a href="../guide/settings.html">Settings &amp; Accounts</a></li>
+<li><a href="../guide/disclaimers.html">Disclaimers</a></li>
+<li><a href="../guide/reference.html" aria-current="page">Reference</a></li>
+</ul>
+</nav>
+</div>
+</body>
+</html>

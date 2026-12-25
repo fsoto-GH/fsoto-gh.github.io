@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Weather, Stop &amp; Surface Data Accuracy | Ultra Cycling Planner</title>
+<meta name="description" content="How far to trust the weather forecast, stop hours, addresses and surface data in a ride plan, and which devices are supported." />
+<link rel="canonical" href="https://fsoto-gh.github.io/pages/cycling/calculator/guide/disclaimers.html" />
+<meta property="og:title" content="Weather, Stop &amp; Surface Data Accuracy | Ultra Cycling Planner" />
+<meta property="og:description" content="How far to trust the weather forecast, stop hours, addresses and surface data in a ride plan, and which devices are supported." />
+<meta property="og:url" content="https://fsoto-gh.github.io/pages/cycling/calculator/guide/disclaimers.html" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Ultra Cycling Planner" />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" href="../favicon/favicon.ico" type="image/x-icon" />
+<link rel="apple-touch-icon" href="../favicon/apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&amp;family=Barlow:wght@400;500;600&amp;display=swap" />
+<link rel="stylesheet" href="../guide/guide.css" />
+<script src="https://kit.fontawesome.com/216ac45999.js" crossorigin="anonymous" async></script>
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../">Ultra <span>Cycling</span> Planner</a>
+<a class="open-app" href="../">Open the planner</a>
+</header>
+<div class="layout">
+<main>
+<p class="breadcrumb"><a href="../guide.html">Guide</a> / Disclaimers</p>
+<h1>Weather, Stop &amp; Surface Data Accuracy</h1>
+<p class="intro">How far to trust the weather forecast, stop hours, addresses and surface data in a ride plan, and which devices are supported.</p>
+<nav class="contents" aria-label="On this page">
+<ul>
+<li><a href="#weather-accuracy">Weather Data Accuracy</a></li>
+<li><a href="#weather-rate-limits">Weather Fetching &amp; Rate Limits</a></li>
+<li><a href="#data-accuracy">Stop Data Accuracy</a></li>
+<li><a href="#surface-road-data">Surface &amp; Road Data</a></li>
+<li><a href="#address-resolution">Address Resolution</a></li>
+<li><a href="#browser-support">Browser &amp; Device Support</a></li>
+</ul>
+</nav>
+<section id="weather-accuracy">
+<h2>Weather Data Accuracy</h2>
+<p class="summary">Why the weather is an estimate, especially far ahead.</p>
+<p>Each 15-minute sample uses the <strong>nearest hourly</strong> reading for a point rounded to about 1 km, so changes within the hour are smoothed out.</p>
+<p>Samples are only as good as the timing: ride faster or slower than projected, or stop longer, and you'll be somewhere else at that time. Forecasts more than a few days out are much less reliable, and archive dates have no precipitation probability.</p>
+<p>Wind impact compares the wind with the straight line from each split's start to its end, so it can misjudge long, winding or out-and-back splits. Shorter splits give a truer result.</p>
+</section>
+<section id="weather-rate-limits">
+<h2>Weather Fetching &amp; Rate Limits</h2>
+<p class="summary">How weather is fetched, and what to do when some is missing.</p>
+<p>Weather comes from <strong>Open-Meteo</strong>, straight from your browser. The free API takes <strong>50 locations per request</strong>, so long routes are fetched in batches, one after another with a 200 ms pause, to stay within the free limits (600 calls a minute, 5,000 an hour). Data appears <strong>progressively</strong> as batches finish, and results are cached in the browser tab for an hour.</p>
+<p><strong>Failed requests aren't retried.</strong> If a batch fails (for example with <em>429 Too Many Requests</em>), those points have no weather. Wait a minute and click <strong>Forecast</strong> again. Long routes can take a minute or more.</p>
+</section>
+<section id="data-accuracy">
+<h2>Stop Data Accuracy</h2>
+<p class="summary">Verify stop addresses and hours before relying on them.</p>
+<p>Stop data, addresses and hours come from <strong>OpenStreetMap</strong> volunteers, and accuracy varies. <strong>Verify addresses and hours yourself</strong> before relying on them for an event. With Google Places access, results come from Google Places and match what Google Maps shows.</p>
+</section>
+<section id="surface-road-data">
+<h2>Surface &amp; Road Data</h2>
+<p class="summary">Where the surface and road types come from, and how far to trust them.</p>
+<p class="requires"><span>Needs RideWithGPS</span></p>
+<p>Surface and road types come from <strong>OpenStreetMap</strong> tags, passed on by <strong>RideWithGPS</strong>. Volunteers map them, so coverage and accuracy vary by region, and tags can be years out of date.</p>
+<ul>
+<li>Many roads are tagged only <em>paved</em> or <em>unpaved</em>. Gravel counts only roads tagged as gravel, so it can be far below the unpaved share.</li>
+<li>A surface tag says what a road is made of, not what state it's in: fresh gravel, washboard, mud after rain and minimum-maintenance roads can all carry the same tag.</li>
+<li>Road type describes the road's role in the network, not how busy it is at the time you ride it.</li>
+</ul>
+<p>Check unfamiliar stretches yourself (satellite or street-level imagery, recent rides, the event's notes) before relying on them.</p>
+</section>
+<section id="address-resolution">
+<h2>Address Resolution</h2>
+<p class="summary">What happens when a stop has no usable address.</p>
+<p>The nearby stop search tries to fix missing or broken addresses by reverse geocoding; when that fails, the coordinates are shown instead. Overpass queries fall back through several public mirrors if one is slow or down.</p>
+</section>
+<section id="browser-support">
+<h2>Browser &amp; Device Support</h2>
+<p class="summary">Supported screen sizes and input devices.</p>
+<p>The app needs a modern browser.</p>
+<p><strong>Phones:</strong> the phone layout is designed for <strong>iPhone 17 / iPhone 17 Pro in portrait (402 px wide)</strong> and is also checked on iPhone 17 Pro Max (440 px). Narrower screens aren't supported. On a phone:</p>
+<ul>
+<li>The course header always shows <strong>Export</strong>, <strong>Share</strong> and <strong>Save</strong> in the same places; everything else (Reset, Import, Update, Forecast, GPX) is in the <strong>⋯</strong> menu, which lists only what the current tab offers. On any screen, the header also switches to this layout when the course name is too long to fit beside the full row of buttons.</li>
+<li>Number fields open the iPhone keypad instead of showing ▲/▼ buttons.</li>
+<li>Splits use the full screen width; a coloured stripe on the left shows they belong to the segment above.</li>
+<li>The Race Sheet summary and its <strong>More details</strong> use the same two-column list, and hide rows that are zero or repeat another (Sleep, Adj Time, Transit, and Active when there's no sleep). Tap the course description to read all of it.</li>
+</ul>
+<p><strong>Tablets and computers</strong> show the map and form side by side and fit more of each split on screen.</p>
+</section>
+<nav class="pager" aria-label="More of the guide">
+<a class="prev" rel="prev" href="settings.html"><small>Previous</small> Settings &amp; Accounts</a>
+<a class="next" rel="next" href="reference.html"><small>Next</small> Reference</a>
+</nav>
+</main>
+<nav class="topics" aria-label="Guide topics">
+<p><a href="../guide.html">Guide</a></p>
+<ul>
+<li><a href="../guide/getting-started.html">Getting Started</a></li>
+<li><a href="../guide/course.html">Building a Course</a></li>
+<li><a href="../guide/terms.html">Key Terms</a></li>
+<li><a href="../guide/time.html">Time Definitions</a></li>
+<li><a href="../guide/gpx-maps.html">GPX, Maps &amp; Charts</a></li>
+<li><a href="../guide/race-sheet.html">Race Sheet &amp; Weather</a></li>
+<li><a href="../guide/fueling.html">Fueling</a></li>
+<li><a href="../guide/export.html">Export, Import &amp; Sharing</a></li>
+<li><a href="../guide/settings.html">Settings &amp; Accounts</a></li>
+<li><a href="../guide/disclaimers.html" aria-current="page">Disclaimers</a></li>
+<li><a href="../guide/reference.html">Reference</a></li>
+</ul>
+</nav>
+</div>
+</body>
+</html>

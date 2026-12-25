@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cue Sheets, Race Plans &amp; Split GPX Export | Ultra Cycling Planner</title>
+<meta name="description" content="Print a cue sheet or a large-print race plan, download all or part of the route as GPX, back up a course as JSON, and share a plan by link." />
+<link rel="canonical" href="https://fsoto-gh.github.io/pages/cycling/calculator/guide/export.html" />
+<meta property="og:title" content="Cue Sheets, Race Plans &amp; Split GPX Export | Ultra Cycling Planner" />
+<meta property="og:description" content="Print a cue sheet or a large-print race plan, download all or part of the route as GPX, back up a course as JSON, and share a plan by link." />
+<meta property="og:url" content="https://fsoto-gh.github.io/pages/cycling/calculator/guide/export.html" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Ultra Cycling Planner" />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" href="../favicon/favicon.ico" type="image/x-icon" />
+<link rel="apple-touch-icon" href="../favicon/apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&amp;family=Barlow:wght@400;500;600&amp;display=swap" />
+<link rel="stylesheet" href="../guide/guide.css" />
+<script src="https://kit.fontawesome.com/216ac45999.js" crossorigin="anonymous" async></script>
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../">Ultra <span>Cycling</span> Planner</a>
+<a class="open-app" href="../">Open the planner</a>
+</header>
+<div class="layout">
+<main>
+<p class="breadcrumb"><a href="../guide.html">Guide</a> / Export, Import &amp; Sharing</p>
+<h1>Cue Sheets, Race Plans &amp; Split GPX Export</h1>
+<p class="intro">Print a cue sheet or a large-print race plan, download all or part of the route as GPX, back up a course as JSON, and share a plan by link.</p>
+<nav class="contents" aria-label="On this page">
+<ul>
+<li><a href="#export-overview">Export</a></li>
+<li><a href="#import">Import</a></li>
+<li><a href="#cue-sheet">Cue Sheet Export</a></li>
+<li><a href="#race-plan-export">Race Plan Export</a></li>
+<li><a href="#gpx-export">GPX Export</a></li>
+<li><a href="#saved-plans">Saved Plans &amp; Sharing</a></li>
+</ul>
+</nav>
+<section id="export-overview">
+<h2>Export</h2>
+<p class="summary">The three kinds of export and when each is available.</p>
+<p><strong>Export</strong> (on every tab) opens a modal with three tabs:</p>
+<ul>
+<li><strong>Course JSON</strong> — the full course, including fueling plans, as a .json file. Keep one per scenario, and restore with <strong>Import</strong>.</li>
+<li><strong>Cue Sheet</strong> — a printable HTML table or compact list. Needs a calculated course.</li>
+<li><strong>Race Plan Export</strong> — a large-print split list as HTML or TXT. Needs a calculated course.</li>
+</ul>
+<p>Export is disabled while the form has validation errors. GPX export is separate: the <strong>GPX</strong> button on the Race Sheet tab.</p>
+</section>
+<section id="import">
+<h2>Import</h2>
+<p class="summary">Restoring a course from an exported JSON file.</p>
+<p><strong>Import</strong> (Course tab) loads an exported JSON file and replaces the current course.</p>
+<ul>
+<li>If the course uses a RideWithGPS route, the route search opens so the route can be loaded again.</li>
+<li>Otherwise, if the file names a GPX that is still stored in this browser, the GPX is restored too. If it isn't, a warning asks you to re-upload it.</li>
+</ul>
+</section>
+<section id="cue-sheet">
+<h2>Cue Sheet Export</h2>
+<p class="summary">Options, colours and actions for the printable cue sheet.</p>
+<p class="requires"><span>Needs a calculated course</span></p>
+<p>The <strong>Cue Sheet</strong> tab of Export builds a self-contained HTML file.</p>
+<h3>Output modes</h3>
+<ul>
+<li><strong>Regular table</strong> (default) — one row per split with the columns you choose.</li>
+<li><strong>Compact mode</strong> — a colour-coded list for a single printed page, one entry per intermediate stop or split endpoint, labelled <strong>I</strong> (intermediate), <strong>S</strong> (split) or <strong>T</strong> (transit). Course points, POIs and elevation are table-only.</li>
+</ul>
+<h3>Options</h3>
+<ul>
+<li><strong>Mile marker</strong> — from the start or from the end.</li>
+<li><strong>Split Distance</strong>, <strong>ETA</strong>, <strong>Split Notes</strong>.</li>
+<li><strong>Controls</strong> — RideWithGPS checkpoints. Compact mode lists them as <span style="color:#7c3aed">C1, C2, …</span> at their position; table mode puts them in the cues column. No ETA is shown for controls.</li>
+<li><strong>Split Elevation</strong> — gain (<span style="color:#16a34a">↑</span>) and loss (<span style="color:#ef4444">↓</span>) per split. Table mode; needs a GPX.</li>
+<li><strong>Intermediate Stop</strong> and <strong>Rest Stop Details</strong> — name, and optionally hours and ETA.</li>
+<li><strong>Course Points (Cues)</strong> and <strong>Points of Interest</strong> — from a RideWithGPS route, filtered by type. Table mode only.</li>
+</ul>
+<h3>Colours</h3>
+<ul>
+<li>Table rows: <span style="color:#16a34a">green</span> first split, <span style="color:#e11d48">red</span> last split, <span style="color:#f59e0b">amber</span> transit; others alternate white and gray.</li>
+<li>Compact entries: <span style="color:#16a34a">green</span> start, <span style="color:#e11d48">red</span> finish, <span style="color:#3b82f6">blue</span> intermediate, <span style="color:#9ca3af">gray</span> split, <span style="color:#f59e0b">amber</span> transit, <span style="color:#7c3aed">purple</span> control.</li>
+<li>ETAs (both modes, when hours are set): <span style="color:#16a34a">green</span> open, <span style="color:#b45309">amber</span> near open or close, <span style="color:#dc2626">red</span> closed. The cue sheet always uses 15 and 7 minute margins.</li>
+</ul>
+<p>Stop names link to Google Maps when a place, location or address is known.</p>
+<h3>Actions</h3>
+<p><strong>Download HTML</strong>, or <strong>Open for Print / PDF</strong> in a new tab and print with <kbd>Ctrl+P</kbd> / <kbd>⌘+P</kbd>. Both are disabled when an option is invalid, e.g. course points are on but no type is selected.</p>
+</section>
+<section id="race-plan-export">
+<h2>Race Plan Export</h2>
+<p class="summary">A simple, large-print split list to carry on the bike.</p>
+<p class="requires"><span>Needs a calculated course</span></p>
+<p>The <strong>Race Plan Export</strong> tab builds a plain split-by-split list with a live preview.</p>
+<ul>
+<li><strong>Mile marker</strong> — from the start or from the end.</li>
+<li>Include <strong>Transit Splits</strong>, <strong>Intermediate Stops</strong>, <strong>Rest Stop Details</strong> and <strong>Split Notes</strong>.</li>
+<li><strong>Restrict Print Width</strong> — in inches or centimetres, with presets of 6, 7 and 8.5 in and 15, 18 and 21 cm.</li>
+</ul>
+<p>Actions: <strong>Download HTML</strong>, <strong>Open for Print / PDF</strong> and <strong>Download TXT</strong>.</p>
+</section>
+<section id="gpx-export">
+<h2>GPX Export</h2>
+<p class="summary">Downloading part or all of the route as GPX.</p>
+<p class="requires"><span>Needs a GPX route</span></p>
+<p><strong>GPX</strong> on the Race Sheet tab opens <em>Export GPX Splits</em>. Choose one or more splits (with their distance and elevation shown) to download as <strong>one</strong> trimmed GPX file. Rest stops and intermediate stops with a location are added as waypoints, and RideWithGPS POIs and course points can be included.</p>
+</section>
+<section id="saved-plans">
+<h2>Saved Plans &amp; Sharing</h2>
+<p class="summary">Saving plans to your account and sharing them by link.</p>
+<p class="requires"><span>Needs sign-in</span></p>
+<p>Signed in, <strong>Save</strong> stores the course in your account, public or private. Once a plan is loaded, <strong>Update</strong> saves changes to it and <strong>Save as…</strong> makes a copy. A dot next to the course name means unsaved changes; a lock shows whether the plan is public. <strong>My Plans</strong> in the top bar lists, loads and deletes your plans.</p>
+<p><strong>Share</strong> copies a link ending in <code>?race_plan=&lt;id&gt;</code>.</p>
+<ul>
+<li>Only <strong>public</strong> plans open for other people. For a private plan you can still copy the link (others see &quot;plan not found&quot;) or choose <strong>Make public &amp; copy link</strong>.</li>
+<li>A plan made from an uploaded GPX doesn't include the map: the recipient must load the same GPX. Connect a RideWithGPS route and update the plan to avoid this.</li>
+<li>With a RideWithGPS route, the recipient must log in to RideWithGPS for the route to load.</li>
+</ul>
+<h3>Hidden stops</h3>
+<p>Switching a rest stop or intermediate stop off only hides it: its name, address and hours stay in the plan. A hidden stop that still has details says <strong>Hidden — details kept</strong> under its switch, with <strong>Clear</strong> (and, for a few seconds, a <i class="fa-solid fa-arrow-rotate-left" aria-hidden="true"></i> button to undo it, with a bar showing the time left that pauses while your pointer is on the note). <strong>Save</strong>, <strong>Share</strong> and the validation status dialog list every such stop: click one to jump to its split, or <strong>Remove all</strong> to clear them before saving or sharing a clean plan. <strong>Update</strong> shows the same list before saving; once you choose <strong>Update, keep details</strong>, it asks again only if the hidden stops change.</p>
+</section>
+<nav class="pager" aria-label="More of the guide">
+<a class="prev" rel="prev" href="fueling.html"><small>Previous</small> Fueling</a>
+<a class="next" rel="next" href="settings.html"><small>Next</small> Settings &amp; Accounts</a>
+</nav>
+</main>
+<nav class="topics" aria-label="Guide topics">
+<p><a href="../guide.html">Guide</a></p>
+<ul>
+<li><a href="../guide/getting-started.html">Getting Started</a></li>
+<li><a href="../guide/course.html">Building a Course</a></li>
+<li><a href="../guide/terms.html">Key Terms</a></li>
+<li><a href="../guide/time.html">Time Definitions</a></li>
+<li><a href="../guide/gpx-maps.html">GPX, Maps &amp; Charts</a></li>
+<li><a href="../guide/race-sheet.html">Race Sheet &amp; Weather</a></li>
+<li><a href="../guide/fueling.html">Fueling</a></li>
+<li><a href="../guide/export.html" aria-current="page">Export, Import &amp; Sharing</a></li>
+<li><a href="../guide/settings.html">Settings &amp; Accounts</a></li>
+<li><a href="../guide/disclaimers.html">Disclaimers</a></li>
+<li><a href="../guide/reference.html">Reference</a></li>
+</ul>
+</nav>
+</div>
+</body>
+</html>

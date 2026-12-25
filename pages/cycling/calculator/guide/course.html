@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Planning Segments, Rest Stops &amp; Opening Hours | Ultra Cycling Planner</title>
+<meta name="description" content="Build an ultra cycling course: set up segments and splits, find stops near the route, check their opening hours, and handle ferries and timezones." />
+<link rel="canonical" href="https://fsoto-gh.github.io/pages/cycling/calculator/guide/course.html" />
+<meta property="og:title" content="Planning Segments, Rest Stops &amp; Opening Hours | Ultra Cycling Planner" />
+<meta property="og:description" content="Build an ultra cycling course: set up segments and splits, find stops near the route, check their opening hours, and handle ferries and timezones." />
+<meta property="og:url" content="https://fsoto-gh.github.io/pages/cycling/calculator/guide/course.html" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Ultra Cycling Planner" />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" href="../favicon/favicon.ico" type="image/x-icon" />
+<link rel="apple-touch-icon" href="../favicon/apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&amp;family=Barlow:wght@400;500;600&amp;display=swap" />
+<link rel="stylesheet" href="../guide/guide.css" />
+<script src="https://kit.fontawesome.com/216ac45999.js" crossorigin="anonymous" async></script>
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../">Ultra <span>Cycling</span> Planner</a>
+<a class="open-app" href="../">Open the planner</a>
+</header>
+<div class="layout">
+<main>
+<p class="breadcrumb"><a href="../guide.html">Guide</a> / Building a Course</p>
+<h1>Planning Segments, Rest Stops &amp; Opening Hours</h1>
+<p class="intro">Build an ultra cycling course: set up segments and splits, find stops near the route, check their opening hours, and handle ferries and timezones.</p>
+<nav class="contents" aria-label="On this page">
+<ul>
+<li><a href="#course-settings">Course Settings</a></li>
+<li><a href="#start-time-timezone">Start Time &amp; Timezone</a></li>
+<li><a href="#segments-and-splits">Editing Segments &amp; Splits</a></li>
+<li><a href="#transit-segments">Transit Segments</a></li>
+<li><a href="#rest-stops">Rest Stops &amp; Open Hours</a></li>
+<li><a href="#nearby-stops">Finding Stops Nearby</a></li>
+<li><a href="#auto-name">Auto-Name from City Labels</a></li>
+<li><a href="#unit-conversion">Unit Conversion</a></li>
+<li><a href="#validation">Validation Status Icon</a></li>
+</ul>
+</nav>
+<section id="course-settings">
+<h2>Course Settings</h2>
+<p class="summary">The course-wide fields at the top of the Course tab.</p>
+<p>Fields marked * are required before anything is calculated.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Field</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>Units</td><td><strong>Imperial</strong> (mi, mph, ft) or <strong>Metric</strong> (km, kph, m).</td></tr>
+<tr><td>Distance Mode</td><td><strong>Split</strong>: each split distance is its length. <strong>Target</strong>: each is a course marker from the start.</td></tr>
+<tr><td>Description</td><td>Optional notes, up to 400 characters; shown at the top of the Race Sheet.</td></tr>
+<tr><td>Speed *</td><td>Starting moving speed.</td></tr>
+<tr><td>Min Speed *</td><td>The lowest speed Speed ∆ can reduce it to.</td></tr>
+<tr><td>Down Time Ratio *</td><td>Stopped time as a fraction of moving time, 0–1.</td></tr>
+<tr><td>Speed ∆ *</td><td>Change in moving speed from one split to the next; negative fades, positive builds.</td></tr>
+<tr><td>Start Time *</td><td>When the ride starts, read in the course Timezone.</td></tr>
+<tr><td>Timezone</td><td>The course timezone; detected from the GPX when one is loaded.</td></tr>
+<tr><td>Sub-Split Mode</td><td><strong>Hourly</strong> (default), <strong>Even</strong>, <strong>Fixed Size</strong> or <strong>Custom</strong>; splits can override it.</td></tr>
+<tr><td># of Segments</td><td>Adds or removes segments at the end; the app asks before deleting splits that have distances.</td></tr>
+</tbody>
+</table></div>
+<p>See <a href="terms.html">Key Terms</a> for exactly how each value is used.</p>
+</section>
+<section id="start-time-timezone">
+<h2>Start Time &amp; Timezone</h2>
+<p class="summary">How start time, the course timezone and split timezones interact.</p>
+<p><strong>Start Time</strong> is read in the course <strong>Timezone</strong>, not your browser's. If the two differ, a hint under the field shows the interpretation, for example <em>Interpreted as 6:00 AM PDT</em>.</p>
+<p>With a GPX loaded:</p>
+<ul>
+<li>The course timezone is detected from the route's first point. If you change it, <strong>✕ Reset to auto</strong> puts the detected value back.</li>
+<li>Each split's endpoint timezone is detected from a boundary dataset in your browser (no network call). Times at that endpoint are shown in its timezone, and a purple <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> badge lists the timezones a segment passes through.</li>
+<li>Choose a different <strong>Split Timezone</strong> in a split's overrides to set it manually; the badge turns amber with ✏️. <strong>✕ Reset to auto</strong> clears the override.</li>
+</ul>
+</section>
+<section id="segments-and-splits">
+<h2>Editing Segments &amp; Splits</h2>
+<p class="summary">The fields and buttons on each segment and split.</p>
+<h3>Segment</h3>
+<ul>
+<li>Click the name to rename it.</li>
+<li><strong>Sleep Time</strong> (minutes) after the segment, <strong># of Splits</strong>, and <strong>Down Time on Last</strong>.</li>
+<li><strong>Optional overrides</strong> for this segment: Down Time Ratio, Speed Delta, Speed and Min Speed. Blank fields inherit the course value.</li>
+<li><strong>Transit</strong> toggle, zoom-to-map <i class="fa-solid fa-route" aria-hidden="true"></i>, open RideWithGPS at this segment, and delete.</li>
+</ul>
+<h3>Split</h3>
+<p>A split's fields are in tabs: <strong>Split</strong> (distance, overrides, sub-splits and notes) and <strong>Stops</strong> (its rest stop and intermediate stop). With the map open there is also <strong>Results</strong>, once a nearby search has found something. <strong>Form</strong> and <strong>Map</strong> show the tabs, the map, or both side by side. A tab with a field to fix shows a red dot.</p>
+<ul>
+<li><strong>Distance</strong> (required), and optional <strong>Speed</strong>, <strong>Down Time</strong> (minutes, replaces the ratio for this split), <strong>Adj. Time</strong> (minutes, may be negative) and <strong>Split Timezone</strong>.</li>
+<li><strong>Sub-splits</strong>: override the course sub-split mode for this split.</li>
+<li><strong>Rest Stop</strong> at the end of the split, and an <strong>Intermediate Rest Stop</strong> inside it (offered when the split is at least 20 mi / 32 km long).</li>
+<li><strong>Notes</strong>, shown in the results and exports.</li>
+<li>With a RideWithGPS route, a <strong>Surface &amp; roads</strong> section sits under the split's map (see <a href="gpx-maps.html#surface-roads">Surface &amp; Roads</a>).</li>
+<li>Buttons: zoom to map, open RideWithGPS at this split, move to the previous segment (first split only), shift up or down, move to the next segment (last split only), and delete.</li>
+</ul>
+<h3>Inserting, collapsing and paging</h3>
+<ul>
+<li>Hover between two segments, or two splits, to reveal a thin zone with a <i class="fas fa-plus" aria-hidden="true"></i> button that inserts a blank one there.</li>
+<li><strong>Collapse</strong> folds all segments and their splits; <strong>Expand</strong> opens all segments (splits stay folded).</li>
+<li>Long courses are paged: choose 5, 10 or 20 segments per page. <strong>Go to split</strong> on the map jumps to the right page.</li>
+</ul>
+</section>
+<section id="transit-segments">
+<h2>Transit Segments</h2>
+<p class="summary">Ferries, trains and other fixed-duration travel that isn't ridden.</p>
+<p>A <strong>transit segment</strong> stands for travel you don't ride: a ferry, shuttle, train or any fixed-duration movement. Turn on the <strong><i class="fa-solid fa-forward-fast" aria-hidden="true"></i> Transit</strong> toggle at the top of an expanded segment.</p>
+<ul>
+<li>A transit segment has exactly one split. If the segment has several, you are asked to confirm; they are merged into one and lose their own settings.</li>
+<li>Set <strong>Transit Time</strong> (minutes) and <strong>Distance</strong>. The segment takes exactly that time and moves the course position by that distance; no pace is calculated.</li>
+<li>Speed, Speed Delta, Down Time Ratio and their overrides are ignored. The next riding segment starts at the speed the previous riding segment ended with.</li>
+<li>A transit segment can have a rest stop (e.g. a ferry terminal) with hours, sleep time and notes. It can't have an intermediate stop: switching a segment to transit removes it (asking first when it has details), and saving a plan drops any left over.</li>
+<li>Its fields are in tabs like a split's: <strong>Transit</strong> (time, distance, timezone), <strong>Stop</strong> (its rest stop) and, once a search finds something, <strong>Results</strong>.</li>
+<li><strong>Quick Setup</strong> can build a transit segment between two route points; see <em>Quick Setup</em>.</li>
+<li>The transit segment's map has the same stop search bar as split maps, with the same criteria and saved and recent searches. <strong>Around</strong> searches the transit end at first; click it to search around the transit start or the rest stop instead. <strong>Rest</strong> on a result sets the transit segment's rest stop.</li>
+<li>The transit map shows distance markers along the crossing, like the other maps; <i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> hides them.</li>
+<li>Transit segments are left out of the Fueling tab and marked amber in cue sheets.</li>
+</ul>
+</section>
+<section id="rest-stops">
+<h2>Rest Stops &amp; Open Hours</h2>
+<p class="summary">Adding stops, their opening hours, and what the Open / Near / Closed badges mean.</p>
+<p>Each split can end at a <strong>Rest Stop</strong> and can contain one <strong>Intermediate Rest Stop</strong> (for splits of at least 20 mi / 32 km).</p>
+<ul>
+<li>A stop has a <strong>Name</strong>, <strong>Address</strong>, optional <strong>Alt URL</strong>, and <strong>Hours</strong>: either the same hours every day or per day (Monday–Sunday). Each day is open between two times, <strong>24h</strong>, or <strong>Closed</strong>. A closing time earlier than the opening time means it closes after midnight.</li>
+<li>Stops picked from a nearby search fill in the name, address, location and (when known) hours.</li>
+<li>A stop picked from Google has <strong>Check for changes</strong> next to <em>Open in Google Maps</em> (signed in, with Google Places on). It looks the place up again and lists what differs from what you saved: name, address, a move of more than 50 m, or hours. Untick any you want to keep, then <strong>Apply selected</strong>. Nothing changes until you do, so a plan keeps the hours it was made with. It also warns when Google lists the place as temporarily or permanently closed, or no longer lists it.</li>
+<li>The app notes when a stop's hours were last confirmed: when it was picked from a search, its hours were edited, or <strong>Check for changes</strong> found Google's hours matching yours or you applied Google's. A check where Google lists no hours, or where you untick the hours change, leaves the date as it was. The Race Sheet shows it under the stop, such as <em>Hours checked 12 days ago</em>; hover it for the exact date. Past 90 days it turns amber (<span style="color:#fbbf24">Hours checked 4 mo ago</span>), and a Google stop with no date shows <span style="color:#fbbf24">Hours not checked</span>. Stops you typed in yourself show nothing until their hours are set or checked. This note is only in the app, not in exports or printouts.</li>
+<li>You don't have to open a split to see an old check. A stop's ETA badge keeps its color but gets a dashed border and an <i class="fa-solid fa-hourglass-half" aria-hidden="true"></i> hourglass (hover it for how old the check is), and the segment header adds a <strong><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i> N to recheck</strong> chip next to its open and closed counts. An intermediate stop's asterisk marker gets the hourglass too. Like the note, these don't print.</li>
+<li>The intermediate stop's position comes from its location on the route; its arrival time is estimated from your pace along the split.</li>
+</ul>
+<h3>ETA badges</h3>
+<p>Hours are checked against your <strong>arrival time (ETA)</strong>, before any adjustment time, in the stop's own timezone.</p>
+<ul>
+<li><span style="color:#4ade80">Open</span> — open when you arrive.</li>
+<li><span style="color:#facc15">Near open</span> — arrival is within 15 min of opening time.</li>
+<li><span style="color:#facc15">Near close</span> — arrival is within 7 min of closing time. This applies on either side, so arriving just after closing still shows Near close.</li>
+<li><span style="color:#f87171">Closed</span> — closed when you arrive.</li>
+</ul>
+<p>Change the two windows in <strong>Settings → Rest stops</strong>. Exported cue sheets always use 15 and 7 minutes.</p>
+</section>
+<section id="nearby-stops">
+<h2>Finding Stops Nearby</h2>
+<p class="summary">Searching for places to stop around a split's endpoint or along the route.</p>
+<p class="requires"><span>Needs a GPX route</span></p>
+<p>With a GPX loaded, each split shows a map of its endpoint. From there you can search for places to stop and pick one to fill in the rest stop or intermediate stop.</p>
+<ul>
+<li>The <strong>search bar</strong> at the top of the map always says what you're searching for: the stop types or text, the radius, and where. Pick <strong>Stop types</strong> or <strong>Text</strong>, choose the types or type the search, set the radius and press <strong>Search</strong>. On a computer or tablet it is a strip across the top of the map pane: one line when closed, and opening it pushes the map down rather than covering it. On a phone it floats over the map as a pill, sits at the bottom of the map, and collapses after each search. The search criteria are shared by every split; where to search is set per split.</li>
+<li>The <strong>☆</strong> next to Search saves the current search (up to 12). <strong>Saved</strong> searches come first in the chip row, are stored with your settings (synced to your account when signed in), and are removed with their <strong>✕</strong> or by clicking ☆ again.</li>
+<li><strong>Recent</strong> lists your last 8 searches as chips; click one to run it again. They, and the bar's text and mode, stay on this device only. <strong>Clear</strong> forgets them.</li>
+<li><strong>Around</strong> names the point the search circles: the split end at first. Click it to choose the split end, the rest stop or the intermediate stop, or <strong>Pick a point on the route…</strong> and click the route (Esc cancels). <strong>Nearby Stops</strong> in the popup of the split end, a rest stop, an intermediate stop or a clicked route point searches around that point and makes it the split's search point. The circle on the map shows the radius, dotted for a text search, and hovering a radius option previews it.</li>
+<li><strong>Nearby search</strong> looks around the endpoint for the selected stop types, nearest first. They come in four groups:<ul>
+<li><strong>Food &amp; drink:</strong> gas station, convenience, grocery, general store, pharmacy, bakery, café, ice cream, fast food, food court and restaurant. All but general store and bakery are on by default.</li>
+<li><strong>Water &amp; rest:</strong> drinking water, restroom and rest area.</li>
+<li><strong>Bike:</strong> bike shop and repair station.</li>
+<li><strong>Overnight:</strong> lodging and campground.</li>
+</ul></li>
+<li>The default radius is 1 mi (1.6 km); change the default radius and types in <strong>Settings → Rest stops</strong>, or change them for now in the search bar. Large radii (5 mi / 10 km and up) can be slow, more so with many types.</li>
+<li>Results come from <strong>OpenStreetMap</strong> (Overpass) for everyone. With <strong>Google Places</strong> access, Google answers for shops, food and lodging, and OpenStreetMap still answers for drinking water, restrooms, rest areas and repair stations, which it maps better. If one source can't be reached, the other's results still show, with a note naming the types that are missing. Each list credits its sources.</li>
+<li>On Google, <strong>Restaurant</strong> also finds fast food and cafés, because Google tags those as restaurants too.</li>
+<li>Water, restrooms, rest areas, repair stations, lodging and campgrounds rarely post hours, so their results don't say &quot;Hours unknown&quot;, and choosing one as a rest stop sets it open all day.</li>
+<li>A <strong>text search</strong> (Google Places access) uses the radius as a preference, not a limit: Google can include strong matches beyond it. Those are listed last, under an <strong>Outside</strong> divider, and drawn fainter on the map.</li>
+<li><strong>Along this split</strong> (Google Places access, signed in) finds up to 20 results for a text search, such as &quot;Walmart&quot; or &quot;bike shop&quot;, along the split's route. Each result shows how far it is off the route and where along the course, and the list is in riding order. To search only part of the split, click <strong>Along this split</strong> again and choose where it starts: the whole split, the intermediate stop, or <strong>Pick a point on the route…</strong>. The search then covers only the route from there to the split end, and the button reads, for example, &quot;Along mi 50.0 → end&quot;. A light band on the map marks the stretch being searched, with a white dot where it starts. You can set the start before running any search. <strong>Along from here</strong> in a clicked route point's popup does the same in one step: it switches to Along this split from that point, with the cursor in the search box, ready for you to type what to look for. For a thorough search, search around a point instead.</li>
+<li><strong>The result list:</strong> each result shows its name and type, then its distance and hours; the address is in its map popup. <strong>Use ▾</strong> sets it as the rest stop or the intermediate stop. With the form beside the map, results open in the split's <strong>Results</strong> tab; choosing one as the rest or intermediate stop switches to <strong>Stops</strong> to show it filled in. With the map alone, the list docks beside the map (below it on a narrow screen); the <i class="fa-solid fa-list" aria-hidden="true"></i> button shows it. <strong>Hide</strong> puts the list away and leaves the pins on the map; <strong>Clear</strong> takes the results off the map. Running the same search again brings them back without searching again.</li>
+<li><strong>Rows and pins are linked.</strong> Clicking a row opens its pin's popup on the map, panning to it if needed; clicking a pin highlights its row in the list. On a phone, both open the place card.</li>
+<li><strong>Within</strong> in the results header narrows the list and pins to places within a distance of the search point, without searching again (<strong>Off route</strong> for an along-the-split search). It only offers limits that keep some results and hide others.</li>
+<li><strong>ETA and open status.</strong> Once the plan is calculated, each result shows when you'd get there and whether it's open then, such as <em>ETA 1:31 PM CDT · Open</em> (green), <em>Near open</em> or <em>Near close</em> (amber and orange), <em>Closed</em> (red), or <em>hours unknown</em> (grey). A place on or near the course is timed at its spot along the split, at the split's average pace; one elsewhere uses your arrival at the split end. On a transit segment's map, places searched around the transit start use the time it leaves; around its end or rest stop, the time it arrives. The map popup adds that day's hours. The row you clicked is outlined in blue, which only marks the place shown on the map.</li>
+<li><strong>Sort</strong> orders the list: as found (<em>best match</em>, or <em>riding order</em> along the split), by <em>distance</em>, or <em>open at ETA</em> (open, near open, near close, closed, then unknown; nearest first within each). The pins don't change.</li>
+<li><strong>Show more results</strong> at the end of the list loads the next page of a Google text search or along-the-split search, up to 60 in all. Stop-type searches return one batch (Google sends at most 20) and don't page.</li>
+<li>If the rest or intermediate stop already holds a different place, choosing a result asks before replacing it. Filling an empty stop, or picking the place that is already the stop, goes straight through.</li>
+<li><strong>Stops on the course.</strong> A result from an around search that sits on the course (within 200 m) says where, such as <em>on course at mi 53.1, 0.80 mi past split end</em>; one set back from the road, up to 600 m away, says how far, such as <em>0.25 mi off course at mi 53.1, …</em>. The map also draws the course ahead of the split end inside the search circle, so a stop a little way on reads as on the course, not a detour. In the popup of such a result, or of an along-the-split result within 600 m of the course, <strong>Stop here</strong> moves the split end to the place and makes it the rest stop in one step; <strong>Move split end to…</strong> (or <strong>Move end only</strong>) moves the end and keeps the current rest stop. The next split absorbs the change, even in the next segment, so later split ends stay where they are. The end can move back or forward, but not past the split's start or the next split's end.</li>
+<li><strong>Full screen</strong> (the corner-arrows button on the map) fills the screen with the map and its list. On a phone, the list becomes a sheet at the bottom: tap its handle for a taller sheet, or hide it to a strip that still names the results. Tapping a pin or a row opens the <strong>place card</strong> with the stop's details, hours and stop buttons; the arrows step through the other results, and <strong>‹ N stops</strong> returns to the list. The <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> in the sheet opens the search bar. Esc, or the button again, leaves full screen.</li>
+<li>The map can also show distance markers and the wind overlay, and open the area in Google Maps (<strong>Scout stops in Google Maps</strong>).</li>
+</ul>
+</section>
+<section id="auto-name">
+<h2>Auto-Name from City Labels</h2>
+<p class="summary">Naming segments and splits after the places they connect, and keeping those names current.</p>
+<p class="requires"><span>Needs a GPX route</span></p>
+<p>Once the course's starting city has loaded, <strong><i class="fa-solid fa-tags" aria-hidden="true"></i> Auto-Name</strong> appears in the segments toolbar. Pick a preset or write a template for segments, splits and (if the plan has any) transit segments, using these tokens. Click a token to insert it where the cursor is. For a different separator, compose your own, such as <code>{from_city} → {to_city}</code> (the <strong>Arrows</strong> preset).</p>
+<ul>
+<li><code>{route}</code> — <em>From - To</em>, shaped by the options</li>
+<li><code>{from_city}</code> / <code>{to_city}</code> — town at the start and end</li>
+<li><code>{stop}</code> — the split's rest stop, or the town if it has none</li>
+<li><code>{segment_num}</code> / <code>{split_num}</code> — segment number, and split number within it</li>
+<li><code>{transit_num}</code> — T1, T2… on transit segments</li>
+<li><code>{distance}</code> / <code>{cum_distance}</code> — length of the item, and distance from the start at its end</li>
+<li><code>{from_state}</code> / <code>{to_state}</code> — state or region at each end</li>
+</ul>
+<p><strong>Options.</strong> <em>Number transit separately</em> counts only riding legs, so a ride with a ferry in the middle reads Leg 1, Transit, Leg 2. You can also drop &quot;Township&quot; from place names and skip a split that is its segment's only split. Two more shape only <code>{route}</code>: calling a split that starts and ends in the same town <em>Around X</em>, and adding states where a split crosses a state line.</p>
+<p><strong>Place names.</strong> The lookup sometimes picks a township or a name riders wouldn't use. Places that look off are listed with an orange mark; edit one and every split that starts or ends there changes. Corrections are saved with the plan.</p>
+<p><strong>Preview.</strong> Each row shows the current name and the new one. A row reading <em>Place not found yet</em> is waiting on a town lookup at one of its ends. If a lookup failed, the bottom of the dialog says how many places couldn't be found; opening Auto-Name tries them again, and <strong>Look up again</strong> tries once more. Rows you named yourself start unticked; tick the ones you want and choose <strong>Rename</strong>. A message at the bottom of the screen then lets you undo it with the <i class="fa-solid fa-arrow-rotate-left" aria-hidden="true"></i> button for 10 seconds; its bar shows the time left, and it pauses while your pointer is on the message.</p>
+<p><strong>Keeping names current.</strong> If a split's end moves far enough that its nearest town changes, or segments are added or removed so numbers shift, an amber <i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> count appears beside <strong>Auto-Name</strong>. Click it to see the affected items and rename them, open Auto-Name to review them, or keep the names you have; its ✕ hides the count until something else changes. Names you typed yourself are never listed.</p>
+</section>
+<section id="unit-conversion">
+<h2>Unit Conversion</h2>
+<p class="summary">What happens to your numbers when you switch between imperial and metric.</p>
+<p>Switch with <strong>Units</strong> in the course settings. Elevation stats and labels switch automatically. For values you have typed, a dialog asks whether to <strong>Convert values</strong> (distances and speeds are converted) or <strong>Keep values</strong> (the numbers stay as typed and are read in the new units).</p>
+</section>
+<section id="validation">
+<h2>Validation Status Icon</h2>
+<p class="summary">What the icon next to the course name means.</p>
+<ul>
+<li><i class="fa-regular fa-circle-check" aria-hidden="true"></i> <span style="color:#4ade80">Green</span> — no problems; the course is calculated.</li>
+<li><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> <span style="color:#fb923c">Orange</span> — validation errors, GPX distance warnings, or a calculation error.</li>
+</ul>
+<p>Click the icon to list every issue. Validation errors stop calculation and export. GPX distance warnings don't block anything.</p>
+<p>Numbers must be plain, like &quot;15&quot; — not &quot;15 min&quot; or &quot;1,5&quot;. A blank optional field inherits. Among the checks: split down time must be 0 or more, adjustment time and speed delta must be numbers (a negative adjustment is fine), rest and intermediate stops need valid open hours, custom sub-split distances must each be above 0 and add up to no more than the split, and the start time and timezone must be valid. Sub-split fields on a split only count when it overrides the course's mode.</p>
+</section>
+<nav class="pager" aria-label="More of the guide">
+<a class="prev" rel="prev" href="getting-started.html"><small>Previous</small> Getting Started</a>
+<a class="next" rel="next" href="terms.html"><small>Next</small> Key Terms</a>
+</nav>
+</main>
+<nav class="topics" aria-label="Guide topics">
+<p><a href="../guide.html">Guide</a></p>
+<ul>
+<li><a href="../guide/getting-started.html">Getting Started</a></li>
+<li><a href="../guide/course.html" aria-current="page">Building a Course</a></li>
+<li><a href="../guide/terms.html">Key Terms</a></li>
+<li><a href="../guide/time.html">Time Definitions</a></li>
+<li><a href="../guide/gpx-maps.html">GPX, Maps &amp; Charts</a></li>
+<li><a href="../guide/race-sheet.html">Race Sheet &amp; Weather</a></li>
+<li><a href="../guide/fueling.html">Fueling</a></li>
+<li><a href="../guide/export.html">Export, Import &amp; Sharing</a></li>
+<li><a href="../guide/settings.html">Settings &amp; Accounts</a></li>
+<li><a href="../guide/disclaimers.html">Disclaimers</a></li>
+<li><a href="../guide/reference.html">Reference</a></li>
+</ul>
+</nav>
+</div>
+</body>
+</html>

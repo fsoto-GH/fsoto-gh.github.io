@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Settings, Accounts &amp; AI Assistant | Ultra Cycling Planner</title>
+<meta name="description" content="What each setting controls and how settings sync, which features need you to sign in, and how the AI planning assistant works." />
+<link rel="canonical" href="https://fsoto-gh.github.io/pages/cycling/calculator/guide/settings.html" />
+<meta property="og:title" content="Settings, Accounts &amp; AI Assistant | Ultra Cycling Planner" />
+<meta property="og:description" content="What each setting controls and how settings sync, which features need you to sign in, and how the AI planning assistant works." />
+<meta property="og:url" content="https://fsoto-gh.github.io/pages/cycling/calculator/guide/settings.html" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Ultra Cycling Planner" />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" href="../favicon/favicon.ico" type="image/x-icon" />
+<link rel="apple-touch-icon" href="../favicon/apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&amp;family=Barlow:wght@400;500;600&amp;display=swap" />
+<link rel="stylesheet" href="../guide/guide.css" />
+<script src="https://kit.fontawesome.com/216ac45999.js" crossorigin="anonymous" async></script>
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../">Ultra <span>Cycling</span> Planner</a>
+<a class="open-app" href="../">Open the planner</a>
+</header>
+<div class="layout">
+<main>
+<p class="breadcrumb"><a href="../guide.html">Guide</a> / Settings &amp; Accounts</p>
+<h1>Settings, Accounts &amp; AI Assistant</h1>
+<p class="intro">What each setting controls and how settings sync, which features need you to sign in, and how the AI planning assistant works.</p>
+<nav class="contents" aria-label="On this page">
+<ul>
+<li><a href="#settings-dialog">Settings</a></li>
+<li><a href="#permissions">Advanced Features &amp; Permissions</a></li>
+<li><a href="#ai-assistant">AI Assistant (beta)</a></li>
+<li><a href="#ai-assistant-chats">AI Assistant: Saved Chats, Cache &amp; Privacy</a></li>
+</ul>
+</nav>
+<section id="settings-dialog">
+<h2>Settings</h2>
+<p class="summary">What each section of the Settings dialog controls, and how settings sync.</p>
+<p><strong>Settings</strong> (top bar) has five tabs:</p>
+<ul>
+<li><strong>Rest stops</strong> — search radius (0.5–25 mi or 1–40 km; default 1 km) and stop types, and the <strong>ETA margins</strong>: the <em>Near open</em> and <em>Near close</em> windows for rest stop badges, in whole minutes (default 15 and 7). With Google Places access, a text search (for this session only) replaces the types.</li>
+<li><strong>Map</strong> — the starting base map for every map.</li>
+<li><strong>Race Sheet</strong> — which <a href="race-sheet.html#course-cues">climbs</a> are listed (default Cat 4 and harder, plus shorter climbs with a 12% pitch), and the shortest unpaved stretch in each split's course cues (default 1.5 mi / 2.4 km).</li>
+<li><strong>Fueling</strong> — fluid units, hourly targets, schedule and absorption limits for new fueling plans.</li>
+<li><strong>Sweat</strong> — your sweat test values and the <strong>sweat log</strong>; see <a href="fueling.html#nutrition-settings">Fueling &amp; Sweat Settings</a>.</li>
+</ul>
+<p><strong>Save</strong> saves every tab at once. If a value is invalid, Settings opens the tab that holds it.</p>
+<p>Signed out, settings are saved on this device. When you sign in, the newer copy wins: device settings changed more recently than your account's are uploaded; otherwise the account's copy is used. Settings left on the device by a different account are never uploaded.</p>
+</section>
+<section id="permissions">
+<h2>Advanced Features &amp; Permissions</h2>
+<p class="summary">Features that need you to sign in, and why an option might be missing.</p>
+<p class="requires"><span>Needs sign-in</span></p>
+<p>Some features need you to be <strong>signed in</strong> and are permission-based. They are on by default for signed-in accounts, but can be turned off per account and may be disabled in the future depending on usage:</p>
+<ul>
+<li><strong>Google Maps base maps</strong> (Maps, Satellite, Terrain, Dark).</li>
+<li><strong>Google Places search</strong> — nearby stops from Google, and text search around a point or along a split.</li>
+<li><strong>Server-side geocoding</strong> — city labels through the app's server (Google as a fallback) instead of directly from Nominatim.</li>
+</ul>
+<p>The <a href="#ai-assistant">AI planning assistant</a> (beta) also needs you to be signed in, but it is <strong>off by default</strong> and turned on per account.</p>
+<p>Saved plans, sharing, settings sync and RideWithGPS route search also need the app's server; on builds without it, those buttons don't appear. If an option is missing, check that you're signed in; if it's still missing, it's turned off for your account.</p>
+</section>
+<section id="ai-assistant">
+<h2>AI Assistant (beta)</h2>
+<p class="summary">Asking the AI assistant to bulk-edit your plan or explain the app, with your own Anthropic API key.</p>
+<p class="requires"><span>Needs sign-in</span></p>
+<p>The assistant is <strong>off by default</strong> and turned on per account (see <a href="#permissions">Advanced Features &amp; Permissions</a>). Once on, the round chat button (<i class="fa-solid fa-comments" aria-hidden="true"></i>) at the bottom right of every tab opens it. On a wide screen (1200px and up) the panel docks beside the page, which narrows to make room. Drag its left edge to make it wider or narrower, from 320px up to 60% of the window or 960px, whichever is less; double-click the edge to reset it. The width is remembered on this device. On a smaller screen the panel floats above the button, and on a phone it fills the screen.</p>
+<p><strong>Minimize</strong> (<i class="fa-solid fa-minus" aria-hidden="true"></i>, or <kbd>Esc</kbd>) hides the panel and keeps the chat, a pending preview, and any reply still being written; a dot on the chat button tells you when a reply arrives. <strong>Close</strong> (<i class="fa-solid fa-xmark" aria-hidden="true"></i>) also stops a reply in progress, and a pending preview counts as discarded. The <strong>?</strong> beside them opens this section.</p>
+<p>Type in the chat box and press <kbd>Enter</kbd> to send (<kbd>Shift</kbd>+<kbd>Enter</kbd> for a new line). The box grows with your message up to 8 lines (6 on a phone), then scrolls.</p>
+<p>Each plan has its own chat, saved in this browser so it comes back after a reload, and the line under the chat box shows whether the prompt cache is warm. See <a href="#ai-assistant-chats">AI Assistant: Saved Chats, Cache &amp; Privacy</a>.</p>
+<h3>Your API key</h3>
+<p>It uses <strong>your own Anthropic API key</strong>. Paste it once: it's stored only in this browser, tied to your account, and sent only to Anthropic, never to the app's server. Anthropic bills you; a bulk edit typically costs a few cents. <strong>Clear key</strong> removes it, and signing out deletes it, so on a shared computer nobody else can use it.</p>
+<h3>What it sees</h3>
+<ul>
+<li><strong>Sent:</strong> a summary of the plan (course settings, segment and split names, distances, times, stop names and whether they're on, computed ETAs and totals) and a few settings (ETA margins, Quick Setup preferences, stop search preferences, and which features your account can use).</li>
+<li><strong>Not sent:</strong> GPX track points, stop coordinates or opening hours, fueling and sweat data, or who you are.</li>
+</ul>
+<h3>What it can do</h3>
+<ul>
+<li><strong>Bulk edits</strong> to course, segment and split values: down time, adjustment, moving speed, notes, sleep time, segment overrides (down time ratio, speed delta), and the course's speeds, ratio, delta and start time. It can also switch rest stops on or off. For example: &quot;clear down time and adjustment on all splits so the inherited values apply&quot;.</li>
+<li><strong>Questions</strong> about how the app works: it reads this guide and names the section it used.</li>
+</ul>
+<p>Every change comes as a preview, a grouped list of what changes (e.g. <em>Down time → inherit: 14 splits</em>), with <strong>Apply</strong> and <strong>Discard</strong>. Edits that would fail validation are never offered. After applying, <strong>Undo last edit</strong> in the panel restores the plan, as long as you haven't changed anything else since.</p>
+<p>Clearing a value makes it inherit: a cleared <a href="terms.html#term-down-time-ratio">down time</a> falls back to moving time × the down time ratio. <a href="terms.html#term-adjustment">Adjustment</a> has nothing to inherit, so a cleared adjustment is 0.</p>
+<h3>Limits</h3>
+<ul>
+<li>It can't draw or change the route; it works on the loaded GPX or RideWithGPS route.</li>
+<li>It can't add or remove segments or splits, or edit stop details, yet.</li>
+<li><a href="course.html#transit-segments">Transit segments</a> are never edited.</li>
+<li>It can make mistakes: check the preview before you apply.</li>
+</ul>
+</section>
+<section id="ai-assistant-chats">
+<h2>AI Assistant: Saved Chats, Cache &amp; Privacy</h2>
+<p class="summary">How the assistant keeps one chat per plan, what the prompt cache status means, and when saved chats are deleted.</p>
+<p class="requires"><span>Needs sign-in</span></p>
+<h3>One chat per plan</h3>
+<p>Each plan has its own chat, saved in this browser so it's still there after a reload.</p>
+<ul>
+<li>A plan saved to your account keeps its chat: open it again from <strong>My Plans</strong> and the chat comes back.</li>
+<li>The unsaved plan in the form has a chat too. <strong>Save</strong> keeps that chat with the new plan; <strong>Save as…</strong> on a saved plan copies the chat to the copy.</li>
+<li>Loading another plan, an example or a file, or <strong>Reset</strong>, opens that plan's chat (a new one for anything unsaved). The replaced unsaved plan's chat is deleted.</li>
+<li>If the page reloads while a reply is being written or a preview is waiting, the chat says so and nothing is changed: ask again.</li>
+<li>A chat is saved up to about 1 MB of text, a long conversation. Past that the panel stops saving it and asks you to start a <strong>New chat</strong>. The 20 most recently used chats are kept; older ones are deleted.</li>
+</ul>
+<h3>Privacy and clean-up</h3>
+<p>A chat holds a summary of your plan, so:</p>
+<ul>
+<li>It's stored only in this browser, under your account, and never sent to the app's server.</li>
+<li>Signing out (<strong>Sign out</strong>, or a session that ends, also from another tab) deletes every saved chat and your API key on this device. If your session ended while CPC was closed, they're deleted as soon as CPC opens and finds you signed out.</li>
+<li>When someone signs in on this browser, chats and keys saved by any other account are deleted first, so nobody sees another account's chats or uses another account's key.</li>
+<li><strong>Clear key</strong> deletes your API key and every saved chat. <strong>New chat</strong> deletes the current plan's chat. Deleting a plan in <strong>My Plans</strong> deletes its chat.</li>
+<li>What each request sends to Anthropic is listed under <a href="#ai-assistant">What it sees</a>.</li>
+</ul>
+<h3>The prompt cache</h3>
+<p>Every message sends the assistant's instructions, the Guide's table of contents and the whole chat so far. Anthropic's <strong>prompt cache</strong> keeps that for <strong>5 minutes</strong> after each request, private to your API key's organization. Reading it back costs about a twentieth of the normal price, so a quick follow-up is cheap and a long chat stays affordable. The line under the chat box shows its state:</p>
+<ul>
+<li><i class="fa-solid fa-snowflake" aria-hidden="true"></i> <strong>Cache cold:</strong> nothing cached yet (a new chat, or nothing sent recently). The next message is sent at full price, and cached for the one after.</li>
+<li><i class="fa-solid fa-fire" aria-hidden="true"></i> <strong>Cache warm:</strong> how much of the last request came from it. The <i class="fa-regular fa-clock" aria-hidden="true"></i> timer at the end shows the time until it expires, in whole minutes and then seconds in the last minute; hover it for the exact time. Each message sent before it runs out reads the chat cheaply and restarts the timer.</li>
+<li><i class="fa-solid fa-hourglass-end" aria-hidden="true"></i> <strong>Cache expired:</strong> the next message re-sends the whole chat at full price. For a long chat about something new, a <strong>New chat</strong> is cheaper.</li>
+</ul>
+<p>The countdown starts when a request starts, so it's approximate. Coming back to a chat within 5 minutes, even after a reload, still finds it warm.</p>
+</section>
+<nav class="pager" aria-label="More of the guide">
+<a class="prev" rel="prev" href="export.html"><small>Previous</small> Export, Import &amp; Sharing</a>
+<a class="next" rel="next" href="disclaimers.html"><small>Next</small> Disclaimers</a>
+</nav>
+</main>
+<nav class="topics" aria-label="Guide topics">
+<p><a href="../guide.html">Guide</a></p>
+<ul>
+<li><a href="../guide/getting-started.html">Getting Started</a></li>
+<li><a href="../guide/course.html">Building a Course</a></li>
+<li><a href="../guide/terms.html">Key Terms</a></li>
+<li><a href="../guide/time.html">Time Definitions</a></li>
+<li><a href="../guide/gpx-maps.html">GPX, Maps &amp; Charts</a></li>
+<li><a href="../guide/race-sheet.html">Race Sheet &amp; Weather</a></li>
+<li><a href="../guide/fueling.html">Fueling</a></li>
+<li><a href="../guide/export.html">Export, Import &amp; Sharing</a></li>
+<li><a href="../guide/settings.html" aria-current="page">Settings &amp; Accounts</a></li>
+<li><a href="../guide/disclaimers.html">Disclaimers</a></li>
+<li><a href="../guide/reference.html">Reference</a></li>
+</ul>
+</nav>
+</div>
+</body>
+</html>

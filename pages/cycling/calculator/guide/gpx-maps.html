@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GPX Routes: Maps, Elevation, Grades &amp; Surface | Ultra Cycling Planner</title>
+<meta name="description" content="What a GPX or RideWithGPS route adds to a ride plan: the course map, elevation profile, grade distribution, surface types and nearby cities." />
+<link rel="canonical" href="https://fsoto-gh.github.io/pages/cycling/calculator/guide/gpx-maps.html" />
+<meta property="og:title" content="GPX Routes: Maps, Elevation, Grades &amp; Surface | Ultra Cycling Planner" />
+<meta property="og:description" content="What a GPX or RideWithGPS route adds to a ride plan: the course map, elevation profile, grade distribution, surface types and nearby cities." />
+<meta property="og:url" content="https://fsoto-gh.github.io/pages/cycling/calculator/guide/gpx-maps.html" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Ultra Cycling Planner" />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" href="../favicon/favicon.ico" type="image/x-icon" />
+<link rel="apple-touch-icon" href="../favicon/apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&amp;family=Barlow:wght@400;500;600&amp;display=swap" />
+<link rel="stylesheet" href="../guide/guide.css" />
+<script src="https://kit.fontawesome.com/216ac45999.js" crossorigin="anonymous" async></script>
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../">Ultra <span>Cycling</span> Planner</a>
+<a class="open-app" href="../">Open the planner</a>
+</header>
+<div class="layout">
+<main>
+<p class="breadcrumb"><a href="../guide.html">Guide</a> / GPX, Maps &amp; Charts</p>
+<h1>GPX Routes: Maps, Elevation, Grades &amp; Surface</h1>
+<p class="intro">What a GPX or RideWithGPS route adds to a ride plan: the course map, elevation profile, grade distribution, surface types and nearby cities.</p>
+<nav class="contents" aria-label="On this page">
+<ul>
+<li><a href="#load-gpx">Loading a GPX Route</a></li>
+<li><a href="#ridewithgps">RideWithGPS Routes</a></li>
+<li><a href="#surface-roads">Surface &amp; Roads</a></li>
+<li><a href="#course-map">Course Map</a></li>
+<li><a href="#elevation-profile">Elevation Profile</a></li>
+<li><a href="#header-stats">Split &amp; Segment Header Stats</a></li>
+<li><a href="#grade-distribution">Grade Distribution Chart</a></li>
+<li><a href="#gpx-distance">GPX Distance Indicators</a></li>
+<li><a href="#nearest-cities">Nearest Cities</a></li>
+</ul>
+</nav>
+<section id="load-gpx">
+<h2>Loading a GPX Route</h2>
+<p class="summary">What a GPX route adds and how its numbers are computed.</p>
+<p><strong>Load GPX</strong> reads a .gpx file in your browser. A banner shows the file name, distance, gain, loss and point count, with <strong>Remove</strong> to unload it. A route adds:</p>
+<ul>
+<li><strong>Elevation analysis</strong> — per-split gain, loss, average grade, steepest grades and steep-grade share, computed with Ramer-Douglas-Peucker simplification plus a 100 m sliding window to filter GPS noise. Steepest grades use a 200 m window, after a short median filter drops isolated elevation spikes.</li>
+<li><strong>Timezone detection</strong> for the course and each split endpoint.</li>
+<li><strong>City labels</strong>, <strong>nearby stop search</strong>, <strong>maps</strong>, the <strong>elevation profile</strong>, <strong>weather</strong> and <strong>GPX export</strong>.</li>
+<li><strong>Distance checks</strong> of your splits against the route length.</li>
+</ul>
+<p>Split boundaries come from your split distances, measured along the route from its start.</p>
+</section>
+<section id="ridewithgps">
+<h2>RideWithGPS Routes</h2>
+<p class="summary">Loading a route straight from RideWithGPS.</p>
+<p class="requires"><span>Needs RideWithGPS</span></p>
+<p><strong>Search Routes</strong> opens <em>Find a route</em>. After you authorize RideWithGPS, pick a route from your <strong>collections</strong> (search by name) or enter a <strong>route ID</strong>.</p>
+<p>A RideWithGPS route also brings its <strong>course points</strong> (turn cues), <strong>points of interest</strong> and <strong>controls</strong> (checkpoints), which the cue sheet and GPX export can include, and the <strong>surface and road type</strong> of every track point (see <a href="#surface-roads">Surface &amp; Roads</a>). The banner links to the route, and each segment and split has a button that opens RideWithGPS at that part of the route.</p>
+<p>Plans that use a RideWithGPS route restore the route on reload or import, and on shared plans, after the viewer logs in to RideWithGPS.</p>
+</section>
+<section id="surface-roads">
+<h2>Surface &amp; Roads</h2>
+<p class="summary">How much of each split is unpaved, and on what kind of road.</p>
+<p class="requires"><span>Needs RideWithGPS</span></p>
+<p>RideWithGPS routes tag every track point with a <strong>surface</strong> and a <strong>road type</strong>, taken from OpenStreetMap. The app turns them into the following, on both the Course and Race Sheet tabs:</p>
+<ul>
+<li>A <strong><i class="fa-solid fa-mound" aria-hidden="true"></i> % unpaved</strong> stat on each segment and split header, coloured by share: gray under 30%, tan from 30% to 60%, orange over 60%. Hover it for the unpaved distance, the share tagged gravel and the longest unpaved stretch. The segment's stat measures the whole segment, so a stretch that crosses a split end counts as one.</li>
+<li>A <strong>Surface &amp; roads</strong> section under each split's map, with two strips along the split (<strong>Surface</strong> and <strong>Road</strong>, hover a piece for its type and mile range), a legend, and a summary: unpaved distance and share, the share tagged gravel, the longest unpaved stretch, any rough surfaces, the road mix and where any highway stretches are.</li>
+<li>On the Race Sheet, a <strong>Light</strong> strip above them: where along the split you ride in daylight, at dawn or dusk (civil twilight), or in the dark, from the split's ETAs and the sun where you'll be. Hover a piece for its mile range and clock times. ETAs spread the split's riding time evenly over its distance.</li>
+<li><strong>Route</strong> buttons in that section: <strong>Plain</strong>, <strong>Surface</strong> or <strong>Road</strong> colour the split's route on the map, and on the Race Sheet <strong>Light</strong> colours it by daylight, dawn/dusk and dark. The choice applies to every split map and is remembered in this browser; where Light isn't offered (the Course tab) the route is plain.</li>
+</ul>
+<p>GPX files don't carry these codes, so plans built from a GPX file show none of this.</p>
+<h3>Surface classes</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Class</th><th>RideWithGPS surfaces</th></tr></thead>
+<tbody>
+<tr><td><span style="color:#7d8796">Paved</span></td><td>paved, asphalt, chipseal, concrete (lanes, plates), paving stones, sett, paved (type unknown); also metal, wood, acrylic and metal grid (bridges and decks)</td></tr>
+<tr><td><span style="color:#e8892a">Gravel</span></td><td>gravel, fine gravel, compacted</td></tr>
+<tr><td><span style="color:#f3c98b">Unpaved, type not tagged</span></td><td>unpaved, unpaved (type unknown), dirt, earth, ground, grass, grass paver, sand, mud, rock, pebblestone, clay, cobblestone, unhewn cobblestone, stepping stones, woodchips, artificial turf, snow, ice, salt</td></tr>
+<tr><td>No data</td><td>unknown, other, or no tag</td></tr>
+</tbody>
+</table></div>
+<p><strong>Gravel</strong> counts only what is tagged as gravel. Much of OpenStreetMap is tagged only <em>unpaved</em>, so a split can be mostly unpaved with little &quot;gravel&quot;.</p>
+<h3>Road groups</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Group</th><th>RideWithGPS road types</th></tr></thead>
+<tbody>
+<tr><td><span style="color:#ff6b7a">Highway</span></td><td>motorway, trunk, primary, and their links</td></tr>
+<tr><td><span style="color:#8f9bb0">Arterial</span></td><td>secondary, tertiary, and their links</td></tr>
+<tr><td>Local</td><td>residential, unclassified, service, living street, road, track, and the rest</td></tr>
+<tr><td><span style="color:#3fbf9a">Bike/Ped</span></td><td>cycleway, cycle lanes, path, footway, sidewalk, pedestrian, bridleway, steps, crossing</td></tr>
+</tbody>
+</table></div>
+<p>In rural areas <em>residential</em> is often a gravel county road, which is why the app groups it with the other local roads.</p>
+<h3>How it's measured</h3>
+<ul>
+<li>Each piece of track between two points takes the surface and road type of its first point; shares are of the split's distance.</li>
+<li>A stretch (unpaved or highway) continues across breaks shorter than 0.2 km (0.12 mi), such as a paved bridge on a gravel road.</li>
+<li><strong>Rough</strong> lists sand, mud, grass, grass paver, rock, cobblestone, unhewn cobblestone, sett, stepping stones, woodchips, snow, ice, tracks, bridleways and steps, when they add up to at least 0.1 km on the split.</li>
+</ul>
+</section>
+<section id="course-map">
+<h2>Course Map</h2>
+<p class="summary">Segment colours, markers, distance markers, zoom controls and the weather overlay.</p>
+<p class="requires"><span>Needs a GPX route</span></p>
+<p>The collapsible <strong>Course Map</strong> shows the route coloured by segment; parts not yet covered by a split are light gray. Each segment's colour also marks its collapse icon and its range in the elevation profile.</p>
+<ul>
+<li>The <strong>legend</strong> is clickable: a segment zooms the map and the elevation profile to it; clicking it again resets the elevation zoom.</li>
+<li>Rest stop markers are <span style="color:#a855f7">purple</span> and hidden by default; use the <strong>Rest Stops</strong> toggle to show them.</li>
+<li>Clicking a split endpoint opens a popup; <strong>Go to split</strong> (<i class="fas fa-arrow-down" aria-hidden="true"></i>) jumps to that split's form.</li>
+<li><strong>Distance markers</strong> (<i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> toggles them) label the route at round distances from the course start, with arrows between them showing the direction of travel. Their spacing follows what's on screen: zoomed out you might see every 100 mi, zoomed in every mile or tenth of a mile, so neighbouring labels stay about the same distance apart. On a twisty stretch they space out further, and a label that would cover a pin or one of the map's buttons moves beside it, or is left out when there's no room. Split and transit maps use the same markers, showing course distances within their own stretch.</li>
+<li>Buttons zoom to the course start, the last configured split, or the end of the GPX; <strong>Reset view</strong> returns to the full course; the map style picker changes the base map.</li>
+<li>After <strong>Forecast</strong> loads weather, the map shows wind arrows along the route and a chart of <strong>Temp</strong>, <strong>Wind</strong> and <strong>Cover</strong> (cloud) over time, with day, segment, sunrise and sunset lines. Hover the chart to see the point on the map.</li>
+<li>Sunrise and sunset are worked out on your device for where you'll be at the time, along your planned pace and stops, not taken from the forecast. They're about a minute accurate, and right across time zones: the chart shows them in the course's time zone.</li>
+</ul>
+<p>Base maps: Standard, Topographic, CyclOSM, Carto Dark Matter and Carto Positron for everyone; Google Maps, Satellite, Terrain and Dark with Google Maps access. Set the default in <strong>Settings → Map</strong>.</p>
+</section>
+<section id="elevation-profile">
+<h2>Elevation Profile</h2>
+<p class="summary">The full-course elevation chart and how to zoom it.</p>
+<p class="requires"><span>Needs a GPX route</span></p>
+<p>A full-course elevation chart appears below the map, with each segment's range in its colour.</p>
+<ul>
+<li><strong>Zoom</strong> — click the chart to zoom to that split's range; the title updates (e.g. <em>Elevation: Segment 1 › Split 2</em>). Clicking a segment in the map legend also zooms.</li>
+<li><strong><i class="fas fa-undo" aria-hidden="true"></i> Reset</strong> returns to the full course.</li>
+</ul>
+</section>
+<section id="header-stats">
+<h2>Split &amp; Segment Header Stats</h2>
+<p class="summary">The coloured numbers on segment and split headers.</p>
+<p class="requires"><span>Needs a GPX route</span></p>
+<ul>
+<li><span style="color:#60a5fa">Blue</span> — distance.</li>
+<li><span style="color:#4ade80">Green</span> (<i class="fas fa-arrow-up" aria-hidden="true"></i>) — elevation gain.</li>
+<li><span style="color:#f87171">Red</span> (<i class="fas fa-arrow-down" aria-hidden="true"></i>) — elevation loss.</li>
+<li><span style="color:#94a3b8">Gray</span> — average grade.</li>
+<li><span style="color:#fbbf24">Yellow</span> (<i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i>) — steepness: share of distance steeper than 5%, uphill <em>or</em> downhill.</li>
+<li><i class="fa-solid fa-mound" aria-hidden="true"></i> Unpaved — with a RideWithGPS route, the share of the segment or split that is unpaved (see <a href="#surface-roads">Surface &amp; Roads</a>).</li>
+<li><i class="fa-solid fa-mountain" aria-hidden="true"></i> Climbs — how many climbs your settings list start on the segment or split (see <a href="race-sheet.html#course-cues">Climbs &amp; Course Cues</a>).</li>
+<li><i class="fa-solid fa-moon" aria-hidden="true"></i> Light — on the Race Sheet, when a segment or split rides into other light at its ETAs, such as <strong>Day → Night</strong> or <strong>Night → Day</strong>. Dawn or dusk between day and night is left out; a split that ends in twilight shows it, such as <strong>Day → Dusk</strong>. A segment counts a change during a rest stop too. Hover it for where and when each starts.</li>
+<li>Surface — for a GPX file with surface tags, the most common tag in the whole file (the same on every split).</li>
+<li><span style="color:#c4b5fd">Purple timezone badge</span> — the timezones the segment passes through, in order; amber with ✏️ when set manually.</li>
+</ul>
+</section>
+<section id="grade-distribution">
+<h2>Grade Distribution Chart</h2>
+<p class="summary">How distance is spread across grades, and why it looks lopsided.</p>
+<p class="requires"><span>Needs a GPX route</span></p>
+<p>The chart shows the share of <strong>horizontal distance</strong> in each 2% grade bucket, descents (blue, left) and climbs (amber, right).</p>
+<p><strong>Why it looks lopsided on a course with equal gain and loss:</strong> equal gain and loss only means Σ(grade × distance) = 0. Long gentle descents and short steep climbs balance out, so the shallow descent buckets and steep climb buckets both grow. That's normal, not an error.</p>
+</section>
+<section id="gpx-distance">
+<h2>GPX Distance Indicators</h2>
+<p class="summary">Warnings when your splits don't add up to the route length.</p>
+<p class="requires"><span>Needs a GPX route</span></p>
+<ul>
+<li><span style="color:#f87171">Red *</span> on a segment or split — the distance so far <em>exceeds</em> the GPX length.</li>
+<li><span style="color:#facc15">Yellow *</span> on the last segment — the total <em>falls short</em> of the GPX length.</li>
+</ul>
+<p>Each split's distance badge also shows <span style="color:#4ade80">✓ matches GPX</span>, <span style="color:#facc15">X mi left</span> or <span style="color:#f87171">X mi over</span>. A tolerance of ±0.05 mi/km allows for rounding.</p>
+</section>
+<section id="nearest-cities">
+<h2>Nearest Cities</h2>
+<p class="summary">Where city labels come from and why they load slowly.</p>
+<p class="requires"><span>Needs a GPX route</span></p>
+<p>City labels come from the <a href="https://nominatim.org">Nominatim</a> reverse geocoding service (OpenStreetMap). To respect its <a href="https://operations.osmfoundation.org/policies/nominatim/">usage policy</a>, requests go one per second, so labels appear one by one. Results are cached in this browser for 30 days (up to 500 places). Signed-in accounts with geocoding access go through the app's server instead.</p>
+<p>A segment header shows <em>Starting City — Endpoint City</em>; each split header shows its endpoint city.</p>
+</section>
+<nav class="pager" aria-label="More of the guide">
+<a class="prev" rel="prev" href="time.html"><small>Previous</small> Time Definitions</a>
+<a class="next" rel="next" href="race-sheet.html"><small>Next</small> Race Sheet &amp; Weather</a>
+</nav>
+</main>
+<nav class="topics" aria-label="Guide topics">
+<p><a href="../guide.html">Guide</a></p>
+<ul>
+<li><a href="../guide/getting-started.html">Getting Started</a></li>
+<li><a href="../guide/course.html">Building a Course</a></li>
+<li><a href="../guide/terms.html">Key Terms</a></li>
+<li><a href="../guide/time.html">Time Definitions</a></li>
+<li><a href="../guide/gpx-maps.html" aria-current="page">GPX, Maps &amp; Charts</a></li>
+<li><a href="../guide/race-sheet.html">Race Sheet &amp; Weather</a></li>
+<li><a href="../guide/fueling.html">Fueling</a></li>
+<li><a href="../guide/export.html">Export, Import &amp; Sharing</a></li>
+<li><a href="../guide/settings.html">Settings &amp; Accounts</a></li>
+<li><a href="../guide/disclaimers.html">Disclaimers</a></li>
+<li><a href="../guide/reference.html">Reference</a></li>
+</ul>
+</nav>
+</div>
+</body>
+</html>
