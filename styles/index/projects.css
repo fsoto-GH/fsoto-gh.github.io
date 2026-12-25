@@ -65,6 +65,8 @@
     border-top: 1px solid #333;
     display: flex;
     justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px 20px;
 }
 
 .pj-cta {
