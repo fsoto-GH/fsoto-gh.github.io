@@ -254,13 +254,14 @@
                     <div id="accomplishments-section" class="section">
                         <div class="accomplishments-section-head">
                             <h2>Accomplishments</h2>
-                            <div class="acc-toggle" id="accomplishments-toggle" tabindex="0" role="button">
-                                <div class="acc-toggle-pill"></div>
-                                <div class="acc-toggle-labels">
+                            <button type="button" class="acc-toggle" id="accomplishments-toggle" aria-pressed="false"
+                                aria-label="Show more accomplishments">
+                                <span class="acc-toggle-pill"></span>
+                                <span class="acc-toggle-labels">
                                     <span class="acc-toggle-label best">Best</span>
                                     <span class="acc-toggle-label all">More</span>
-                                </div>
-                            </div>
+                                </span>
+                            </button>
                         </div>
                         <p>In the short time I've been in the world of ultra-endurance, I've accomplished a lot. Below
                             is a hand-picked selection of my proudest moments!</p>
@@ -273,49 +274,61 @@
                                     <div class="accomplishment-dot-inner"></div>
                                 </div>
                                 <div class="accomplishment-card">
-                                    <div class="accomplishment-header">
-                                        <h3>Driftless Dagger 2026</h3>
-                                        <div class="accomplishment-badges">
-                                            <span class="accomplishment-badge cycling">cycling</span>
-                                            <span class="accomplishment-badge race">race</span>
+                                    <div class="accomplishment-body">
+                                        <div class="accomplishment-header">
+                                            <h3>Driftless Dagger 2026</h3>
+                                            <div class="accomplishment-badges">
+                                                <span class="accomplishment-badge cycling">cycling</span>
+                                                <span class="accomplishment-badge race">race</span>
+                                            </div>
+                                        </div>
+                                        <p class="accomplishment-desc no-top">
+                                            My first gravel race: 550 miles through the Driftless, with repeated grades over
+                                            15%. I rode nearly 48 hours without sleep, fought through the second-night cold,
+                                            and did it all in flat shoes.
+                                        </p>
+                                        <div class="accomplishment-stats">
+                                            <div class="accomplishment-stat">
+                                                <div class="accomplishment-stat-val">4th</div>
+                                                <div class="accomplishment-stat-label">overall</div>
+                                            </div>
+                                            <div class="accomplishment-stat">
+                                                <div class="accomplishment-stat-val">1st Chicagoan</div>
+                                                <div class="accomplishment-stat-label">finisher</div>
+                                            </div>
+                                            <div class="accomplishment-stat">
+                                                <div class="accomplishment-stat-val">9+ hours</div>
+                                                <div class="accomplishment-stat-label">ahead of next Chicagoan</div>
+                                            </div>
+                                            <div class="accomplishment-stat">
+                                                <div class="accomplishment-stat-val">+9,108 ft</div>
+                                                <div class="accomplishment-stat-label">elevation PR</div>
+                                            </div>
                                         </div>
                                     </div>
-                                    <p class="accomplishment-desc no-top">
-                                        My first gravel race and first time on real hills: 550 miles through the
-                                        Driftless, with repeated grades over 15%. I finished 4th against a strong field
-                                        that included Nick DeHaan, Austin Denton, Zeno Molteni, and Jesse Smith, many
-                                        with far more gravel experience. I rode nearly 48 hours without sleep, fought
-                                        through the second-night cold, and did it all in flat shoes.
-                                    </p>
-                                    <div class="accomplishment-stats">
-                                        <div class="accomplishment-stat">
-                                            <div class="accomplishment-stat-val">4th</div>
-                                            <div class="accomplishment-stat-label">overall</div>
+                                    <div class="accomplishment-route">
+                                        <div class="accomplishment-map" data-activity="driftless-dagger-2026"></div>
+                                        <div class="accomplishment-route-stats">
+                                            <div class="accomplishment-route-stat">
+                                                <span class="accomplishment-route-stat-label">distance</span>
+                                                <span class="accomplishment-route-stat-val">550.31 mi</span>
+                                            </div>
+                                            <div class="accomplishment-route-stat">
+                                                <span class="accomplishment-route-stat-label">elapsed time</span>
+                                                <span class="accomplishment-route-stat-val">47:55:19</span>
+                                            </div>
+                                            <div class="accomplishment-route-stat">
+                                                <span class="accomplishment-route-stat-label">elevation gain</span>
+                                                <span class="accomplishment-route-stat-val">41,969 ft</span>
+                                            </div>
                                         </div>
-                                        <div class="accomplishment-stat">
-                                            <div class="accomplishment-stat-val">550 mi</div>
-                                            <div class="accomplishment-stat-label">distance</div>
-                                        </div>
-                                        <div class="accomplishment-stat">
-                                            <div class="accomplishment-stat-val">1st Chicagoan</div>
-                                            <div class="accomplishment-stat-label">finisher</div>
-                                        </div>
-                                        <div class="accomplishment-stat">
-                                            <div class="accomplishment-stat-val">9+ hours</div>
-                                            <div class="accomplishment-stat-label">ahead of next Chicagoan</div>
-                                        </div>
-                                        <div class="accomplishment-stat">
-                                            <div class="accomplishment-stat-val">41,969 ft</div>
-                                            <div class="accomplishment-stat-label">elevation PR (prev. 32,861 ft)</div>
-                                        </div>
-                                        <div class="accomplishment-stat">
-                                            <div class="accomplishment-stat-val">First ever</div>
-                                            <div class="accomplishment-stat-label">gravel race</div>
+                                        <div class="accomplishment-links">
+                                            <a class="accomplishment-blog-link" href="pages/blog/driftless-dagger-2026.html">Read the full story →</a>
+                                            <a class="accomplishment-strava-link" href="https://www.strava.com/activities/20459123854"
+                                                target="_blank">View on Strava</a>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="accomplishment-map-card" data-activity="driftless-dagger-2026"
-                                    data-blog-url="pages/blog/driftless-dagger-2026.html"></div>
                             </div>
 
                             <!-- Chicago Everest 2026 — Sep 2026 (highlight) -->
@@ -324,37 +337,57 @@
                                 <div class="accomplishment-dot cycling">
                                     <div class="accomplishment-dot-inner"></div>
                                 </div>
-                                <div class="accomplishment-card">
-                                    <div class="accomplishment-header">
-                                        <h3>Chicago Everest 2026</h3>
-                                        <span class="accomplishment-badge cycling">cycling</span>
+                                <div class="accomplishment-card hof">
+                                    <div class="accomplishment-body">
+                                        <div class="accomplishment-header">
+                                            <h3>Chicago Everest 2026</h3>
+                                            <div class="accomplishment-badges">
+                                                <span class="accomplishment-badge cycling">cycling</span>
+                                            </div>
+                                        </div>
+                                        <p class="accomplishment-desc no-top">
+                                            My third Everest in Chicago, officially recognized by the Everesting Hall of
+                                            Fame. I beat my first Everest time by about four hours, and even took a job
+                                            interview in the final five hours. I got the job.
+                                        </p>
+                                        <div class="accomplishment-stats">
+                                            <div class="accomplishment-stat">
+                                                <div class="accomplishment-stat-val">3rd</div>
+                                                <div class="accomplishment-stat-label">Chicago Everest</div>
+                                            </div>
+                                            <div class="accomplishment-stat">
+                                                <div class="accomplishment-stat-val">~4 hours</div>
+                                                <div class="accomplishment-stat-label">faster than my first</div>
+                                            </div>
+                                            <div class="accomplishment-stat">
+                                                <div class="accomplishment-stat-val">989</div>
+                                                <div class="accomplishment-stat-label">official repeats</div>
+                                            </div>
+                                        </div>
                                     </div>
-                                    <p class="accomplishment-desc no-top">
-                                        My third Everest in Chicago, officially recognized by the Everesting Hall of
-                                        Fame. I beat my first Everest time by about four hours, and even took a job
-                                        interview in the final five hours. I got the job.
-                                    </p>
-                                    <div class="accomplishment-stats">
-                                        <div class="accomplishment-stat">
-                                            <div class="accomplishment-stat-val">3rd</div>
-                                            <div class="accomplishment-stat-label">Chicago Everest</div>
+                                    <div class="accomplishment-route">
+                                        <div class="accomplishment-map" data-activity="everest-2026"></div>
+                                        <div class="accomplishment-route-stats">
+                                            <div class="accomplishment-route-stat">
+                                                <span class="accomplishment-route-stat-label">distance</span>
+                                                <span class="accomplishment-route-stat-val">200.03 mi</span>
+                                            </div>
+                                            <div class="accomplishment-route-stat">
+                                                <span class="accomplishment-route-stat-label">elapsed time</span>
+                                                <span class="accomplishment-route-stat-val">22:35:13</span>
+                                            </div>
+                                            <div class="accomplishment-route-stat">
+                                                <span class="accomplishment-route-stat-label">elevation gain</span>
+                                                <span class="accomplishment-route-stat-val">29,327 ft</span>
+                                            </div>
                                         </div>
-                                        <div class="accomplishment-stat">
-                                            <div class="accomplishment-stat-val">~4 hours</div>
-                                            <div class="accomplishment-stat-label">faster than my first</div>
-                                        </div>
-                                        <div class="accomplishment-stat">
-                                            <div class="accomplishment-stat-val">989</div>
-                                            <div class="accomplishment-stat-label">official repeats</div>
-                                        </div>
-                                        <div class="accomplishment-stat">
-                                            <div class="accomplishment-stat-val">Official</div>
-                                            <div class="accomplishment-stat-label">Everesting Hall of Fame</div>
+                                        <div class="accomplishment-links">
+                                            <a class="accomplishment-hof-link" href="https://hof.everesting.com/activities/8149b2da-4e25-4f3a-b301-e579ea0167d7"
+                                                target="_blank">★ Hall of Fame</a>
+                                            <a class="accomplishment-strava-link" href="https://www.strava.com/activities/20136170041"
+                                                target="_blank">View on Strava</a>
                                         </div>
                                     </div>
-                                </div>
-                                <div class="accomplishment-map-card hof" data-activity="everest-2026"
-                                    data-hof-url="https://hof.everesting.com/activities/8149b2da-4e25-4f3a-b301-e579ea0167d7">
                                 </div>
                             </div>
 
@@ -365,39 +398,61 @@
                                     <div class="accomplishment-dot-inner"></div>
                                 </div>
                                 <div class="accomplishment-card">
-                                    <div class="accomplishment-header">
-                                        <h3>Mishigami 2026</h3>
-                                        <div class="accomplishment-badges">
-                                            <span class="accomplishment-badge cycling">cycling</span>
-                                            <span class="accomplishment-badge race">race</span>
+                                    <div class="accomplishment-body">
+                                        <div class="accomplishment-header">
+                                            <h3>Mishigami 2026</h3>
+                                            <div class="accomplishment-badges">
+                                                <span class="accomplishment-badge cycling">cycling</span>
+                                                <span class="accomplishment-badge race">race</span>
+                                            </div>
+                                        </div>
+                                        <p class="accomplishment-desc no-top">
+                                            Round two of Mishigami—and this one hurt. I faced unexpected challenges and
+                                            pushed through more physical pain than last year, but refused to quit. I fought
+                                            my way to a podium finish against a stacked field of ultra-endurance riders.
+                                        </p>
+                                        <div class="accomplishment-stats">
+                                            <div class="accomplishment-stat">
+                                                <div class="accomplishment-stat-val">1st Chicagoan</div>
+                                                <div class="accomplishment-stat-label">Fastest Chicagoan finisher</div>
+                                            </div>
+                                            <div class="accomplishment-stat">
+                                                <div class="accomplishment-stat-val">3rd place</div>
+                                                <div class="accomplishment-stat-label">finishing position</div>
+                                            </div>
+                                            <div class="accomplishment-stat">
+                                                <div class="accomplishment-stat-val">3.25 hours faster</div>
+                                                <div class="accomplishment-stat-label">vs. 2025 time</div>
+                                            </div>
+                                            <div class="accomplishment-stat">
+                                                <div class="accomplishment-stat-val">+23%</div>
+                                                <div class="accomplishment-stat-label">average power</div>
+                                            </div>
                                         </div>
                                     </div>
-                                    <p class="accomplishment-desc no-top">
-                                        Round two of Mishigami—and this one hurt. I faced unexpected challenges and
-                                        pushed through more physical pain than last year, but refused to quit. I fought
-                                        my way to a podium finish against a stacked field of ultra-endurance riders.
-                                    </p>
-                                    <div class="accomplishment-stats">
-                                        <div class="accomplishment-stat">
-                                            <div class="accomplishment-stat-val">1st Chicagoan</div>
-                                            <div class="accomplishment-stat-label">Fastest Chicagoan finisher</div>
+                                    <div class="accomplishment-route">
+                                        <div class="accomplishment-map" data-activity="mishigami-2026"></div>
+                                        <div class="accomplishment-route-stats">
+                                            <div class="accomplishment-route-stat">
+                                                <span class="accomplishment-route-stat-label">distance</span>
+                                                <span class="accomplishment-route-stat-val">1,121.14 mi</span>
+                                            </div>
+                                            <div class="accomplishment-route-stat">
+                                                <span class="accomplishment-route-stat-label">elapsed time</span>
+                                                <span class="accomplishment-route-stat-val">88:19:00</span>
+                                            </div>
+                                            <div class="accomplishment-route-stat">
+                                                <span class="accomplishment-route-stat-label">elevation gain</span>
+                                                <span class="accomplishment-route-stat-val">22,953 ft</span>
+                                            </div>
                                         </div>
-                                        <div class="accomplishment-stat">
-                                            <div class="accomplishment-stat-val">3rd place</div>
-                                            <div class="accomplishment-stat-label">finishing position</div>
-                                        </div>
-                                        <div class="accomplishment-stat">
-                                            <div class="accomplishment-stat-val">3.25 hours faster</div>
-                                            <div class="accomplishment-stat-label">vs. 2025 time</div>
-                                        </div>
-                                        <div class="accomplishment-stat">
-                                            <div class="accomplishment-stat-val">+23%</div>
-                                            <div class="accomplishment-stat-label">average power</div>
+                                        <div class="accomplishment-links">
+                                            <a class="accomplishment-blog-link" href="pages/blog/mishigami-2026.html">Read the full story →</a>
+                                            <a class="accomplishment-strava-link" href="https://www.strava.com/activities/19324336853"
+                                                target="_blank">View on Strava</a>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="accomplishment-map-card" data-activity="mishigami-2026"
-                                data-blog-url="pages/blog/mishigami-2026.html"></div>
                             </div>
                             
                             <!-- Spartan Trifecta — Dec 2025 -->
@@ -407,45 +462,70 @@
                                     <div class="accomplishment-dot-inner"></div>
                                 </div>
                                 <div class="accomplishment-card">
-                                    <div class="accomplishment-header">
-                                        <h3>Spartan Trifecta</h3>
-                                        <span class="accomplishment-badge spartan">spartan</span>
+                                    <div class="accomplishment-body">
+                                        <div class="accomplishment-header">
+                                            <h3>Spartan Trifecta</h3>
+                                            <div class="accomplishment-badges">
+                                                <span class="accomplishment-badge spartan">trail running</span>
+                                                <span class="accomplishment-badge race">race</span>
+                                            </div>
+                                        </div>
+                                        <p class="accomplishment-desc no-top">
+                                            A friend introduced me to Spartan races and offered to help me learn the
+                                            obstacles.
+                                            I signed up for the Trifecta&mdash;all three races in one weekend&mdash;before
+                                            practicing a
+                                            single one. He couldn't make it. I went anyway. Two days, three races, every
+                                            obstacle
+                                            cold. My feet had never experienced anything like it&mdash;but I finished. Five
+                                            medals in
+                                            one weekend. Five times my entire cycling collection. 😅
+                                        </p>
+                                        <div class="accomplishment-stats">
+                                            <div class="accomplishment-stat">
+                                                <div class="accomplishment-stat-val">2 days</div>
+                                                <div class="accomplishment-stat-label">Beast · Super · Sprint</div>
+                                            </div>
+                                            <div class="accomplishment-stat">
+                                                <div class="accomplishment-stat-val">75</div>
+                                                <div class="accomplishment-stat-label">obstacles</div>
+                                            </div>
+                                            <div class="accomplishment-stat">
+                                                <div class="accomplishment-stat-val">21k + 10k + 5k</div>
+                                                <div class="accomplishment-stat-label">distances</div>
+                                            </div>
+                                            <div class="accomplishment-stat">
+                                                <div class="accomplishment-stat-val">1st trail</div>
+                                                <div class="accomplishment-stat-label">race ever</div>
+                                            </div>
+                                            <div class="accomplishment-stat">
+                                                <div class="accomplishment-stat-val">5 medals</div>
+                                                <div class="accomplishment-stat-label">one weekend</div>
+                                            </div>
+                                        </div>
                                     </div>
-                                    <p class="accomplishment-desc no-top">
-                                        A friend introduced me to Spartan races and offered to help me learn the
-                                        obstacles.
-                                        I signed up for the Trifecta&mdash;all three races in one weekend&mdash;before
-                                        practicing a
-                                        single one. He couldn't make it. I went anyway. Two days, three races, every
-                                        obstacle
-                                        cold. My feet had never experienced anything like it&mdash;but I finished. Five
-                                        medals in
-                                        one weekend. Five times my entire cycling collection. 😅
-                                    </p>
-                                    <div class="accomplishment-stats">
-                                        <div class="accomplishment-stat">
-                                            <div class="accomplishment-stat-val">2 days</div>
-                                            <div class="accomplishment-stat-label">Beast · Super · Sprint</div>
+                                    <div class="accomplishment-route">
+                                        <div class="accomplishment-map" data-activity="spartan-trifecta"></div>
+                                        <div class="accomplishment-route-stats">
+                                            <div class="accomplishment-route-stat">
+                                                <span class="accomplishment-route-stat-label">total distance</span>
+                                                <span class="accomplishment-route-stat-val">28.54 mi</span>
+                                            </div>
+                                            <div class="accomplishment-route-stat">
+                                                <span class="accomplishment-route-stat-label">total elapsed time</span>
+                                                <span class="accomplishment-route-stat-val">06:29:57</span>
+                                            </div>
+                                            <div class="accomplishment-route-stat">
+                                                <span class="accomplishment-route-stat-label">obstacles</span>
+                                                <span class="accomplishment-route-stat-val">75</span>
+                                            </div>
                                         </div>
-                                        <div class="accomplishment-stat">
-                                            <div class="accomplishment-stat-val">75</div>
-                                            <div class="accomplishment-stat-label">obstacles</div>
-                                        </div>
-                                        <div class="accomplishment-stat">
-                                            <div class="accomplishment-stat-val">21k + 10k + 5k</div>
-                                            <div class="accomplishment-stat-label">distances</div>
-                                        </div>
-                                        <div class="accomplishment-stat">
-                                            <div class="accomplishment-stat-val">1st trail</div>
-                                            <div class="accomplishment-stat-label">race ever</div>
-                                        </div>
-                                        <div class="accomplishment-stat">
-                                            <div class="accomplishment-stat-val">5 medals</div>
-                                            <div class="accomplishment-stat-label">one weekend</div>
+                                        <div class="accomplishment-links">
+                                            <a class="accomplishment-strava-link" href="https://www.strava.com/activities/16733950296/overview"
+                                                target="_blank">View on Strava</a>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="accomplishment-map-card" data-activity="spartan-trifecta"></div>
                             </div>
 
                             <!-- Mishigami 2025 — Jul 2025 (highlight) -->
@@ -455,43 +535,65 @@
                                     <div class="accomplishment-dot-inner"></div>
                                 </div>
                                 <div class="accomplishment-card">
-                                    <div class="accomplishment-header">
-                                        <h3>Mishigami 2025</h3>
-                                        <div class="accomplishment-badges">
-                                            <span class="accomplishment-badge cycling">cycling</span>
-                                            <span class="accomplishment-badge race">race</span>
+                                    <div class="accomplishment-body">
+                                        <div class="accomplishment-header">
+                                            <h3>Mishigami 2025</h3>
+                                            <div class="accomplishment-badges">
+                                                <span class="accomplishment-badge cycling">cycling</span>
+                                                <span class="accomplishment-badge race">race</span>
+                                            </div>
+                                        </div>
+                                        <p class="accomplishment-desc no-top">
+                                            My first ever race&mdash;and my first time seeing a real hill. Fought from the
+                                            back of the pack all the way to 2nd place, on 2 hours of sleep, in a city that
+                                            had never once prepared me for actual elevation.
+                                        </p>
+                                        <div class="accomplishment-stats">
+                                            <div class="accomplishment-stat">
+                                                <div class="accomplishment-stat-val">1st Chicagoan</div>
+                                                <div class="accomplishment-stat-label">2025 finisher</div>
+                                            </div>
+                                            <div class="accomplishment-stat">
+                                                <div class="accomplishment-stat-val">2nd place</div>
+                                                <div class="accomplishment-stat-label">finishing position</div>
+                                            </div>
+                                            <div class="accomplishment-stat">
+                                                <div class="accomplishment-stat-val">&lt;4 days</div>
+                                                <div class="accomplishment-stat-label">1st Chicagoan ever</div>
+                                            </div>
+                                            <div class="accomplishment-stat">
+                                                <div class="accomplishment-stat-val">~20 hrs</div>
+                                                <div class="accomplishment-stat-label">under prev. FKT</div>
+                                            </div>
+                                            <div class="accomplishment-stat">
+                                                <div class="accomplishment-stat-val">3x</div>
+                                                <div class="accomplishment-stat-label">distance PR</div>
+                                            </div>
                                         </div>
                                     </div>
-                                    <p class="accomplishment-desc no-top">
-                                        My first ever race&mdash;and my first time seeing a real hill. Fought from the
-                                        back of the pack all the way to 2nd place, on 2 hours of sleep, in a city that
-                                        had never once prepared me for actual elevation.
-                                    </p>
-                                    <div class="accomplishment-stats">
-                                        <div class="accomplishment-stat">
-                                            <div class="accomplishment-stat-val">1st Chicagoan</div>
-                                            <div class="accomplishment-stat-label">2025 finisher</div>
+                                    <div class="accomplishment-route">
+                                        <div class="accomplishment-map" data-activity="mishigami"></div>
+                                        <div class="accomplishment-route-stats">
+                                            <div class="accomplishment-route-stat">
+                                                <span class="accomplishment-route-stat-label">distance</span>
+                                                <span class="accomplishment-route-stat-val">1,121.11 mi</span>
+                                            </div>
+                                            <div class="accomplishment-route-stat">
+                                                <span class="accomplishment-route-stat-label">elapsed time</span>
+                                                <span class="accomplishment-route-stat-val">91:31:41</span>
+                                            </div>
+                                            <div class="accomplishment-route-stat">
+                                                <span class="accomplishment-route-stat-label">elevation gain</span>
+                                                <span class="accomplishment-route-stat-val">22,698 ft</span>
+                                            </div>
                                         </div>
-                                        <div class="accomplishment-stat">
-                                            <div class="accomplishment-stat-val">2nd place</div>
-                                            <div class="accomplishment-stat-label">finishing position</div>
-                                        </div>
-                                        <div class="accomplishment-stat">
-                                            <div class="accomplishment-stat-val">&lt;4 days</div>
-                                            <div class="accomplishment-stat-label">1st Chicagoan ever</div>
-                                        </div>
-                                        <div class="accomplishment-stat">
-                                            <div class="accomplishment-stat-val">~20 hrs</div>
-                                            <div class="accomplishment-stat-label">under prev. FKT</div>
-                                        </div>
-                                        <div class="accomplishment-stat">
-                                            <div class="accomplishment-stat-val">3x</div>
-                                            <div class="accomplishment-stat-label">distance PR</div>
+                                        <div class="accomplishment-links">
+                                            <a class="accomplishment-blog-link" href="pages/blog/mishigami-2025.html">Read the full story →</a>
+                                            <a class="accomplishment-strava-link" href="https://www.strava.com/activities/15134576837"
+                                                target="_blank">View on Strava</a>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="accomplishment-map-card" data-activity="mishigami"
-                                    data-blog-url="pages/blog/mishigami-2025.html"></div>
                             </div>
 
                             <!-- Ultra-marathon run art — Oct 2024 (highlight) -->
@@ -501,23 +603,51 @@
                                     <div class="accomplishment-dot-inner"></div>
                                 </div>
                                 <div class="accomplishment-card">
-                                    <p class="accomplishment-desc no-top">
-                                        After speedrunning the Strava run milestones, only one challenge remained: an
-                                        ultramarathon. To mark it, I crafted a GPS run art route as a birthday tribute
-                                        to a friend ahead of one of his toughest Spartan Races.
-                                    </p>
-                                    <div class="accomplishment-stats">
-                                        <div class="accomplishment-stat">
-                                            <div class="accomplishment-stat-val">50+ km</div>
-                                            <div class="accomplishment-stat-label">ultra distance</div>
+                                    <div class="accomplishment-body">
+                                        <div class="accomplishment-header">
+                                            <h3>Ultra-Marathon</h3>
+                                            <div class="accomplishment-badges">
+                                                <span class="accomplishment-badge running">running</span>
+                                            </div>
                                         </div>
-                                        <div class="accomplishment-stat">
-                                            <div class="accomplishment-stat-val">GPS art</div>
-                                            <div class="accomplishment-stat-label">route design</div>
+                                        <p class="accomplishment-desc no-top">
+                                            After speedrunning the Strava run milestones, only one challenge remained: an
+                                            ultramarathon. To mark it, I crafted a GPS run art route as a birthday tribute
+                                            to a friend ahead of one of his toughest Spartan Races.
+                                        </p>
+                                        <div class="accomplishment-stats">
+                                            <div class="accomplishment-stat">
+                                                <div class="accomplishment-stat-val">50+ km</div>
+                                                <div class="accomplishment-stat-label">ultra distance</div>
+                                            </div>
+                                            <div class="accomplishment-stat">
+                                                <div class="accomplishment-stat-val">GPS art</div>
+                                                <div class="accomplishment-stat-label">route design</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="accomplishment-route">
+                                        <div class="accomplishment-map" data-activity="ultra-run"></div>
+                                        <div class="accomplishment-route-stats">
+                                            <div class="accomplishment-route-stat">
+                                                <span class="accomplishment-route-stat-label">distance</span>
+                                                <span class="accomplishment-route-stat-val">31.91 mi</span>
+                                            </div>
+                                            <div class="accomplishment-route-stat">
+                                                <span class="accomplishment-route-stat-label">moving time</span>
+                                                <span class="accomplishment-route-stat-val">5:34:23</span>
+                                            </div>
+                                            <div class="accomplishment-route-stat">
+                                                <span class="accomplishment-route-stat-label">avg pace</span>
+                                                <span class="accomplishment-route-stat-val">10:29 /mi</span>
+                                            </div>
+                                        </div>
+                                        <div class="accomplishment-links">
+                                            <a class="accomplishment-strava-link" href="https://www.strava.com/activities/12785966983"
+                                                target="_blank">View on Strava</a>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="accomplishment-map-card" data-activity="ultra-run"></div>
                             </div>
 
                             <!-- Marathon — Sep 2024 (all only) -->
@@ -527,26 +657,50 @@
                                     <div class="accomplishment-dot-inner"></div>
                                 </div>
                                 <div class="accomplishment-card">
-                                    <div class="accomplishment-header">
-                                        <h3>Marathon</h3>
-                                        <span class="accomplishment-badge running">running</span>
-                                    </div>
-                                    <p class="accomplishment-desc no-top">
-                                        Speed-ran Strava's cycling milestones, then tackled the two remaining: a
-                                        marathon and an ultra. Not a runner&mdash;but proved it anyway.
-                                    </p>
-                                    <div class="accomplishment-stats">
-                                        <div class="accomplishment-stat">
-                                            <div class="accomplishment-stat-val">26.2 mi</div>
-                                            <div class="accomplishment-stat-label">distance</div>
+                                    <div class="accomplishment-body">
+                                        <div class="accomplishment-header">
+                                            <h3>Marathon</h3>
+                                            <div class="accomplishment-badges">
+                                                <span class="accomplishment-badge running">running</span>
+                                            </div>
                                         </div>
-                                        <div class="accomplishment-stat">
-                                            <div class="accomplishment-stat-val">Strava</div>
-                                            <div class="accomplishment-stat-label">milestone</div>
+                                        <p class="accomplishment-desc no-top">
+                                            Speed-ran Strava's cycling milestones, then tackled the two remaining: a
+                                            marathon and an ultra. Not a runner&mdash;but proved it anyway.
+                                        </p>
+                                        <div class="accomplishment-stats">
+                                            <div class="accomplishment-stat">
+                                                <div class="accomplishment-stat-val">26.2 mi</div>
+                                                <div class="accomplishment-stat-label">distance</div>
+                                            </div>
+                                            <div class="accomplishment-stat">
+                                                <div class="accomplishment-stat-val">Strava</div>
+                                                <div class="accomplishment-stat-label">milestone</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="accomplishment-route">
+                                        <div class="accomplishment-map" data-activity="marathon"></div>
+                                        <div class="accomplishment-route-stats">
+                                            <div class="accomplishment-route-stat">
+                                                <span class="accomplishment-route-stat-label">distance</span>
+                                                <span class="accomplishment-route-stat-val">26.39 mi</span>
+                                            </div>
+                                            <div class="accomplishment-route-stat">
+                                                <span class="accomplishment-route-stat-label">elapsed time</span>
+                                                <span class="accomplishment-route-stat-val">4:03:11</span>
+                                            </div>
+                                            <div class="accomplishment-route-stat">
+                                                <span class="accomplishment-route-stat-label">avg pace</span>
+                                                <span class="accomplishment-route-stat-val">8:59 /mi</span>
+                                            </div>
+                                        </div>
+                                        <div class="accomplishment-links">
+                                            <a class="accomplishment-strava-link" href="https://www.strava.com/activities/12309622227"
+                                                target="_blank">View on Strava</a>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="accomplishment-map-card" data-activity="marathon"></div>
                             </div>
 
                             <!-- Everest ROAM — Aug 2024 (highlight) -->
@@ -555,40 +709,64 @@
                                 <div class="accomplishment-dot cycling">
                                     <div class="accomplishment-dot-inner"></div>
                                 </div>
-                                <div class="accomplishment-card">
-                                    <div class="accomplishment-header">
-                                        <h3>Everest ROAM</h3>
-                                        <span class="accomplishment-badge cycling">cycling</span>
+                                <div class="accomplishment-card hof">
+                                    <div class="accomplishment-body">
+                                        <div class="accomplishment-header">
+                                            <h3>Everest ROAM</h3>
+                                            <div class="accomplishment-badges">
+                                                <span class="accomplishment-badge cycling">cycling</span>
+                                            </div>
+                                        </div>
+                                        <p class="accomplishment-desc no-top">
+                                            An Everest&mdash;but harder. More elevation, more distance, stricter time limit.
+                                            Over 1,150 hill repeats on the same bridge I completed my first Everest!
+                                        </p>
+                                        <div class="accomplishment-stats">
+                                            <div class="accomplishment-stat">
+                                                <div class="accomplishment-stat-val">Only Illinoisan</div>
+                                                <div class="accomplishment-stat-label">Everest ROAM finisher</div>
+                                            </div>
+                                            <div class="accomplishment-stat">
+                                                <div class="accomplishment-stat-val">10,000 m</div>
+                                                <div class="accomplishment-stat-label">elevation</div>
+                                            </div>
+                                            <div class="accomplishment-stat">
+                                                <div class="accomplishment-stat-val">400 km</div>
+                                                <div class="accomplishment-stat-label">distance</div>
+                                            </div>
+                                            <div class="accomplishment-stat">
+                                                <div class="accomplishment-stat-val">36 hrs</div>
+                                                <div class="accomplishment-stat-label">time limit</div>
+                                            </div>
+                                            <div class="accomplishment-stat">
+                                                <div class="accomplishment-stat-val">1,150+</div>
+                                                <div class="accomplishment-stat-label">hill repeats</div>
+                                            </div>
+                                        </div>
                                     </div>
-                                    <p class="accomplishment-desc no-top">
-                                        An Everest&mdash;but harder. More elevation, more distance, stricter time limit.
-                                        Over 1,150 hill repeats on the same bridge I completed my first Everest!
-                                    </p>
-                                    <div class="accomplishment-stats">
-                                        <div class="accomplishment-stat">
-                                            <div class="accomplishment-stat-val">Only Illinoisan</div>
-                                            <div class="accomplishment-stat-label">Everest ROAM finisher</div>
+                                    <div class="accomplishment-route">
+                                        <div class="accomplishment-map" data-activity="everest-roam"></div>
+                                        <div class="accomplishment-route-stats">
+                                            <div class="accomplishment-route-stat">
+                                                <span class="accomplishment-route-stat-label">distance</span>
+                                                <span class="accomplishment-route-stat-val">250.55 mi</span>
+                                            </div>
+                                            <div class="accomplishment-route-stat">
+                                                <span class="accomplishment-route-stat-label">elevation gain</span>
+                                                <span class="accomplishment-route-stat-val">32,861 ft</span>
+                                            </div>
+                                            <div class="accomplishment-route-stat">
+                                                <span class="accomplishment-route-stat-label">elapsed time</span>
+                                                <span class="accomplishment-route-stat-val">30:13:22</span>
+                                            </div>
                                         </div>
-                                        <div class="accomplishment-stat">
-                                            <div class="accomplishment-stat-val">10,000 m</div>
-                                            <div class="accomplishment-stat-label">elevation</div>
-                                        </div>
-                                        <div class="accomplishment-stat">
-                                            <div class="accomplishment-stat-val">400 km</div>
-                                            <div class="accomplishment-stat-label">distance</div>
-                                        </div>
-                                        <div class="accomplishment-stat">
-                                            <div class="accomplishment-stat-val">36 hrs</div>
-                                            <div class="accomplishment-stat-label">time limit</div>
-                                        </div>
-                                        <div class="accomplishment-stat">
-                                            <div class="accomplishment-stat-val">1,150+</div>
-                                            <div class="accomplishment-stat-label">hill repeats</div>
+                                        <div class="accomplishment-links">
+                                            <a class="accomplishment-hof-link" href="https://hof.everesting.com/activities/a65777dc-7e4e-41d5-b4cd-11e35eef69c5"
+                                                target="_blank">★ Hall of Fame</a>
+                                            <a class="accomplishment-strava-link" href="https://www.strava.com/activities/12227384892"
+                                                target="_blank">View on Strava</a>
                                         </div>
                                     </div>
-                                </div>
-                                <div class="accomplishment-map-card hof" data-activity="everest-roam"
-                                    data-hof-url="https://hof.everesting.com/activities/a65777dc-7e4e-41d5-b4cd-11e35eef69c5">
                                 </div>
                             </div>
 
@@ -599,31 +777,55 @@
                                     <div class="accomplishment-dot-inner"></div>
                                 </div>
                                 <div class="accomplishment-card">
-                                    <div class="accomplishment-header">
-                                        <h3>24-hr quad-state ride</h3>
-                                        <span class="accomplishment-badge cycling">cycling</span>
+                                    <div class="accomplishment-body">
+                                        <div class="accomplishment-header">
+                                            <h3>24-hr Quad-State Ride</h3>
+                                            <div class="accomplishment-badges">
+                                                <span class="accomplishment-badge cycling">cycling</span>
+                                            </div>
+                                        </div>
+                                        <p class="accomplishment-desc no-top">
+                                            Built up distance across the year: 100 → 150 → 200 → 250 miles, then pushed
+                                            to the self-supported upper limit. Crossed Michigan, Illinois, Indiana, and
+                                            Wisconsin in 24 hours.
+                                        </p>
+                                        <div class="accomplishment-stats">
+                                            <div class="accomplishment-stat">
+                                                <div class="accomplishment-stat-val">+150 mi</div>
+                                                <div class="accomplishment-stat-label">distance PR</div>
+                                            </div>
+                                            <div class="accomplishment-stat">
+                                                <div class="accomplishment-stat-val">24 hrs</div>
+                                                <div class="accomplishment-stat-label">duration</div>
+                                            </div>
+                                            <div class="accomplishment-stat">
+                                                <div class="accomplishment-stat-val">4 states</div>
+                                                <div class="accomplishment-stat-label">MI · IL · IN · WI</div>
+                                            </div>
+                                        </div>
                                     </div>
-                                    <p class="accomplishment-desc no-top">
-                                        Built up distance across the year: 100 → 150 → 200 → 250 miles, then pushed
-                                        to the self-supported upper limit. Crossed Michigan, Illinois, Indiana, and
-                                        Wisconsin in 24 hours.
-                                    </p>
-                                    <div class="accomplishment-stats">
-                                        <div class="accomplishment-stat">
-                                            <div class="accomplishment-stat-val">+150 mi</div>
-                                            <div class="accomplishment-stat-label">distance PR</div>
+                                    <div class="accomplishment-route">
+                                        <div class="accomplishment-map" data-activity="quad-state-ride"></div>
+                                        <div class="accomplishment-route-stats">
+                                            <div class="accomplishment-route-stat">
+                                                <span class="accomplishment-route-stat-label">distance</span>
+                                                <span class="accomplishment-route-stat-val">400.12 mi</span>
+                                            </div>
+                                            <div class="accomplishment-route-stat">
+                                                <span class="accomplishment-route-stat-label">elevation gain</span>
+                                                <span class="accomplishment-route-stat-val">6,355 ft</span>
+                                            </div>
+                                            <div class="accomplishment-route-stat">
+                                                <span class="accomplishment-route-stat-label">moving time</span>
+                                                <span class="accomplishment-route-stat-val">22:56:40</span>
+                                            </div>
                                         </div>
-                                        <div class="accomplishment-stat">
-                                            <div class="accomplishment-stat-val">24 hrs</div>
-                                            <div class="accomplishment-stat-label">duration</div>
-                                        </div>
-                                        <div class="accomplishment-stat">
-                                            <div class="accomplishment-stat-val">4 states</div>
-                                            <div class="accomplishment-stat-label">MI · IL · IN · WI</div>
+                                        <div class="accomplishment-links">
+                                            <a class="accomplishment-strava-link" href="https://www.strava.com/activities/11990071202"
+                                                target="_blank">View on Strava</a>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="accomplishment-map-card" data-activity="quad-state-ride"></div>
                             </div>
 
                             <!-- Everest — Jun 2024 (all only) -->
@@ -632,32 +834,60 @@
                                 <div class="accomplishment-dot cycling">
                                     <div class="accomplishment-dot-inner"></div>
                                 </div>
-                                <div class="accomplishment-card">
-                                    <p class="accomplishment-desc no-top">
-                                        Climbed the elevation equivalent of Mount Everest on a local Chicago
-                                        hill (bridge 😅)&mdash;no sleep between attempts.
-                                    </p>
-                                    <div class="accomplishment-stats">
-                                        <div class="accomplishment-stat">
-                                            <div class="accomplishment-stat-val">Chicago, IL</div>
-                                            <div class="accomplishment-stat-label">location</div>
+                                <div class="accomplishment-card hof">
+                                    <div class="accomplishment-body">
+                                        <div class="accomplishment-header">
+                                            <h3>Everest</h3>
+                                            <div class="accomplishment-badges">
+                                                <span class="accomplishment-badge cycling">cycling</span>
+                                            </div>
                                         </div>
-                                        <div class="accomplishment-stat">
-                                            <div class="accomplishment-stat-val">7x</div>
-                                            <div class="accomplishment-stat-label">elevation PR</div>
-                                        </div>
-                                        <div class="accomplishment-stat">
-                                            <div class="accomplishment-stat-val">8,848 m</div>
-                                            <div class="accomplishment-stat-label">elevation</div>
-                                        </div>
-                                        <div class="accomplishment-stat">
-                                            <div class="accomplishment-stat-val">0 hrs</div>
-                                            <div class="accomplishment-stat-label">sleep</div>
+                                        <p class="accomplishment-desc no-top">
+                                            Climbed the elevation equivalent of Mount Everest on a local Chicago
+                                            hill (bridge 😅)&mdash;no sleep between attempts.
+                                        </p>
+                                        <div class="accomplishment-stats">
+                                            <div class="accomplishment-stat">
+                                                <div class="accomplishment-stat-val">Chicago, IL</div>
+                                                <div class="accomplishment-stat-label">location</div>
+                                            </div>
+                                            <div class="accomplishment-stat">
+                                                <div class="accomplishment-stat-val">7x</div>
+                                                <div class="accomplishment-stat-label">elevation PR</div>
+                                            </div>
+                                            <div class="accomplishment-stat">
+                                                <div class="accomplishment-stat-val">8,848 m</div>
+                                                <div class="accomplishment-stat-label">elevation</div>
+                                            </div>
+                                            <div class="accomplishment-stat">
+                                                <div class="accomplishment-stat-val">0 hrs</div>
+                                                <div class="accomplishment-stat-label">sleep</div>
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
-                                <div class="accomplishment-map-card hof" data-activity="everest"
-                                    data-hof-url="https://hof.everesting.com/activities/504688e0-771c-4f84-ae09-073b6a28733a">
+                                    <div class="accomplishment-route">
+                                        <div class="accomplishment-map" data-activity="everest"></div>
+                                        <div class="accomplishment-route-stats">
+                                            <div class="accomplishment-route-stat">
+                                                <span class="accomplishment-route-stat-label">distance</span>
+                                                <span class="accomplishment-route-stat-val">214.20 mi</span>
+                                            </div>
+                                            <div class="accomplishment-route-stat">
+                                                <span class="accomplishment-route-stat-label">elevation gain</span>
+                                                <span class="accomplishment-route-stat-val">29,147 ft</span>
+                                            </div>
+                                            <div class="accomplishment-route-stat">
+                                                <span class="accomplishment-route-stat-label">elapsed time</span>
+                                                <span class="accomplishment-route-stat-val">26:29:56</span>
+                                            </div>
+                                        </div>
+                                        <div class="accomplishment-links">
+                                            <a class="accomplishment-hof-link" href="https://hof.everesting.com/activities/504688e0-771c-4f84-ae09-073b6a28733a"
+                                                target="_blank">★ Hall of Fame</a>
+                                            <a class="accomplishment-strava-link" href="https://www.strava.com/activities/11641704086"
+                                                target="_blank">View on Strava</a>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
 
@@ -668,31 +898,55 @@
                                     <div class="accomplishment-dot-inner"></div>
                                 </div>
                                 <div class="accomplishment-card">
-                                    <div class="accomplishment-header">
-                                        <h3>First American Century</h3>
-                                        <span class="accomplishment-badge cycling">cycling</span>
+                                    <div class="accomplishment-body">
+                                        <div class="accomplishment-header">
+                                            <h3>First Imperial Century</h3>
+                                            <div class="accomplishment-badges">
+                                                <span class="accomplishment-badge cycling">cycling</span>
+                                            </div>
+                                        </div>
+                                        <p class="accomplishment-desc no-top">
+                                            After a bicycle accident that left me with a broken wrist, broken thumbs, and
+                                            chipped teeth, I came back with one goal: 100 miles. Built up 30 → 40 → 60 mi,
+                                            skipped 80, and ripped the bandaid.
+                                        </p>
+                                        <div class="accomplishment-stats">
+                                            <div class="accomplishment-stat">
+                                                <div class="accomplishment-stat-val">100 mi</div>
+                                                <div class="accomplishment-stat-label">first century</div>
+                                            </div>
+                                            <div class="accomplishment-stat">
+                                                <div class="accomplishment-stat-val">30 mi</div>
+                                                <div class="accomplishment-stat-label">longest ride before</div>
+                                            </div>
+                                            <div class="accomplishment-stat">
+                                                <div class="accomplishment-stat-val">the start</div>
+                                                <div class="accomplishment-stat-label">of everything</div>
+                                            </div>
+                                        </div>
                                     </div>
-                                    <p class="accomplishment-desc no-top">
-                                        After a bicycle accident that left me with a broken wrist, broken thumbs, and
-                                        chipped teeth, I came back with one goal: 100 miles. Built up 30 → 40 → 60 mi,
-                                        skipped 80, and ripped the bandaid.
-                                    </p>
-                                    <div class="accomplishment-stats">
-                                        <div class="accomplishment-stat">
-                                            <div class="accomplishment-stat-val">100 mi</div>
-                                            <div class="accomplishment-stat-label">first century</div>
+                                    <div class="accomplishment-route">
+                                        <div class="accomplishment-map" data-activity="first-century"></div>
+                                        <div class="accomplishment-route-stats">
+                                            <div class="accomplishment-route-stat">
+                                                <span class="accomplishment-route-stat-label">distance</span>
+                                                <span class="accomplishment-route-stat-val">104.51 mi</span>
+                                            </div>
+                                            <div class="accomplishment-route-stat">
+                                                <span class="accomplishment-route-stat-label">elevation gain</span>
+                                                <span class="accomplishment-route-stat-val">1,588 ft</span>
+                                            </div>
+                                            <div class="accomplishment-route-stat">
+                                                <span class="accomplishment-route-stat-label">elapsed time</span>
+                                                <span class="accomplishment-route-stat-val">7:01:10</span>
+                                            </div>
                                         </div>
-                                        <div class="accomplishment-stat">
-                                            <div class="accomplishment-stat-val">30 mi</div>
-                                            <div class="accomplishment-stat-label">longest ride before</div>
-                                        </div>
-                                        <div class="accomplishment-stat">
-                                            <div class="accomplishment-stat-val">the start</div>
-                                            <div class="accomplishment-stat-label">of everything</div>
+                                        <div class="accomplishment-links">
+                                            <a class="accomplishment-strava-link" href="https://www.strava.com/activities/11175197527"
+                                                target="_blank">View on Strava</a>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="accomplishment-map-card" data-activity="first-century"></div>
                             </div>
 
                             <!-- Closer -->
@@ -848,6 +1102,19 @@
                             </div>
                         </div>
 
+                        <div class="skills-card">
+                            <div class="skills-card-title">
+                                <div class="skills-dot" style="background:#D4537E"></div>
+                                <span style="color:#ED93B1">AI</span>
+                            </div>
+                            <div class="skills-chips">
+                                <span class="skills-chip">Claude API</span>
+                                <span class="skills-chip">Tool Use</span>
+                                <span class="skills-chip">Agent Workflows</span>
+                                <span class="skills-chip">AI-Assisted Dev</span>
+                            </div>
+                        </div>
+
                     </div>
                 </div>
                 <div id="work-experience" class="section">
@@ -996,183 +1263,85 @@
                                     <span class="pj-chip pj-web">React</span>
                                     <span class="pj-chip pj-web">FastAPI</span>
                                     <span class="pj-chip pj-lang">Python</span>
+                                    <span class="pj-chip pj-db">Supabase</span>
                                     <span class="pj-chip pj-tool">Docker</span>
+                                    <span class="pj-chip pj-ai">Claude API</span>
                                 </div>
                             </div>
+                            <span class="pj-updated">Updated Dec 2026</span>
                         </div>
                         <div class="pj-body">
                             <p class="pj-desc">
-                                A fully offline React/TypeScript planning tool with a Dockerized FastAPI service for
-                                modeling multi-day ultra-endurance cycling strategies. GPX analysis, terrain metrics,
-                                pacing, and map rendering run entirely in-browser with no backend required. Built to
-                                plan my Mishigami 2025 race, where I finished 2nd overall as the first and only
-                                Illinoisan to complete the course in under four days—a distinction no other Illinoisan
-                                has matched in the past four years.
+                                Plans multi-day ultra-cycling events, from the route to every arrival time. All the
+                                calculations run in the browser, with an optional account to sync and share plans. I
+                                built it to plan Mishigami 2025, where I finished 2nd overall.
                             </p>
-                            <ul class="pj-bullets">
-                                <ul>
-                                    <li>
-                                        <strong>Engineered a GPX processing pipeline</strong> that decimates tracks of
-                                        100k+ points to a configurable render resolution, then dynamically re-samples at
-                                        higher fidelity on zoom—avoiding aliasing artifacts at high magnification while
-                                        keeping the DOM lean enough to render full-course data entirely client-side.
-                                    </li>
 
-                                    <li>
-                                        <strong>Computed per-split terrain metrics</strong> (elevation gain/loss,
-                                        average grade, steep-distance percentage) directly from raw GPS coordinates,
-                                        providing actionable data for race planning that contributed to a 2nd-place
-                                        finish at the Mishigami Challenge—the first and only sub-four-day finish by an
-                                        Illinoisan.
-                                    </li>
-
-                                    <li>
-                                        <strong>Built a fully offline-capable persistence layer</strong> using
-                                        localStorage for form state and IndexedDB for raw GPX binaries, with
-                                        cross-session hydration that merges saved state with current defaults to remain
-                                        forward-compatible as the application evolves.
-                                    </li>
-
-                                    <li>
-                                        <strong>Integrated multiple third-party mapping and location APIs</strong>
-                                        (OpenStreetMap Overpass/Nominatim, Google Places/Maps/Geocoding) with
-                                        configurable caching, request debouncing, and provider failover to improve
-                                        reliability, respect rate limits, and deliver richer route planning
-                                        features—including nearby amenity searches, reverse geocoding, enhanced map
-                                        visualization, and GPX route searches via polyline encoding.
-                                    </li>
-
-                                    <li>
-                                        <strong>Built an extensible integration and authentication layer</strong>
-                                        supporting RideWithGPS, Supabase/Google OAuth, weather services, and other
-                                        third-party APIs, with feature gating for both serverless and authenticated
-                                        cloud-enabled modes. Added saved and shareable race plans, settings
-                                        synchronization, and JSON import/export.
-                                    </li>
-
-                                    <li>
-                                        <strong>Built a React context signal pattern</strong> using a
-                                        <code>{ segIdx, splitIdx, rev }</code> state object with a monotonic revision
-                                        field to guarantee cross-component event re-firing—even when target indices
-                                        remain unchanged. This unified map pin navigation, auto-pagination, and
-                                        scroll-to-expand form interactions under a single state pattern.
-                                    </li>
-                                </ul>
-                                <!-- <li>Engineered a GPX processing pipeline that decimates tracks of 100k+
-                                    points to a configurable render resolution, then dynamically re-samples
-                                    at higher fidelity on zoom&mdash;avoiding aliasing artifacts at high
-                                    magnification while keeping the DOM lean enough to handle full-course
-                                    data without a backend.</li>
-                                <li>Computed per-split terrain metrics (elevation gain/loss, average grade,
-                                    steep distance %) directly from raw GPS coordinates&mdash;data used in
-                                    real race planning that contributed to a 2nd-place finish at the
-                                    Mishigami Challenge, the first sub-four-day finish by an Illinoisan.</li>
-                                <li>Built a fully offline-capable app with full form state persisted to
-                                    localStorage and raw GPX binary to IndexedDB, keyed by filename.
-                                    Cross-session hydration merges saved states with current defaults
-                                    rather than rejecting them, keeping the app forward-compatible as
-                                    features evolve.</li>
-                                <li>Integrated OpenStreetMap's Overpass and Nominatim APIs&mdash;no key
-                                    required&mdash;to query nearby amenities and resolve GPS coordinates
-                                    to city labels, feeding a configurable Auto-Name system that
-                                    batch-generates human-readable segment names from templates like
-                                    <code>{start} &rarr; {end}</code>. Requests are debounced to respect
-                                    rate limits without any server intermediary.
-                                </li>
-                                <li>Integrated Google Places, Maps Tile, and Geocoding APIs with a configurable caching
-                                    layer to reduce redundant
-                                    network requests, improve performance, and respect API usage limits and privacy
-                                    guidelines. This enabled more
-                                    accurate location data, enhanced map visualizations, and more reliable route
-                                    planning, including the ability to
-                                    search for places along a GPX route using polyline encoding.
-                                </li>
-                                <li>Integrated additional third-party APIs as needed to extend functionality and improve
-                                    user experience. These include RideWithGPS to serve as a persistent source for route
-                                    data.</li>
-                                <li>Built a React context signal pattern using a
-                                    <code>{ segIdx, splitIdx, rev }</code> object with a monotonic
-                                    <code>rev</code> field to drive cross-component navigation&mdash;guaranteeing
-                                    re-fire even when the target index is unchanged&mdash;powering
-                                    &ldquo;Go to split&rdquo; map pin interactions, auto-paging pagination,
-                                    and scroll-to-expand form behavior from a single state shape.
-                                </li>
-                                <li>Built a resilient cloud-enabled backend integrating third-party APIs and OAuth with
-                                    feature gating, caching, provider failover, and offline persistence. Supported saved
-                                    and shareable race plans, settings synchronization, and JSON import/export while
-                                    maintaining reliability under API rate limits.</li> -->
-                            </ul>
-                            <div class="pj-thumbs">
-                                <a data-fancybox="cycling"
-                                    href="images/projects/cycling_pacing_calculator/calculator_corse_settings.png"
-                                    data-caption="Course settings&mdash;configure GPX route, segments, and scheduling options.">
-                                    <img loading="lazy" class="pj-thumb"
-                                        src="images/projects/cycling_pacing_calculator/calculator_corse_settings.png"
-                                        alt="Course settings panel">
-                                </a>
-                                <a data-fancybox="cycling"
-                                    href="images/projects/cycling_pacing_calculator/segment_split_options.png"
-                                    data-caption="Segment and split options&mdash;define pacing, decay rates, and sub-split strategies. Split view endpoint and find nearby rest stops.">
-                                    <img loading="lazy" class="pj-thumb"
-                                        src="images/projects/cycling_pacing_calculator/segment_split_options.png"
-                                        alt="Segment and split options">
-                                </a>
-                                <a data-fancybox="cycling"
-                                    href="images/projects/cycling_pacing_calculator/course_map.png"
-                                    data-caption="Interactive course map with GPX track rendering and terrain visualization.">
-                                    <img loading="lazy" class="pj-thumb"
-                                        src="images/projects/cycling_pacing_calculator/course_map.png"
-                                        alt="Interactive course map">
-                                </a>
-                                <a data-fancybox="cycling"
-                                    href="images/projects/cycling_pacing_calculator/course_map_trans_am_2026.png"
-                                    data-caption="Trans Am 2026 course map&mdash;4,200+ miles, 17 segments with variable splits, 52k track points decimated in-browser. Highlights per-segment coloring, split elevation profiles, and large GPX handling.">
-                                    <img loading="lazy" class="pj-thumb"
-                                        src="images/projects/cycling_pacing_calculator/course_map_trans_am_2026.png"
-                                        alt="Trans Am 2026 course map with segment coloring and elevation profile">
-                                </a>
-                                <a data-fancybox="cycling"
-                                    href="images/projects/cycling_pacing_calculator/calculation_results.png"
-                                    data-caption="Calculation results&mdash;per-split time estimates, rest stop windows, and finish projections.">
-                                    <img loading="lazy" class="pj-thumb"
-                                        src="images/projects/cycling_pacing_calculator/calculation_results.png"
-                                        alt="Calculation results">
-                                </a>
-                                <a data-fancybox="cycling"
-                                    href="images/projects/cycling_pacing_calculator/export_menu.png"
-                                    data-caption="Export menu&mdash;download race plan in JSON format, generate a cue sheet with configurable details, or export a race plan slip to carry in your pocket.">
-                                    <img loading="lazy" class="pj-thumb"
-                                        src="images/projects/cycling_pacing_calculator/export_menu.png"
-                                        alt="Export menu">
-                                </a>
-                                <a data-fancybox="cycling"
-                                    href="images/projects/cycling_pacing_calculator/race_plans_menu.png"
-                                    data-caption="Race plans menu&mdash;view, edit, and manage your saved race plans.">
-                                    <img loading="lazy" class="pj-thumb"
-                                        src="images/projects/cycling_pacing_calculator/race_plans_menu.png"
-                                        alt="Race plans menu">
-                                </a>
-                                <a data-fancybox="cycling"
-                                    href="images/projects/cycling_pacing_calculator/route_search_menu.png"
-                                    data-caption="Route search menu&mdash;find and select routes for your race plans from RideWithGPS.">
-                                    <img loading="lazy" class="pj-thumb"
-                                        src="images/projects/cycling_pacing_calculator/route_search_menu.png"
-                                        alt="Route search menu">
-                                </a>
-                                <a data-fancybox="cycling"
-                                    href="images/projects/cycling_pacing_calculator/user_settings_menu.png"
-                                    data-caption="User settings menu&mdash;configure your preferences and account settings.">
-                                    <img loading="lazy" class="pj-thumb"
-                                        src="images/projects/cycling_pacing_calculator/user_settings_menu.png"
-                                        alt="User settings menu">
-                                </a>
-                                <a data-fancybox="cycling"
-                                    href="images/projects/cycling_pacing_calculator/guide_modal.png"
-                                    data-caption="Guide modal&mdash;access helpful guidance, tips, and information.">
-                                    <img loading="lazy" class="pj-thumb"
-                                        src="images/projects/cycling_pacing_calculator/guide_modal.png"
-                                        alt="Guide modal">
-                                </a>
+                            <!-- One .pj-row per feature. Thumbnail crops are set per image in projects.css. -->
+                            <div class="pj-rows">
+                                <div class="pj-row">
+                                    <a class="pj-row-shot pj-row-course-planning" data-fancybox="cycling" href="images/projects/cycling_pacing_calculator/course_planning.webp"
+                                        data-caption="Trans Am 2026&mdash;4,283 miles in 17 segments, with 53k+ track points rendered in the browser.">
+                                        <img loading="lazy" src="images/projects/cycling_pacing_calculator/course_planning.webp"
+                                            alt="Trans Am 2026 course map with colored segments and an elevation profile">
+                                    </a>
+                                    <div>
+                                        <h4 class="pj-row-title">Course Planning</h4>
+                                        <p class="pj-row-text no-top">Load a GPX route, split it into days and stops, and set pacing, sleep
+                                            and rest for each. Tracks of 100k+ points are thinned in the browser, then
+                                            re-sampled as you zoom.</p>
+                                    </div>
+                                </div>
+                                <div class="pj-row">
+                                    <a class="pj-row-shot pj-row-race-sheet" data-fancybox="cycling" href="images/projects/cycling_pacing_calculator/race_sheet.webp"
+                                        data-caption="Race Sheet&mdash;arrival times, stop hours and weather for each split of my Mishigami 2026 plan.">
+                                        <img loading="lazy" src="images/projects/cycling_pacing_calculator/race_sheet.webp"
+                                            alt="Race Sheet rows with arrival times, open stops and weather">
+                                    </a>
+                                    <div>
+                                        <h4 class="pj-row-title">Race Sheet + Weather</h4>
+                                        <p class="pj-row-text no-top">The whole plan on one page: every arrival time, checked against stop
+                                            opening hours, with the forecast, climbs and daylight for each split. Export it
+                                            or share it with a link.</p>
+                                    </div>
+                                </div>
+                                <div class="pj-row">
+                                    <a class="pj-row-shot pj-row-nearby-stops" data-fancybox="cycling" href="images/projects/cycling_pacing_calculator/nearby_stops.webp"
+                                        data-caption="Nearby Stops&mdash;gas stations within 2 miles of the Elk Rapids stop, checked against a 3:48 AM arrival.">
+                                        <img loading="lazy" src="images/projects/cycling_pacing_calculator/nearby_stops.webp"
+                                            alt="Nearby gas stations listed with opening hours beside a map of the search area">
+                                    </a>
+                                    <div>
+                                        <h4 class="pj-row-title">Nearby Stops</h4>
+                                        <p class="pj-row-text no-top">Find food, water, bike shops and lodging around any point on the
+                                            route, and see what will be open when you get there.</p>
+                                    </div>
+                                </div>
+                                <div class="pj-row">
+                                    <a class="pj-row-shot pj-row-fueling" data-fancybox="cycling" href="images/projects/cycling_pacing_calculator/fueling.webp"
+                                        data-caption="Fueling&mdash;a sample plan for one split, with carbs, sodium and fluid tracked against their targets.">
+                                        <img loading="lazy" src="images/projects/cycling_pacing_calculator/fueling.webp"
+                                            alt="Fueling plan with totals, target charts and timed cues">
+                                    </a>
+                                    <div>
+                                        <h4 class="pj-row-title">Fueling</h4>
+                                        <p class="pj-row-text no-top">Set carb, fluid and sodium targets, and an in-browser solver schedules
+                                            your bottles, gels and salt to match them. The result is a timed cue list you
+                                            can print, or copy to set up as Coros alerts.</p>
+                                    </div>
+                                </div>
+                                <div class="pj-row">
+                                    <a class="pj-row-shot pj-row-ai-assistant" data-fancybox="cycling" href="images/projects/cycling_pacing_calculator/ai_assistant.webp"
+                                        data-caption="AI Assistant&mdash;proposed stop-time changes, waiting for the rider to apply or discard them.">
+                                        <img loading="lazy" src="images/projects/cycling_pacing_calculator/ai_assistant.webp"
+                                            alt="AI assistant chat ending in a list of proposed changes with Discard and Apply buttons">
+                                    </a>
+                                    <div>
+                                        <h4 class="pj-row-title">AI Assistant (beta)</h4>
+                                        <p class="pj-row-text no-top">Ask for bulk edits in plain language. A hand-written Claude tool-use
+                                            loop validates and previews each one before it applies.</p>
+                                    </div>
+                                </div>
                             </div>
                             <div class="pj-cta-divider">
                                 <a class="pj-cta" href="pages/cycling/calculator/?example=mishigami-2025"

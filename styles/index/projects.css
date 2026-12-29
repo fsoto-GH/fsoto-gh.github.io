@@ -58,6 +58,7 @@
 .pj-chip.pj-db   { background-color: #2e1508; border-color: #D85A30; color: #F0997B; }
 .pj-chip.pj-tool { background-color: #2a2a28; border-color: #5F5E5A; color: #B4B2A9; }
 .pj-chip.pj-test { background-color: #0a1e30; border-color: #378ADD; color: #85B7EB; }
+.pj-chip.pj-ai   { background-color: #2e0f1c; border-color: #D4537E; color: #ED93B1; }
 
 .pj-cta-divider {
     margin-top: 14px;
@@ -151,4 +152,101 @@
 .pj-thumb:hover {
     opacity: 1;
     border-color: #505050;
+}
+
+/* ── Feature rows (thumbnail beside text) ────────────────────────────────── */
+.pj-updated {
+    align-self: flex-start;
+    flex-shrink: 0;
+    font-size: 0.7rem;
+    color: #8a8a8a;
+    white-space: nowrap;
+}
+
+.pj-rows {
+    display: grid;
+    gap: 14px;
+    margin: 4px 0 12px;
+}
+
+.pj-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.pj-row-shot {
+    flex: none;
+    width: 160px;
+    height: 100px;
+    border: 1px solid #303030;
+    border-radius: 4px;
+    overflow: hidden;
+    transition: border-color 0.15s;
+}
+
+.pj-row-shot:hover {
+    border-color: #505050;
+}
+
+/* The thumbnails zoom in on one part of each screenshot so they stay legible. */
+.pj-row-shot img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top left;
+    opacity: 0.85;
+    transition: opacity 0.15s;
+}
+
+.pj-row-shot:hover img {
+    opacity: 1;
+}
+
+.pj-row-course-planning img {
+    transform: scale(1.5);
+    transform-origin: 3% 24%;
+}
+
+.pj-row-race-sheet img {
+    object-position: 0 100%;
+    transform: scale(3.7);
+    transform-origin: 96.7% 36.4%;
+}
+
+.pj-row-nearby-stops img {
+    transform: scale(1.96);
+    transform-origin: 80.8% 79.2%;
+}
+
+.pj-row-ai-assistant img {
+    object-position: 0 93%;
+    transform: scale(1.73);
+    transform-origin: 6% 25%;
+}
+
+.pj-row-fueling img {
+    transform: scale(3.1);
+    transform-origin: 1.8% 69.5%;
+}
+
+.pj-row-title {
+    font-size: 0.85rem;
+    font-weight: normal;
+    color: #ffffff;
+}
+
+#main .pj-row-text {
+    margin-top: 2px;
+    font-size: 0.82rem;
+    line-height: 1.6;
+    color: #999999;
+}
+
+@media (max-width: 600px) {
+    .pj-row-shot {
+        width: 112px;
+        height: 70px;
+    }
 }
