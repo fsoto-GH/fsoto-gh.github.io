@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://fsoto-gh.github.io/sitemap.xml
+Sitemap: https://fsoto-gh.github.io/pages/cycling/calculator/sitemap.xml
