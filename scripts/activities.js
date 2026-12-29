@@ -26,7 +26,8 @@
 
     L.tileLayer(
       "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png?key=cb1_4ok2_1_aa2315c0beafffec0ac9e730",
-      { maxZoom: 19 },
+      // CARTO refuses tiles above zoom 18
+      { maxZoom: 18 },
     ).addTo(map);
 
     const { points } = route;
