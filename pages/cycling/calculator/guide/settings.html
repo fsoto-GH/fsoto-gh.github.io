@@ -35,19 +35,21 @@
 <li><a href="#settings-dialog">Settings</a></li>
 <li><a href="#permissions">Advanced Features &amp; Permissions</a></li>
 <li><a href="#ai-assistant">AI Assistant (beta)</a></li>
+<li><a href="#ai-assistant-models">AI Assistant: Choosing a Model &amp; Cost</a></li>
 <li><a href="#ai-assistant-chats">AI Assistant: Saved Chats, Cache &amp; Privacy</a></li>
 </ul>
 </nav>
 <section id="settings-dialog">
 <h2>Settings</h2>
 <p class="summary">What each section of the Settings dialog controls, and how settings sync.</p>
-<p><strong>Settings</strong> (top bar) has five tabs:</p>
+<p><strong>Settings</strong> (top bar) has these tabs:</p>
 <ul>
 <li><strong>Rest stops</strong> — search radius (0.5–25 mi or 1–40 km; default 1 km) and stop types, and the <strong>ETA margins</strong>: the <em>Near open</em> and <em>Near close</em> windows for rest stop badges, in whole minutes (default 15 and 7). With Google Places access, a text search (for this session only) replaces the types.</li>
 <li><strong>Map</strong> — the starting base map for every map.</li>
 <li><strong>Race Sheet</strong> — which <a href="race-sheet.html#course-cues">climbs</a> are listed (default Cat 4 and harder, plus shorter climbs with a 12% pitch), and the shortest unpaved stretch in each split's course cues (default 1.5 mi / 2.4 km).</li>
 <li><strong>Fueling</strong> — fluid units, hourly targets, schedule and absorption limits for new fueling plans.</li>
 <li><strong>Sweat</strong> — your sweat test values and the <strong>sweat log</strong>; see <a href="fueling.html#nutrition-settings">Fueling &amp; Sweat Settings</a>.</li>
+<li><strong>Assistant</strong> — your API key, and the <a href="#ai-assistant-models">model and effort</a> new chats start with. Shown only when the <a href="#ai-assistant">AI Assistant</a> is on for your account. The key is saved at once, on this device only.</li>
 </ul>
 <p><strong>Save</strong> saves every tab at once. If a value is invalid, Settings opens the tab that holds it.</p>
 <p>Signed out, settings are saved on this device. When you sign in, the newer copy wins: device settings changed more recently than your account's are uploaded; otherwise the account's copy is used. Settings left on the device by a different account are never uploaded.</p>
@@ -74,18 +76,19 @@
 <p>Type in the chat box and press <kbd>Enter</kbd> to send (<kbd>Shift</kbd>+<kbd>Enter</kbd> for a new line). The box grows with your message up to 8 lines (6 on a phone), then scrolls.</p>
 <p>Each plan has its own chat, saved in this browser so it comes back after a reload, and the line under the chat box shows whether the prompt cache is warm. See <a href="#ai-assistant-chats">AI Assistant: Saved Chats, Cache &amp; Privacy</a>.</p>
 <h3>Your API key</h3>
-<p>It uses <strong>your own Anthropic API key</strong>. Paste it once: it's stored only in this browser, tied to your account, and sent only to Anthropic, never to the app's server. Anthropic bills you; a bulk edit typically costs a few cents. <strong>Clear key</strong> removes it, and signing out deletes it, so on a shared computer nobody else can use it.</p>
+<p>It uses <strong>your own Anthropic API key</strong>. Choose <strong>Set key</strong> in the panel, or open <strong>Settings → Assistant</strong>, and paste it once. <strong>Test key</strong> checks it for free. It's stored only in this browser, tied to your account, and sent only to Anthropic, never to the app's server. Anthropic bills you; a bulk edit typically costs a few cents (see <a href="#ai-assistant-models">Choosing a Model</a>). <strong>Clear key and chats</strong> removes it, and signing out deletes it, so on a shared computer nobody else can use it.</p>
 <h3>What it sees</h3>
 <ul>
 <li><strong>Sent:</strong> a summary of the plan (course settings, segment and split names, distances, times, stop names and whether they're on, computed ETAs and totals) and a few settings (ETA margins, Quick Setup preferences, stop search preferences, and which features your account can use).</li>
 <li><strong>Not sent:</strong> GPX track points, stop coordinates or opening hours, fueling and sweat data, or who you are.</li>
+<li><strong>Kept by Anthropic:</strong> what's sent is handled under Anthropic's terms for your API account, which normally keeps it for up to 30 days.</li>
 </ul>
 <h3>What it can do</h3>
 <ul>
-<li><strong>Bulk edits</strong> to course, segment and split values: down time, adjustment, moving speed, notes, sleep time, segment overrides (down time ratio, speed delta), and the course's speeds, ratio, delta and start time. It can also switch rest stops on or off. For example: &quot;clear down time and adjustment on all splits so the inherited values apply&quot;.</li>
+<li><strong>Bulk edits</strong> to course, segment and split values: down time, adjustment, moving speed, notes, sleep time, segment overrides (down time ratio, speed delta), and the course's speeds, ratio, delta and start time. It can also switch rest stops on or off. For example: &quot;clear down time and adjustment on all splits so the inherited values apply&quot;, or &quot;no down time on the last split of each day&quot;. <em>First</em> and <em>last</em> are worked out from your plan as it is when you ask.</li>
 <li><strong>Questions</strong> about how the app works: it reads this guide and names the section it used.</li>
 </ul>
-<p>Every change comes as a preview, a grouped list of what changes (e.g. <em>Down time → inherit: 14 splits</em>), with <strong>Apply</strong> and <strong>Discard</strong>. Edits that would fail validation are never offered. After applying, <strong>Undo last edit</strong> in the panel restores the plan, as long as you haven't changed anything else since.</p>
+<p>Every change comes as a preview, a grouped list of what changes (e.g. <em>Down time → cleared (uses 10% of moving time): 14 splits</em>), with <strong>Apply</strong> and <strong>Discard</strong>. Edits that would fail validation are never offered. You can keep editing the plan while a preview waits: <strong>Apply</strong> keeps your edits, and if they alter what the preview would change, it's updated for you to check and apply again. After applying, <strong>Undo last edit</strong> in the panel restores the plan, as long as you haven't changed anything else since.</p>
 <p>Clearing a value makes it inherit: a cleared <a href="terms.html#term-down-time-ratio">down time</a> falls back to moving time × the down time ratio. <a href="terms.html#term-adjustment">Adjustment</a> has nothing to inherit, so a cleared adjustment is 0.</p>
 <h3>Limits</h3>
 <ul>
@@ -95,6 +98,36 @@
 <li>It can make mistakes: check the preview before you apply.</li>
 </ul>
 </section>
+<section id="ai-assistant-models">
+<h2>AI Assistant: Choosing a Model &amp; Cost</h2>
+<p class="summary">Which AI model and effort to pick, in plain language: good, better, best, and what each costs.</p>
+<p class="requires"><span>Needs sign-in</span></p>
+<p>The assistant can run on three AI <strong>models</strong>. Think of them as three helpers: the more skilled one costs more per question.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Model</th><th>In short</th><th>Pick it for</th><th>Price next to Opus</th></tr></thead>
+<tbody>
+<tr><td><strong>Opus</strong></td><td><strong>Best</strong></td><td>Complicated requests with several steps or conditions, or when a cheaper model got it wrong</td><td>Full price</td></tr>
+<tr><td><strong>Sonnet</strong></td><td><strong>Better</strong></td><td>Everyday edits and questions</td><td>About half</td></tr>
+<tr><td><strong>Haiku</strong></td><td><strong>Good</strong></td><td>Simple, clear edits (&quot;set every down time to 20&quot;) and quick questions</td><td>About a fortieth</td></tr>
+</tbody>
+</table></div>
+<p><strong>Not sure?</strong> Stay on <strong>Opus</strong>, the starting choice. <strong>Watching your budget?</strong> Try <strong>Sonnet</strong> first, then <strong>Haiku</strong> for simple edits. A cheaper model can't harm your plan: every edit is still checked and shown to you before it's applied. The risk is asking twice.</p>
+<h3>Effort</h3>
+<p><strong>Effort</strong> is how long the model thinks before it answers. More thinking costs more and takes longer.</p>
+<ul>
+<li><strong>Low</strong> (the starting choice) is enough for most edits.</li>
+<li><strong>Medium</strong> or <strong>High</strong> can help when an answer missed something, or a request has many conditions.</li>
+</ul>
+<p>If a cheap model struggles, moving up a model usually helps more than raising the effort.</p>
+<h3>Where to choose</h3>
+<ul>
+<li><strong>Settings → Assistant</strong> sets what <strong>new chats</strong> start with. It follows your account.</li>
+<li>The button under the chat box (e.g. <em>Opus 5.6 · Low</em>) changes <strong>this chat</strong> only. Changing the model partway re-sends the chat once at full price, so it's best done in a <strong>New chat</strong>.</li>
+</ul>
+<h3>What it costs</h3>
+<p><strong>This chat ≈ $0.14</strong> under the chat box adds up what the chat has cost so far. It's an estimate from Anthropic's list prices; your real bill is in the Claude Console. Long chats cost more per message, because the whole chat is sent each time, so start a <strong>New chat</strong> for a new topic.</p>
+<p>Opus needs an Anthropic account with standard 30-day data retention, which is the normal setup. If yours has it turned off, use Sonnet or Haiku.</p>
+</section>
 <section id="ai-assistant-chats">
 <h2>AI Assistant: Saved Chats, Cache &amp; Privacy</h2>
 <p class="summary">How the assistant keeps one chat per plan, what the prompt cache status means, and when saved chats are deleted.</p>
@@ -103,7 +136,7 @@
 <p>Each plan has its own chat, saved in this browser so it's still there after a reload.</p>
 <ul>
 <li>A plan saved to your account keeps its chat: open it again from <strong>My Plans</strong> and the chat comes back.</li>
-<li>The unsaved plan in the form has a chat too. <strong>Save</strong> keeps that chat with the new plan; <strong>Save as…</strong> on a saved plan copies the chat to the copy.</li>
+<li>The unsaved plan in the form has a chat too. <strong>Save</strong> keeps that chat with the new plan; <strong>Save as…</strong> on a saved plan copies the chat so far to the new plan, and from then on the two chats are separate.</li>
 <li>Loading another plan, an example or a file, or <strong>Reset</strong>, opens that plan's chat (a new one for anything unsaved). The replaced unsaved plan's chat is deleted.</li>
 <li>If the page reloads while a reply is being written or a preview is waiting, the chat says so and nothing is changed: ask again.</li>
 <li>A chat is saved up to about 1 MB of text, a long conversation. Past that the panel stops saving it and asks you to start a <strong>New chat</strong>. The 20 most recently used chats are kept; older ones are deleted.</li>
@@ -114,13 +147,13 @@
 <li>It's stored only in this browser, under your account, and never sent to the app's server.</li>
 <li>Signing out (<strong>Sign out</strong>, or a session that ends, also from another tab) deletes every saved chat and your API key on this device. If your session ended while CPC was closed, they're deleted as soon as CPC opens and finds you signed out.</li>
 <li>When someone signs in on this browser, chats and keys saved by any other account are deleted first, so nobody sees another account's chats or uses another account's key.</li>
-<li><strong>Clear key</strong> deletes your API key and every saved chat. <strong>New chat</strong> deletes the current plan's chat. Deleting a plan in <strong>My Plans</strong> deletes its chat.</li>
+<li><strong>Clear key and chats</strong> (Settings → Assistant) deletes your API key and every saved chat. <strong>New chat</strong> deletes the current plan's chat. Deleting a plan in <strong>My Plans</strong> deletes its chat.</li>
 <li>What each request sends to Anthropic is listed under <a href="#ai-assistant">What it sees</a>.</li>
 </ul>
 <h3>The prompt cache</h3>
-<p>Every message sends the assistant's instructions, the Guide's table of contents and the whole chat so far. Anthropic's <strong>prompt cache</strong> keeps that for <strong>5 minutes</strong> after each request, private to your API key's organization. Reading it back costs about a twentieth of the normal price, so a quick follow-up is cheap and a long chat stays affordable. The line under the chat box shows its state:</p>
+<p>Every message sends the assistant's instructions, the Guide's table of contents and the whole chat so far. Anthropic's <strong>prompt cache</strong> keeps that for <strong>5 minutes</strong> after each request, private to your API key's organization. Reading it back costs about a twentieth of the normal price (a tenth on Haiku), so a quick follow-up is cheap and a long chat stays affordable. The line under the chat box shows its state:</p>
 <ul>
-<li><i class="fa-solid fa-snowflake" aria-hidden="true"></i> <strong>Cache cold:</strong> nothing cached yet (a new chat, or nothing sent recently). The next message is sent at full price, and cached for the one after.</li>
+<li><i class="fa-solid fa-snowflake" aria-hidden="true"></i> <strong>Cache cold:</strong> nothing cached yet (a new chat, or nothing sent recently). The next message is sent at full price, and cached for the one after. Each model has its own cache, so changing the model in the middle of a chat makes it cold; changing the effort doesn't.</li>
 <li><i class="fa-solid fa-fire" aria-hidden="true"></i> <strong>Cache warm:</strong> how much of the last request came from it. The <i class="fa-regular fa-clock" aria-hidden="true"></i> timer at the end shows the time until it expires, in whole minutes and then seconds in the last minute; hover it for the exact time. Each message sent before it runs out reads the chat cheaply and restarts the timer.</li>
 <li><i class="fa-solid fa-hourglass-end" aria-hidden="true"></i> <strong>Cache expired:</strong> the next message re-sends the whole chat at full price. For a long chat about something new, a <strong>New chat</strong> is cheaper.</li>
 </ul>
