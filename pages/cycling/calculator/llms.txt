@@ -65,6 +65,12 @@ The complete user guide is one Markdown file: [guide.md](guide.md). Each section
 - [Climbs & Course Cues](guide.md#course-cues): Significant climbs, long unpaved stretches and highway on each split, with ETA and light.
 - [Split Metrics Chart & Difficulty Score](guide.md#split-metrics-chart): The per-split chart and how the 0–100 difficulty score is calculated.
 
+## Realtime (beta)
+
+- [Realtime: Starting a Ride](guide.md#realtime-start): What the Realtime tab is for, who has it, and how to start a ride from your plan.
+- [Realtime: Logging Times & Reading the Card](guide.md#realtime-logging): Logging arrivals and departures, and what the status, stop badges and warnings mean.
+- [Realtime: Plan Changes, Signal & Deleting](guide.md#realtime-plan-signal): What happens to a ride when you change its plan, lose signal, sign out or delete something.
+
 ## Fueling
 
 - [Fueling Tab](guide.md#fueling-tab): Planning food and drink for each split, and what the status chips mean.

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Follow Your Plan During the Ride | Ultra Cycling Planner</title>
+<meta name="description" content="Log your times at each checkpoint, see how far ahead or behind plan you are, and find out which stops will be closed when you get there." />
+<link rel="canonical" href="https://fsoto-gh.github.io/pages/cycling/calculator/guide/realtime.html" />
+<meta property="og:title" content="Follow Your Plan During the Ride | Ultra Cycling Planner" />
+<meta property="og:description" content="Log your times at each checkpoint, see how far ahead or behind plan you are, and find out which stops will be closed when you get there." />
+<meta property="og:url" content="https://fsoto-gh.github.io/pages/cycling/calculator/guide/realtime.html" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Ultra Cycling Planner" />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" href="../favicon/favicon.ico" type="image/x-icon" />
+<link rel="apple-touch-icon" href="../favicon/apple-touch-icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&amp;family=Barlow:wght@400;500;600&amp;display=swap" />
+<link rel="stylesheet" href="../guide/guide.css" />
+<script src="https://kit.fontawesome.com/216ac45999.js" crossorigin="anonymous" async></script>
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="../">Ultra <span>Cycling</span> Planner</a>
+<a class="open-app" href="../">Open the planner</a>
+</header>
+<div class="layout">
+<main>
+<p class="breadcrumb"><a href="../guide.html">Guide</a> / Realtime (beta)</p>
+<h1>Follow Your Plan During the Ride</h1>
+<p class="intro">Log your times at each checkpoint, see how far ahead or behind plan you are, and find out which stops will be closed when you get there.</p>
+<nav class="contents" aria-label="On this page">
+<ul>
+<li><a href="#realtime-start">Realtime: Starting a Ride</a></li>
+<li><a href="#realtime-logging">Realtime: Logging Times &amp; Reading the Card</a></li>
+<li><a href="#realtime-plan-signal">Realtime: Plan Changes, Signal &amp; Deleting</a></li>
+</ul>
+</nav>
+<section id="realtime-start">
+<h2>Realtime: Starting a Ride</h2>
+<p class="summary">What the Realtime tab is for, who has it, and how to start a ride from your plan.</p>
+<p class="requires"><span>Needs sign-in</span> <span>Needs a calculated course</span></p>
+<p>The <strong><i class="fas fa-stopwatch" aria-hidden="true"></i> Realtime</strong> tab is for the ride itself. You log your time at each checkpoint, and it shows how far ahead or behind plan you are, when you'll reach what's left, and which stops will be closed by then. It is a beta, <strong>off by default</strong> and turned on per account (see <a href="settings.html#permissions">Advanced Features &amp; Permissions</a>).</p>
+<p>A <strong>ride</strong> belongs to a saved plan, and each plan has at most one. The <strong>checkpoints</strong> are the ends of your splits and transit legs. Intermediate stops are shown on the way, but you don't log times at them.</p>
+<h3>Start a ride</h3>
+<ol>
+<li>Choose <strong>Start ride</strong> on the Race Sheet or the Realtime tab. If the plan isn't saved yet, you save it first. If it's someone else's plan, you save your own copy.</li>
+<li>Check the planned start and the number of checkpoints, then choose <strong>Start ride</strong>, or <strong>Save and start</strong> if the plan has unsaved changes.</li>
+<li>When you set off, tap <strong>I've started</strong>.</li>
+</ol>
+<p>Starting needs a connection and a plan without validation errors. Load the route first if the plan has one: without it, some intermediate stops can't be timed.</p>
+<p>Rides are private to your account, even when the plan is public. <strong>My Plans</strong> shows which plans have a ride, and how far along it is.</p>
+</section>
+<section id="realtime-logging">
+<h2>Realtime: Logging Times &amp; Reading the Card</h2>
+<p class="summary">Logging arrivals and departures, and what the status, stop badges and warnings mean.</p>
+<p class="requires"><span>Needs sign-in</span></p>
+<h3>Logging times</h3>
+<ul>
+<li><strong>I'm at …</strong> logs your arrival now. At a stop, <strong>I'm leaving</strong> logs your departure. Leaving is optional: <strong>Skip, I've reached …</strong> goes straight to the next checkpoint.</li>
+<li><strong>Undo</strong> appears for about 10 seconds after each tap.</li>
+<li><strong>Enter a different time</strong> is for a time you didn't log on the spot. To correct or clear a time later, select its checkpoint in the list.</li>
+<li>Times are in the checkpoint's own timezone. The date is filled in for you, and you can change it.</li>
+<li>You can't save a leaving time before the arrival. A time in the future, or out of order with other checkpoints, only gets a warning.</li>
+</ul>
+<p>If you missed a checkpoint, just log the next one; the one you missed shows as not logged.</p>
+<h3>Ahead or behind</h3>
+<p>The big line at the top compares the last time you logged with the plan. Within 5 minutes is <strong>On time</strong>. All later times move by the same amount, so planned stops and sleep keep their length. It doesn't estimate from your actual speed.</p>
+<p>If the next checkpoint's time passes with nothing logged, later times keep moving back until you log one.</p>
+<h3>The card and the list</h3>
+<p>The card shows the next checkpoint, when you should get there, how far it is from the last one, and the rest stop there, with any intermediate stop beneath it. At a stop, it shows when to leave.</p>
+<p>The list has every checkpoint by day, with planned and logged times. Times marked ~ are estimates. The numbers at the side are minutes ahead (−) or behind (+).</p>
+<h3>Stop badges and warnings</h3>
+<p>Stops use the same <a href="course.html#rest-stops">ETA badges</a> as the Race Sheet, checked against your updated arrival times and your <em>Near open</em> and <em>Near close</em> settings.</p>
+<p>When a delay means a stop will be closed, a warning tells you <strong>where to stock up</strong> and how far it is to the next open stop. It's only as good as the hours saved in your plan, so check them before race day.</p>
+<h3>Finishing</h3>
+<p>After you log the last checkpoint, choose <strong>Finish ride</strong>. You can also finish early. The result shows how you did against the plan, and your biggest gain and loss. <strong>Reopen</strong> lets you keep logging.</p>
+</section>
+<section id="realtime-plan-signal">
+<h2>Realtime: Plan Changes, Signal &amp; Deleting</h2>
+<p class="summary">What happens to a ride when you change its plan, lose signal, sign out or delete something.</p>
+<p class="requires"><span>Needs sign-in</span></p>
+<h3>Changing the plan during a ride</h3>
+<p>The ride follows its plan. Choose <strong>Update</strong> after a change, and the rest of the ride changes with it while the times you logged stay.</p>
+<p>Some changes don't fit the times you've logged: a new start time, moving or removing a checkpoint you've passed, or changing the times or stops of a finished ride. You then choose:</p>
+<ul>
+<li><strong>Save as a copy</strong> — keeps the ride with the original plan. The copy has no ride yet.</li>
+<li><strong>Erase ride and update</strong> — deletes the ride and its times for good.</li>
+</ul>
+<h3>No signal</h3>
+<p>Times are saved on your device first, then sent to your account. Without signal the tab shows how many are <strong>waiting to send</strong>, and they go out once you're connected again. <strong>Synced</strong> means everything has been sent.</p>
+<p><strong>Keep the page open.</strong> Logging works without signal, but reloading or reopening the page doesn't. A phone may reload a page left in the background.</p>
+<p>Signed in on another device, you see the same ride with the times that have been sent.</p>
+<h3>Deleting</h3>
+<ul>
+<li><strong>Delete ride</strong> deletes the ride and its times, and keeps the plan.</li>
+<li>Deleting a plan in <strong>My Plans</strong> deletes its ride too.</li>
+<li>Signing out removes rides from the device but not from your account. If some times haven't been sent, you're warned first, because those would be lost.</li>
+</ul>
+</section>
+<nav class="pager" aria-label="More of the guide">
+<a class="prev" rel="prev" href="race-sheet.html"><small>Previous</small> Race Sheet &amp; Weather</a>
+<a class="next" rel="next" href="fueling.html"><small>Next</small> Fueling</a>
+</nav>
+</main>
+<nav class="topics" aria-label="Guide topics">
+<p><a href="../guide.html">Guide</a></p>
+<ul>
+<li><a href="../guide/getting-started.html">Getting Started</a></li>
+<li><a href="../guide/course.html">Building a Course</a></li>
+<li><a href="../guide/terms.html">Key Terms</a></li>
+<li><a href="../guide/time.html">Time Definitions</a></li>
+<li><a href="../guide/gpx-maps.html">GPX, Maps &amp; Charts</a></li>
+<li><a href="../guide/race-sheet.html">Race Sheet &amp; Weather</a></li>
+<li><a href="../guide/realtime.html" aria-current="page">Realtime (beta)</a></li>
+<li><a href="../guide/fueling.html">Fueling</a></li>
+<li><a href="../guide/export.html">Export, Import &amp; Sharing</a></li>
+<li><a href="../guide/settings.html">Settings &amp; Accounts</a></li>
+<li><a href="../guide/disclaimers.html">Disclaimers</a></li>
+<li><a href="../guide/reference.html">Reference</a></li>
+</ul>
+</nav>
+</div>
+</body>
+</html>

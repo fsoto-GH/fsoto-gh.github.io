@@ -64,7 +64,7 @@
 <li><strong>Google Places search</strong> — nearby stops from Google, and text search around a point or along a split.</li>
 <li><strong>Server-side geocoding</strong> — city labels through the app's server (Google as a fallback) instead of directly from Nominatim.</li>
 </ul>
-<p>The <a href="#ai-assistant">AI planning assistant</a> (beta) also needs you to be signed in, but it is <strong>off by default</strong> and turned on per account.</p>
+<p>The <a href="#ai-assistant">AI planning assistant</a> (beta) and the <a href="realtime.html#realtime-start">Realtime tab</a> (beta) also need you to be signed in, but they are <strong>off by default</strong> and turned on per account.</p>
 <p>Saved plans, sharing, settings sync and RideWithGPS route search also need the app's server; on builds without it, those buttons don't appear. If an option is missing, check that you're signed in; if it's still missing, it's turned off for your account.</p>
 </section>
 <section id="ai-assistant">
@@ -79,8 +79,8 @@
 <p>It uses <strong>your own Anthropic API key</strong>. Choose <strong>Set key</strong> in the panel, or open <strong>Settings → Assistant</strong>, and paste it once. <strong>Test key</strong> checks it for free. It's stored only in this browser, tied to your account, and sent only to Anthropic, never to the app's server. Anthropic bills you; a bulk edit typically costs a few cents (see <a href="#ai-assistant-models">Choosing a Model</a>). <strong>Clear key and chats</strong> removes it, and signing out deletes it, so on a shared computer nobody else can use it.</p>
 <h3>What it sees</h3>
 <ul>
-<li><strong>Sent:</strong> a summary of the plan (course settings, segment and split names, distances, times, stop names and whether they're on, computed ETAs and totals) and a few settings (ETA margins, Quick Setup preferences, stop search preferences, and which features your account can use).</li>
-<li><strong>Not sent:</strong> GPX track points, stop coordinates or opening hours, fueling and sweat data, or who you are.</li>
+<li><strong>Sent:</strong> a summary of the plan (course settings, segment and split names, distances, times, stop names and whether they're on, computed ETAs and totals) and a few settings (ETA margins, Quick Setup preferences, stop search preferences, which features your account can use, and whether the plan has a <a href="realtime.html#realtime-start">Realtime ride</a>).</li>
+<li><strong>Not sent:</strong> GPX track points, stop coordinates or opening hours, fueling and sweat data, times logged on a Realtime ride, or who you are.</li>
 <li><strong>Kept by Anthropic:</strong> what's sent is handled under Anthropic's terms for your API account, which normally keeps it for up to 30 days.</li>
 </ul>
 <h3>What it can do</h3>
@@ -95,6 +95,7 @@
 <li>It can't draw or change the route; it works on the loaded GPX or RideWithGPS route.</li>
 <li>It can't add or remove segments or splits, or edit stop details, yet.</li>
 <li><a href="course.html#transit-segments">Transit segments</a> are never edited.</li>
+<li>It can't see or change a <a href="realtime.html#realtime-start">Realtime ride</a>. An edit you apply to the plan reaches its ride only when you choose <strong>Update</strong>.</li>
 <li>It can make mistakes: check the preview before you apply.</li>
 </ul>
 </section>
@@ -173,6 +174,7 @@
 <li><a href="../guide/time.html">Time Definitions</a></li>
 <li><a href="../guide/gpx-maps.html">GPX, Maps &amp; Charts</a></li>
 <li><a href="../guide/race-sheet.html">Race Sheet &amp; Weather</a></li>
+<li><a href="../guide/realtime.html">Realtime (beta)</a></li>
 <li><a href="../guide/fueling.html">Fueling</a></li>
 <li><a href="../guide/export.html">Export, Import &amp; Sharing</a></li>
 <li><a href="../guide/settings.html" aria-current="page">Settings &amp; Accounts</a></li>

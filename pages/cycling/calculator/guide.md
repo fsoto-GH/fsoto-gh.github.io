@@ -2,7 +2,7 @@
 
 Ultra Cycling Planner projects arrival times for multi-day cycling events. You describe the course as segments (riding between sleeps) made of splits (riding between stops), give a starting speed and how it changes, and the app projects every arrival, checks it against rest stop opening hours, adds weather, and helps plan fueling. Everything is calculated in the browser.
 
-*App version 4.4.0.*
+*App version 4.4.1.*
 
 ## Contents
 
@@ -12,6 +12,7 @@ Ultra Cycling Planner projects arrival times for multi-day cycling events. You d
 - [Time Definitions](#time): [Segment Times](#segment-times), [Split Times](#split-times), [Sub-Split Times](#sub-split-times)
 - [GPX, Maps & Charts](#gpx-maps): [Loading a GPX Route](#load-gpx), [RideWithGPS Routes](#ridewithgps), [Surface & Roads](#surface-roads), [Course Map](#course-map), [Elevation Profile](#elevation-profile), [Split & Segment Header Stats](#header-stats), [Grade Distribution Chart](#grade-distribution), [GPX Distance Indicators](#gpx-distance), [Nearest Cities](#nearest-cities)
 - [Race Sheet & Weather](#race-sheet): [Reading the Race Sheet](#race-sheet-overview), [Weather](#weather), [Climbs & Course Cues](#course-cues), [Split Metrics Chart & Difficulty Score](#split-metrics-chart)
+- [Realtime (beta)](#realtime): [Realtime: Starting a Ride](#realtime-start), [Realtime: Logging Times & Reading the Card](#realtime-logging), [Realtime: Plan Changes, Signal & Deleting](#realtime-plan-signal)
 - [Fueling](#fueling): [Fueling Tab](#fueling-tab), [Fueling & Sweat Settings](#nutrition-settings), [Sweat Log](#sweat-log)
 - [Export, Import & Sharing](#export): [Export](#export-overview), [Import](#import), [Cue Sheet Export](#cue-sheet), [Race Plan Export](#race-plan-export), [GPX Export](#gpx-export), [Saved Plans & Sharing](#saved-plans)
 - [Settings & Accounts](#settings): [Settings](#settings-dialog), [Advanced Features & Permissions](#permissions), [AI Assistant (beta)](#ai-assistant), [AI Assistant: Choosing a Model & Cost](#ai-assistant-models), [AI Assistant: Saved Chats, Cache & Privacy](#ai-assistant-chats)
@@ -64,13 +65,14 @@ Under the map: the validation status icon, the course name (click it on the Cour
 
 #### Tabs
 
-Tabs on the left are where you edit; the tab on the right is a read-only view of the results.
+Tabs on the left are where you edit; the Race Sheet on the right is a read-only view of the results.
 
 - ** Course** — edit the course settings, segments, splits and rest stops.
 - ** Fueling** — plan bottles, gels, chews and salt for each split against hourly carb, fluid and sodium targets.
 - ** Race Sheet** — the calculated results: course summary, every segment and split, ETA badges, weather and charts.
+- ** Realtime** (beta) — log your times during the ride and see how far ahead or behind you are. Shown only when [Realtime](#realtime-start) is on for your account.
 
-The open tab is kept in the URL as `?tab=course`, `?tab=fueling` or `?tab=race_sheet`. Older links using `?tab=planning` or `?tab=projections` still open the right tab.
+The open tab is kept in the URL as `?tab=course`, `?tab=fueling`, `?tab=race_sheet` or `?tab=realtime`. Older links using `?tab=planning` or `?tab=projections` still open the right tab.
 
 <a id="examples"></a>
 
@@ -249,10 +251,12 @@ Hours are checked against your **arrival time (ETA)**, before any adjustment tim
 
 - Open — open when you arrive.
 - Near open — arrival is within 15 min of opening time.
-- Near close — arrival is within 7 min of closing time. This applies on either side, so arriving just after closing still shows Near close.
-- Closed — closed when you arrive.
+- Near close — arrival is within 7 min before closing time.
+- Closed — closed when you arrive, including exactly at closing time. If you miss it by up to 7 min, the details say so, such as *3 min after closing*.
 
-Change the two windows in **Settings → Rest stops**. Exported cue sheets always use 15 and 7 minutes.
+Hours that run past midnight count from the evening they start: a stop open Friday 6 PM – 2 AM is open at 1 AM on Saturday, and that Friday line is what's shown.
+
+The 15 and 7 minutes are the defaults: change them in **Settings → Rest stops**. Exported cue sheets always use 15 and 7 minutes.
 
 <a id="nearby-stops"></a>
 
@@ -788,6 +792,103 @@ totalDifficulty     = clamp(0..100, climb + technicalDescent + variability)
 - The weights are engineering judgment, not fitted to riders. It ignores rider power, weight, fatigue, bike, road surface, weather and stops, and it depends on GPX quality.
 - It could improve by calibrating against real ride outcomes, adding rider profiles (climbing, descending, fatigue), and adjusting for weather and surface.
 
+<a id="realtime"></a>
+
+## Realtime (beta)
+
+<a id="realtime-start"></a>
+
+### Realtime: Starting a Ride
+
+> What the Realtime tab is for, who has it, and how to start a ride from your plan.
+
+*Needs sign-in · Needs a calculated course*
+
+The ** Realtime** tab is for the ride itself. You log your time at each checkpoint, and it shows how far ahead or behind plan you are, when you'll reach what's left, and which stops will be closed by then. It is a beta, **off by default** and turned on per account (see [Advanced Features & Permissions](#permissions)).
+
+A **ride** belongs to a saved plan, and each plan has at most one. The **checkpoints** are the ends of your splits and transit legs. Intermediate stops are shown on the way, but you don't log times at them.
+
+#### Start a ride
+
+1. Choose **Start ride** on the Race Sheet or the Realtime tab. If the plan isn't saved yet, you save it first. If it's someone else's plan, you save your own copy.
+2. Check the planned start and the number of checkpoints, then choose **Start ride**, or **Save and start** if the plan has unsaved changes.
+3. When you set off, tap **I've started**.
+
+Starting needs a connection and a plan without validation errors. Load the route first if the plan has one: without it, some intermediate stops can't be timed.
+
+Rides are private to your account, even when the plan is public. **My Plans** shows which plans have a ride, and how far along it is.
+
+<a id="realtime-logging"></a>
+
+### Realtime: Logging Times & Reading the Card
+
+> Logging arrivals and departures, and what the status, stop badges and warnings mean.
+
+*Needs sign-in*
+
+#### Logging times
+
+- **I'm at …** logs your arrival now. At a stop, **I'm leaving** logs your departure. Leaving is optional: **Skip, I've reached …** goes straight to the next checkpoint.
+- **Undo** appears for about 10 seconds after each tap.
+- **Enter a different time** is for a time you didn't log on the spot. To correct or clear a time later, select its checkpoint in the list.
+- Times are in the checkpoint's own timezone. The date is filled in for you, and you can change it.
+- You can't save a leaving time before the arrival. A time in the future, or out of order with other checkpoints, only gets a warning.
+
+If you missed a checkpoint, just log the next one; the one you missed shows as not logged.
+
+#### Ahead or behind
+
+The big line at the top compares the last time you logged with the plan. Within 5 minutes is **On time**. All later times move by the same amount, so planned stops and sleep keep their length. It doesn't estimate from your actual speed.
+
+If the next checkpoint's time passes with nothing logged, later times keep moving back until you log one.
+
+#### The card and the list
+
+The card shows the next checkpoint, when you should get there, how far it is from the last one, and the rest stop there, with any intermediate stop beneath it. At a stop, it shows when to leave.
+
+The list has every checkpoint by day, with planned and logged times. Times marked ~ are estimates. The numbers at the side are minutes ahead (−) or behind (+).
+
+#### Stop badges and warnings
+
+Stops use the same [ETA badges](#rest-stops) as the Race Sheet, checked against your updated arrival times and your *Near open* and *Near close* settings.
+
+When a delay means a stop will be closed, a warning tells you **where to stock up** and how far it is to the next open stop. It's only as good as the hours saved in your plan, so check them before race day.
+
+#### Finishing
+
+After you log the last checkpoint, choose **Finish ride**. You can also finish early. The result shows how you did against the plan, and your biggest gain and loss. **Reopen** lets you keep logging.
+
+<a id="realtime-plan-signal"></a>
+
+### Realtime: Plan Changes, Signal & Deleting
+
+> What happens to a ride when you change its plan, lose signal, sign out or delete something.
+
+*Needs sign-in*
+
+#### Changing the plan during a ride
+
+The ride follows its plan. Choose **Update** after a change, and the rest of the ride changes with it while the times you logged stay.
+
+Some changes don't fit the times you've logged: a new start time, moving or removing a checkpoint you've passed, or changing the times or stops of a finished ride. You then choose:
+
+- **Save as a copy** — keeps the ride with the original plan. The copy has no ride yet.
+- **Erase ride and update** — deletes the ride and its times for good.
+
+#### No signal
+
+Times are saved on your device first, then sent to your account. Without signal the tab shows how many are **waiting to send**, and they go out once you're connected again. **Synced** means everything has been sent.
+
+**Keep the page open.** Logging works without signal, but reloading or reopening the page doesn't. A phone may reload a page left in the background.
+
+Signed in on another device, you see the same ride with the times that have been sent.
+
+#### Deleting
+
+- **Delete ride** deletes the ride and its times, and keeps the plan.
+- Deleting a plan in **My Plans** deletes its ride too.
+- Signing out removes rides from the device but not from your account. If some times haven't been sent, you're warned first, because those would be lost.
+
 <a id="fueling"></a>
 
 ## Fueling
@@ -954,7 +1055,7 @@ Actions: **Download HTML**, **Open for Print / PDF** and **Download TXT**.
 
 *Needs sign-in*
 
-Signed in, **Save** stores the course in your account, public or private. Once a plan is loaded, **Update** saves changes to it and **Save as…** makes a copy. A dot next to the course name means unsaved changes; a lock shows whether the plan is public. **My Plans** in the top bar lists, loads and deletes your plans.
+Signed in, **Save** stores the course in your account, public or private. Once a plan is loaded, **Update** saves changes to it and **Save as…** makes a copy. A dot next to the course name means unsaved changes; a lock shows whether the plan is public. **My Plans** in the top bar lists, loads and deletes your plans. Deleting a plan also deletes its [ride](#realtime-plan-signal), if it has one.
 
 **Share** copies a link ending in `?race_plan=<id>`.
 
@@ -1003,7 +1104,7 @@ Some features need you to be **signed in** and are permission-based. They are on
 - **Google Places search** — nearby stops from Google, and text search around a point or along a split.
 - **Server-side geocoding** — city labels through the app's server (Google as a fallback) instead of directly from Nominatim.
 
-The [AI planning assistant](#ai-assistant) (beta) also needs you to be signed in, but it is **off by default** and turned on per account.
+The [AI planning assistant](#ai-assistant) (beta) and the [Realtime tab](#realtime-start) (beta) also need you to be signed in, but they are **off by default** and turned on per account.
 
 Saved plans, sharing, settings sync and RideWithGPS route search also need the app's server; on builds without it, those buttons don't appear. If an option is missing, check that you're signed in; if it's still missing, it's turned off for your account.
 
@@ -1029,8 +1130,8 @@ It uses **your own Anthropic API key**. Choose **Set key** in the panel, or open
 
 #### What it sees
 
-- **Sent:** a summary of the plan (course settings, segment and split names, distances, times, stop names and whether they're on, computed ETAs and totals) and a few settings (ETA margins, Quick Setup preferences, stop search preferences, and which features your account can use).
-- **Not sent:** GPX track points, stop coordinates or opening hours, fueling and sweat data, or who you are.
+- **Sent:** a summary of the plan (course settings, segment and split names, distances, times, stop names and whether they're on, computed ETAs and totals) and a few settings (ETA margins, Quick Setup preferences, stop search preferences, which features your account can use, and whether the plan has a [Realtime ride](#realtime-start)).
+- **Not sent:** GPX track points, stop coordinates or opening hours, fueling and sweat data, times logged on a Realtime ride, or who you are.
 - **Kept by Anthropic:** what's sent is handled under Anthropic's terms for your API account, which normally keeps it for up to 30 days.
 
 #### What it can do
@@ -1047,6 +1148,7 @@ Clearing a value makes it inherit: a cleared [down time](#term-down-time-ratio) 
 - It can't draw or change the route; it works on the loaded GPX or RideWithGPS route.
 - It can't add or remove segments or splits, or edit stop details, yet.
 - [Transit segments](#transit-segments) are never edited.
+- It can't see or change a [Realtime ride](#realtime-start). An edit you apply to the plan reaches its ride only when you choose **Update**.
 - It can make mistakes: check the preview before you apply.
 
 <a id="ai-assistant-models"></a>
