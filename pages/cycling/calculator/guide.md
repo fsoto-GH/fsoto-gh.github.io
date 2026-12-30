@@ -2,7 +2,7 @@
 
 Ultra Cycling Planner projects arrival times for multi-day cycling events. You describe the course as segments (riding between sleeps) made of splits (riding between stops), give a starting speed and how it changes, and the app projects every arrival, checks it against rest stop opening hours, adds weather, and helps plan fueling. Everything is calculated in the browser.
 
-*App version 4.4.1.*
+*App version 4.6.0.*
 
 ## Contents
 
@@ -243,7 +243,7 @@ Each split can end at a **Rest Stop** and can contain one **Intermediate Rest St
 - A stop picked from Google has **Check for changes** next to *Open in Google Maps* (signed in, with Google Places on). It looks the place up again and lists what differs from what you saved: name, address, a move of more than 50 m, or hours. Untick any you want to keep, then **Apply selected**. Nothing changes until you do, so a plan keeps the hours it was made with. It also warns when Google lists the place as temporarily or permanently closed, or no longer lists it.
 - The app notes when a stop's hours were last confirmed: when it was picked from a search, its hours were edited, or **Check for changes** found Google's hours matching yours or you applied Google's. A check where Google lists no hours, or where you untick the hours change, leaves the date as it was. The Race Sheet shows it under the stop, such as *Hours checked 12 days ago*; hover it for the exact date. Past 90 days it turns amber (Hours checked 4 mo ago), and a Google stop with no date shows Hours not checked. Stops you typed in yourself show nothing until their hours are set or checked. This note is only in the app, not in exports or printouts.
 - You don't have to open a split to see an old check. A stop's ETA badge keeps its color but gets a dashed border and an hourglass (hover it for how old the check is), and the segment header adds a ** N to recheck** chip next to its open and closed counts. An intermediate stop's asterisk marker gets the hourglass too. Like the note, these don't print.
-- The intermediate stop's position comes from its location on the route; its arrival time is estimated from your pace along the split.
+- The intermediate stop's position comes from its location on the route; its arrival time is estimated from your pace along the split, without the split's adjustment time, and shown in the stop's own time zone. Cue sheets and race plans show the same time.
 
 #### ETA badges
 
@@ -840,6 +840,8 @@ If you missed a checkpoint, just log the next one; the one you missed shows as n
 
 The big line at the top compares the last time you logged with the plan. Within 5 minutes is **On time**. All later times move by the same amount, so planned stops and sleep keep their length. It doesn't estimate from your actual speed.
 
+When you're behind, a line under it says where you can win time back, such as *Cut 8 min at Manitowoc or Green Bay to get back on plan*. It counts only the **adjustment time** planned at the stops ahead, and at the one you're at until you leave. Planned sleep and down time are never suggested. If there isn't enough, it says how close to the plan you'd get.
+
 If the next checkpoint's time passes with nothing logged, later times keep moving back until you log one.
 
 #### The card and the list
@@ -879,7 +881,14 @@ Some changes don't fit the times you've logged: a new start time, moving or remo
 
 Times are saved on your device first, then sent to your account. Without signal the tab shows how many are **waiting to send**, and they go out once you're connected again. **Synced** means everything has been sent.
 
-**Keep the page open.** Logging works without signal, but reloading or reopening the page doesn't. A phone may reload a page left in the background.
+You can also reload or reopen the page without signal: the browser keeps a copy of the app. Before you set off, with signal, on the phone and in the browser you'll use:
+
+1. Sign in and leave the page open for a minute, so the app and your unfinished rides are stored.
+2. Open the ride once, so it has the latest times logged on your other devices.
+
+Each browser keeps its own copy, and so does an icon added to the Home Screen, so prepare the one you'll ride with. Clearing the site's data removes the copy, and a browser may do so itself if you don't visit for a while. Maps, weather, searches and running the fueling planner still need a connection.
+
+**New version ready**, on the other tabs, means an update has been downloaded. Choose **Reload** to switch to it; your plan and logged times stay. With no ride in progress, the app switches by itself just after you open it.
 
 Signed in on another device, you see the same ride with the times that have been sent.
 
@@ -1437,5 +1446,6 @@ Hours entries are `{ "mode": "hours" | "24h" | "closed", "opens": "HH:MM", "clos
 | localStorage | `cpc-assistant-local-plan` | Which saved chat belongs to the unsaved plan in the form |
 | IndexedDB | `ultra-cycling-planner-gpx` | GPX files, by file name and as `current` |
 | sessionStorage | `om-*` | Cached weather (1 hour) |
+| Cache Storage | `workbox-precache-…` | The app's own files, so it [opens with no signal](#realtime-plan-signal) |
 
 Clearing this site's data in the browser removes all of it.
