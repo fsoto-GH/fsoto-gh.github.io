@@ -35,6 +35,7 @@
 <li><a href="#settings-dialog">Settings</a></li>
 <li><a href="#permissions">Advanced Features &amp; Permissions</a></li>
 <li><a href="#ai-assistant">AI Assistant (beta)</a></li>
+<li><a href="#ai-assistant-review">AI Assistant: Plan Review</a></li>
 <li><a href="#ai-assistant-models">AI Assistant: Choosing a Model &amp; Cost</a></li>
 <li><a href="#ai-assistant-chats">AI Assistant: Saved Chats, Cache &amp; Privacy</a></li>
 </ul>
@@ -49,7 +50,7 @@
 <li><strong>Race Sheet</strong> — which <a href="race-sheet.html#course-cues">climbs</a> are listed (default Cat 4 and harder, plus shorter climbs with a 12% pitch), and the shortest unpaved stretch in each split's course cues (default 1.5 mi / 2.4 km).</li>
 <li><strong>Fueling</strong> — fluid units, hourly targets, schedule and absorption limits for new fueling plans.</li>
 <li><strong>Sweat</strong> — your sweat test values and the <strong>sweat log</strong>; see <a href="fueling.html#nutrition-settings">Fueling &amp; Sweat Settings</a>.</li>
-<li><strong>Assistant</strong> — your API key, and the <a href="#ai-assistant-models">model and effort</a> new chats start with. Shown only when the <a href="#ai-assistant">AI Assistant</a> is on for your account. The key is saved at once, on this device only.</li>
+<li><strong>Assistant</strong> — your API key, the <a href="#ai-assistant-models">model and effort</a> new chats start with, and the limits a <a href="#ai-assistant-review">plan review</a> uses. Shown only when the <a href="#ai-assistant">AI Assistant</a> is on for your account. The key is saved at once, on this device only.</li>
 </ul>
 <p><strong>Save</strong> saves every tab at once. If a value is invalid, Settings opens the tab that holds it.</p>
 <p>Signed out, settings are saved on this device. When you sign in, the newer copy wins: device settings changed more recently than your account's are uploaded; otherwise the account's copy is used. Settings left on the device by a different account are never uploaded.</p>
@@ -69,7 +70,7 @@
 </section>
 <section id="ai-assistant">
 <h2>AI Assistant (beta)</h2>
-<p class="summary">Asking the AI assistant to bulk-edit your plan or explain the app, with your own Anthropic API key.</p>
+<p class="summary">Asking the AI assistant to review or bulk-edit your plan, or explain the app, with your own Anthropic API key.</p>
 <p class="requires"><span>Needs sign-in</span></p>
 <p>The assistant is <strong>off by default</strong> and turned on per account (see <a href="#permissions">Advanced Features &amp; Permissions</a>). Once on, the round chat button (<i class="fa-solid fa-comments" aria-hidden="true"></i>) at the bottom right of every tab opens it. On a wide screen (1200px and up) the panel docks beside the page, which narrows to make room. Drag its left edge to make it wider or narrower, from 320px up to 60% of the window or 960px, whichever is less; double-click the edge to reset it. The width is remembered on this device. On a smaller screen the panel floats above the button, and on a phone it fills the screen.</p>
 <p><strong>Minimize</strong> (<i class="fa-solid fa-minus" aria-hidden="true"></i>, or <kbd>Esc</kbd>) hides the panel and keeps the chat, a pending preview, and any reply still being written; a dot on the chat button tells you when a reply arrives. <strong>Close</strong> (<i class="fa-solid fa-xmark" aria-hidden="true"></i>) also stops a reply in progress, and a pending preview counts as discarded. The <strong>?</strong> beside them opens this section.</p>
@@ -80,11 +81,13 @@
 <h3>What it sees</h3>
 <ul>
 <li><strong>Sent:</strong> a summary of the plan (course settings, segment and split names, distances, times, stop names and whether they're on, computed ETAs and totals) and a few settings (ETA margins, Quick Setup preferences, stop search preferences, which features your account can use, and whether the plan has a <a href="realtime.html#realtime-start">Realtime ride</a>).</li>
-<li><strong>Not sent:</strong> GPX track points, stop coordinates or opening hours, fueling and sweat data, times logged on a Realtime ride, or who you are.</li>
+<li><strong>Sent when it reviews the plan:</strong> what the <a href="#ai-assistant-review">review</a> found. For a stop that is closed, or close to opening or closing, when you arrive, that includes its opening hours for that arrival.</li>
+<li><strong>Not sent:</strong> GPX track points, stop coordinates or addresses, any other stop's opening hours, fueling and sweat data, times logged on a Realtime ride, or who you are.</li>
 <li><strong>Kept by Anthropic:</strong> what's sent is handled under Anthropic's terms for your API account, which normally keeps it for up to 30 days.</li>
 </ul>
 <h3>What it can do</h3>
 <ul>
+<li><strong>Plan reviews</strong>: ask &quot;review my plan&quot; to have it checked for closed stops, long stretches without a stop or sleep, and more. See <a href="#ai-assistant-review">Plan Review</a>.</li>
 <li><strong>Bulk edits</strong> to course, segment and split values: down time, adjustment, moving speed, notes, sleep time, segment overrides (down time ratio, speed delta), and the course's speeds, ratio, delta and start time. It can also switch rest stops on or off. For example: &quot;clear down time and adjustment on all splits so the inherited values apply&quot;, or &quot;no down time on the last split of each day&quot;. <em>First</em> and <em>last</em> are worked out from your plan as it is when you ask.</li>
 <li><strong>Questions</strong> about how the app works: it reads this guide and names the section it used.</li>
 </ul>
@@ -97,6 +100,46 @@
 <li><a href="course.html#transit-segments">Transit segments</a> are never edited.</li>
 <li>It can't see or change a <a href="realtime.html#realtime-start">Realtime ride</a>. An edit you apply to the plan reaches its ride only when you choose <strong>Update</strong>.</li>
 <li>It can make mistakes: check the preview before you apply.</li>
+</ul>
+</section>
+<section id="ai-assistant-review">
+<h2>AI Assistant: Plan Review</h2>
+<p class="summary">What the assistant checks when you ask it to review your plan, and how to change the limits.</p>
+<p class="requires"><span>Needs sign-in</span></p>
+<p>Ask the <a href="#ai-assistant">assistant</a> to &quot;review my plan&quot; or &quot;check my plan&quot;. The app runs the checks below on the plan as it is now, and the assistant explains what they found, warnings first. It can suggest fixes; as always, nothing changes until you choose <strong>Apply</strong>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Check</th><th>What it reports</th></tr></thead>
+<tbody>
+<tr><td><strong>Stop hours</strong></td><td>A stop that is closed when you arrive (a warning; only a note if it opens before you leave), or within your <em>Near open</em> and <em>Near close</em> <a href="#settings-dialog">margins</a>. Stops with no hours set are listed.</td></tr>
+<tr><td><strong>Distance</strong></td><td>Splits that add up to more or less than the loaded route. A warning when it's off by more than 1%.</td></tr>
+<tr><td><strong>No open stop</strong></td><td>Long stretches between stops that are open: a note after <strong>3 hours</strong>, a warning after <strong>6 hours</strong>.</td></tr>
+<tr><td><strong>No sleep</strong></td><td>More than <strong>24 hours</strong> without sleep: a warning.</td></tr>
+<tr><td><strong>Night</strong></td><td>When and where you ride in the dark (the sun more than 6° below the horizon). Always a note.</td></tr>
+<tr><td><strong>Unlikely values</strong></td><td>Numbers that look like typing mistakes; see below.</td></tr>
+</tbody>
+</table></div>
+<h3>How time is counted</h3>
+<ul>
+<li><strong>No open stop</strong> runs from leaving one open stop to reaching the next, the start and finish included. Closed stops and stops with no hours set don't end a stretch. A closed stop that opens before you leave it does. Planned sleep isn't counted, but <a href="course.html#transit-segments">transit</a> is.</li>
+<li><strong>No sleep</strong> starts again only after a planned sleep of <strong>90 minutes</strong> or more. Shorter naps are mentioned but don't restart it. The 90 minutes can't be changed. Only a segment's <strong>sleep time</strong> counts as sleep; a long stop doesn't, though stops of 90 minutes or more are pointed out.</li>
+</ul>
+<h3>Changing the limits</h3>
+<p><strong>Settings → Assistant → Plan review</strong> has <em>No open stop: note after</em>, <em>No open stop: warn after</em> and <em>No sleep: warn after</em>, in hours. Blank uses the default. They follow your account.</p>
+<h3>Unlikely values</h3>
+<p>These are warnings only; the plan still calculates.</p>
+<ul>
+<li>Speed under 5 mph (8 km/h) or over 28 mph (45 km/h)</li>
+<li>Down time or adjustment over 180 minutes, or an adjustment that takes off more than the split's down time</li>
+<li>Down time ratio over 0.5</li>
+<li>Speed ∆ over 3.1 mph (5 km/h)</li>
+<li>Sleep over 12 hours, or under 15 minutes (hours typed as minutes?)</li>
+<li>A split over 149 mi (240 km), or a transit over 48 hours</li>
+</ul>
+<h3>Good to know</h3>
+<ul>
+<li>With no route loaded, the distance and night checks are skipped, and the assistant says so.</li>
+<li>If the plan has errors, only distances and typed values are checked. While the route is loading, ask again in a moment.</li>
+<li>A review covers only this list. It doesn't know about weather, road conditions, hills or your fitness, and stop hours are only as good as what's in the plan: check important stops yourself.</li>
 </ul>
 </section>
 <section id="ai-assistant-models">

@@ -2,7 +2,7 @@
 
 Ultra Cycling Planner projects arrival times for multi-day cycling events. You describe the course as segments (riding between sleeps) made of splits (riding between stops), give a starting speed and how it changes, and the app projects every arrival, checks it against rest stop opening hours, adds weather, and helps plan fueling. Everything is calculated in the browser.
 
-*App version 4.6.0.*
+*App version 4.7.0.*
 
 ## Contents
 
@@ -15,7 +15,7 @@ Ultra Cycling Planner projects arrival times for multi-day cycling events. You d
 - [Realtime (beta)](#realtime): [Realtime: Starting a Ride](#realtime-start), [Realtime: Logging Times & Reading the Card](#realtime-logging), [Realtime: Plan Changes, Signal & Deleting](#realtime-plan-signal)
 - [Fueling](#fueling): [Fueling Tab](#fueling-tab), [Fueling & Sweat Settings](#nutrition-settings), [Sweat Log](#sweat-log)
 - [Export, Import & Sharing](#export): [Export](#export-overview), [Import](#import), [Cue Sheet Export](#cue-sheet), [Race Plan Export](#race-plan-export), [GPX Export](#gpx-export), [Saved Plans & Sharing](#saved-plans)
-- [Settings & Accounts](#settings): [Settings](#settings-dialog), [Advanced Features & Permissions](#permissions), [AI Assistant (beta)](#ai-assistant), [AI Assistant: Choosing a Model & Cost](#ai-assistant-models), [AI Assistant: Saved Chats, Cache & Privacy](#ai-assistant-chats)
+- [Settings & Accounts](#settings): [Settings](#settings-dialog), [Advanced Features & Permissions](#permissions), [AI Assistant (beta)](#ai-assistant), [AI Assistant: Plan Review](#ai-assistant-review), [AI Assistant: Choosing a Model & Cost](#ai-assistant-models), [AI Assistant: Saved Chats, Cache & Privacy](#ai-assistant-chats)
 - [Disclaimers](#disclaimers): [Weather Data Accuracy](#weather-accuracy), [Weather Fetching & Rate Limits](#weather-rate-limits), [Stop Data Accuracy](#data-accuracy), [Surface & Road Data](#surface-road-data), [Address Resolution](#address-resolution), [Browser & Device Support](#browser-support)
 - [Reference](#reference): [How the Calculation Works](#calculation), [Defaults & Limits](#defaults-limits), [Course JSON Format](#course-json), [URL Parameters](#url-parameters), [Browser Storage](#browser-storage)
 
@@ -1093,7 +1093,7 @@ Switching a rest stop or intermediate stop off only hides it: its name, address 
 - **Race Sheet** — which [climbs](#course-cues) are listed (default Cat 4 and harder, plus shorter climbs with a 12% pitch), and the shortest unpaved stretch in each split's course cues (default 1.5 mi / 2.4 km).
 - **Fueling** — fluid units, hourly targets, schedule and absorption limits for new fueling plans.
 - **Sweat** — your sweat test values and the **sweat log**; see [Fueling & Sweat Settings](#nutrition-settings).
-- **Assistant** — your API key, and the [model and effort](#ai-assistant-models) new chats start with. Shown only when the [AI Assistant](#ai-assistant) is on for your account. The key is saved at once, on this device only.
+- **Assistant** — your API key, the [model and effort](#ai-assistant-models) new chats start with, and the limits a [plan review](#ai-assistant-review) uses. Shown only when the [AI Assistant](#ai-assistant) is on for your account. The key is saved at once, on this device only.
 
 **Save** saves every tab at once. If a value is invalid, Settings opens the tab that holds it.
 
@@ -1121,7 +1121,7 @@ Saved plans, sharing, settings sync and RideWithGPS route search also need the a
 
 ### AI Assistant (beta)
 
-> Asking the AI assistant to bulk-edit your plan or explain the app, with your own Anthropic API key.
+> Asking the AI assistant to review or bulk-edit your plan, or explain the app, with your own Anthropic API key.
 
 *Needs sign-in*
 
@@ -1140,11 +1140,13 @@ It uses **your own Anthropic API key**. Choose **Set key** in the panel, or open
 #### What it sees
 
 - **Sent:** a summary of the plan (course settings, segment and split names, distances, times, stop names and whether they're on, computed ETAs and totals) and a few settings (ETA margins, Quick Setup preferences, stop search preferences, which features your account can use, and whether the plan has a [Realtime ride](#realtime-start)).
-- **Not sent:** GPX track points, stop coordinates or opening hours, fueling and sweat data, times logged on a Realtime ride, or who you are.
+- **Sent when it reviews the plan:** what the [review](#ai-assistant-review) found. For a stop that is closed, or close to opening or closing, when you arrive, that includes its opening hours for that arrival.
+- **Not sent:** GPX track points, stop coordinates or addresses, any other stop's opening hours, fueling and sweat data, times logged on a Realtime ride, or who you are.
 - **Kept by Anthropic:** what's sent is handled under Anthropic's terms for your API account, which normally keeps it for up to 30 days.
 
 #### What it can do
 
+- **Plan reviews**: ask "review my plan" to have it checked for closed stops, long stretches without a stop or sleep, and more. See [Plan Review](#ai-assistant-review).
 - **Bulk edits** to course, segment and split values: down time, adjustment, moving speed, notes, sleep time, segment overrides (down time ratio, speed delta), and the course's speeds, ratio, delta and start time. It can also switch rest stops on or off. For example: "clear down time and adjustment on all splits so the inherited values apply", or "no down time on the last split of each day". *First* and *last* are worked out from your plan as it is when you ask.
 - **Questions** about how the app works: it reads this guide and names the section it used.
 
@@ -1159,6 +1161,51 @@ Clearing a value makes it inherit: a cleared [down time](#term-down-time-ratio) 
 - [Transit segments](#transit-segments) are never edited.
 - It can't see or change a [Realtime ride](#realtime-start). An edit you apply to the plan reaches its ride only when you choose **Update**.
 - It can make mistakes: check the preview before you apply.
+
+<a id="ai-assistant-review"></a>
+
+### AI Assistant: Plan Review
+
+> What the assistant checks when you ask it to review your plan, and how to change the limits.
+
+*Needs sign-in*
+
+Ask the [assistant](#ai-assistant) to "review my plan" or "check my plan". The app runs the checks below on the plan as it is now, and the assistant explains what they found, warnings first. It can suggest fixes; as always, nothing changes until you choose **Apply**.
+
+| Check | What it reports |
+| --- | --- |
+| **Stop hours** | A stop that is closed when you arrive (a warning; only a note if it opens before you leave), or within your *Near open* and *Near close* [margins](#settings-dialog). Stops with no hours set are listed. |
+| **Distance** | Splits that add up to more or less than the loaded route. A warning when it's off by more than 1%. |
+| **No open stop** | Long stretches between stops that are open: a note after **3 hours**, a warning after **6 hours**. |
+| **No sleep** | More than **24 hours** without sleep: a warning. |
+| **Night** | When and where you ride in the dark (the sun more than 6° below the horizon). Always a note. |
+| **Unlikely values** | Numbers that look like typing mistakes; see below. |
+
+#### How time is counted
+
+- **No open stop** runs from leaving one open stop to reaching the next, the start and finish included. Closed stops and stops with no hours set don't end a stretch. A closed stop that opens before you leave it does. Planned sleep isn't counted, but [transit](#transit-segments) is.
+- **No sleep** starts again only after a planned sleep of **90 minutes** or more. Shorter naps are mentioned but don't restart it. The 90 minutes can't be changed. Only a segment's **sleep time** counts as sleep; a long stop doesn't, though stops of 90 minutes or more are pointed out.
+
+#### Changing the limits
+
+**Settings → Assistant → Plan review** has *No open stop: note after*, *No open stop: warn after* and *No sleep: warn after*, in hours. Blank uses the default. They follow your account.
+
+#### Unlikely values
+
+These are warnings only; the plan still calculates.
+
+- Speed under 5 mph (8 km/h) or over 28 mph (45 km/h)
+- Down time or adjustment over 180 minutes, or an adjustment that takes off more than the split's down time
+- Down time ratio over 0.5
+- Speed ∆ over 3.1 mph (5 km/h)
+- Sleep over 12 hours, or under 15 minutes (hours typed as minutes?)
+- A split over 149 mi (240 km), or a transit over 48 hours
+
+#### Good to know
+
+- With no route loaded, the distance and night checks are skipped, and the assistant says so.
+- If the plan has errors, only distances and typed values are checked. While the route is loading, ask again in a moment.
+- A review covers only this list. It doesn't know about weather, road conditions, hills or your fitness, and stop hours are only as good as what's in the plan: check important stops yourself.
 
 <a id="ai-assistant-models"></a>
 
@@ -1358,6 +1405,8 @@ The calculation runs in your browser, in this order:
 | Unpaved cue cut-off | 1.5 mi / 2.4 km | 0.1–62 mi or 0.1–100 km |
 | Climbs listed | Cat 4 and harder | All, Cat 4, 3 or 2 and harder |
 | Steep pitch | 12% (on) | 4–30%, or off |
+| Plan review: no open stop | note after 3 h, warn after 6 h | 0.5–48 h; warn above note |
+| Plan review: no sleep | warn after 24 h | 12–72 h |
 | Fluid units | Match course | course, ml, fl oz |
 | Hourly targets | blank | ≥ 0 |
 | Sodium replaced | 100% | 0–100% |
