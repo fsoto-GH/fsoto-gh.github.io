@@ -2,7 +2,7 @@
 
 Ultra Cycling Planner projects arrival times for multi-day cycling events. You describe the course as segments (riding between sleeps) made of splits (riding between stops), give a starting speed and how it changes, and the app projects every arrival, checks it against rest stop opening hours, adds weather, and helps plan fueling. Everything is calculated in the browser.
 
-*App version 4.10.0.*
+*App version 4.10.1.*
 
 ## Contents
 
@@ -595,6 +595,7 @@ The collapsible **Course Map** shows the route coloured by segment; parts not ye
 - Rest stop markers are purple and hidden by default; use the **Rest Stops** toggle to show them.
 - Clicking a split endpoint opens a popup; **Go to split** jumps to that split's form, or to its results on the Race Sheet tab. From the Fueling tab it opens the Course tab.
 - **Distance markers** ( toggles them) label the route at round distances from the course start, with arrows between them showing the direction of travel. Their spacing follows what's on screen: zoomed out you might see every 100 mi, zoomed in every mile or tenth of a mile, so neighbouring labels stay about the same distance apart. On a twisty stretch they space out further, and a label that would cover a pin or one of the map's buttons moves beside it, or is left out when there's no room. Split and transit maps use the same markers, showing course distances within their own stretch.
+- **Full screen** (the corner-arrows button) fills the screen with the map; Esc, or the button again, leaves it.
 - Buttons zoom to the course start, the last configured split, or the end of the GPX; **Reset view** returns the map, the charts and the legend to the full course; the map style picker changes the base map.
 - After **Forecast** loads weather, the map shows wind arrows along the route and a chart of **Temp**, **Wind** and **Cover** (cloud) over time, with day, segment, sunrise and sunset lines. Hover the chart to see the point on the map.
 - Sunrise and sunset are worked out on your device for where you'll be at the time, along your planned pace and stops, not taken from the forecast. They're about a minute accurate, and right across time zones: the chart shows them in the course's time zone.
